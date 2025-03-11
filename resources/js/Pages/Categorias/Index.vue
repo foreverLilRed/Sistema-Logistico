@@ -1,18 +1,12 @@
 <template>
     <AppLayout>
-        holas
-        <button class="btn btn-success">Success</button>
+        <CategoriaIndex/>
         <FormularioCategoria />
     </AppLayout>
 </template>
 <script setup>
+import CategoriaIndex from '@/Components/CategoriaIndex.vue';
 import FormularioCategoria from '@/Components/FormularioCategoria.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
-
-const data = defineProps({
-    categorias: {
-        type: Array,
-        required: true
-    }
-})
+import CategoriaTable from '../../Components/CategoriaTable.vue';
 </script>

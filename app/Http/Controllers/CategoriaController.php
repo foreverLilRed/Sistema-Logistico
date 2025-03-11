@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CategoriaResource;
 use App\Models\Categoria;
 use DB;
 use Illuminate\Http\Request;
@@ -9,16 +10,27 @@ use Inertia\Inertia;
 
 class CategoriaController extends Controller
 {
+    public function index()
+    {
+        return Inertia::render('Categorias/Index');
+    }
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function search(Request $request)
     {
-        return Inertia::render('Categorias/Index', [
-            'categorias' => Categoria::all(),
+        $search = $request->query('search');
+    
+        $categorias = Categoria::filter($search)
+            ->paginate(2) 
+            ->withQueryString();
+    
+        return response()->json([
+            'data' => CategoriaResource::collection($categorias),
+            'links' => $categorias->toArray()['links'], 
         ]);
     }
-
+    
     /**
      * Show the form for creating a new resource.
      */
@@ -34,18 +46,27 @@ class CategoriaController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'descripcion' => 'required|string|max:1000',
+            'nombre' => 'required|string|min:3|max:255',
+            'descripcion' => 'nullable|string|min:5|max:1000',
+        ], [
+            'nombre.required' => 'El nombre es obligatorio.',
+            'nombre.string' => 'El nombre debe ser un texto.',
+            'nombre.min' => 'El nombre debe tener al menos 3 caracteres.',
+            'nombre.max' => 'El nombre no puede tener más de 255 caracteres.',
+
+            'descripcion.string' => 'La descripción debe ser un texto.',
+            'descripcion.min' => 'La descripción debe tener al menos 5 caracteres.',
+            'descripcion.max' => 'La descripción no puede tener más de 1000 caracteres.',
         ]);
 
         try {
             DB::beginTransaction();
 
-            Categoria::create($validated);
+            $categoria = Categoria::create($validated);
 
             DB::commit();
 
-            return redirect()->back()->with('success', 'La categoria se ha guardado correctamente.');
+            return redirect()->back()->with('success', 'La categoria ' . $categoria->nombre . ' se ha guardado correctamente.');
 
         } catch (\Exception $e) {
             DB::rollBack();

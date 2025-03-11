@@ -23,6 +23,7 @@ Route::middleware([
         return Inertia::render('Dashboard');
     })->name('dashboard');
 
-    Route::get('/categorias', [CategoriaController::class,'index'])->name('categorias');
+    Route::get('/categorias', [CategoriaController::class,'index'])->name('categorias.index');
+    Route::get('/categorias/search', [CategoriaController::class,'search'])->name('categorias.search');
     Route::post('/categorias', [CategoriaController::class,'store'])->name('categorias.store');
 });

@@ -32,10 +32,6 @@ const logout = () => {
                         </button>
                         -->
                         <div class="flex items-center gap-2">
-                            <div class="relative h-8 w-8 overflow-hidden rounded-full bg-primary/10">
-                                <img src="/placeholder.svg?height=32&width=32" alt="Avatar del usuario"
-                                    class="h-full w-full object-cover" />
-                            </div>
                             <div>
                                 <p class="text-sm font-medium">Pedro Rojas Maldonado</p>
                                 <p class="text-xs text-muted-foreground">Ingeniero de Sistemas</p>

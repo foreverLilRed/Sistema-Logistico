@@ -13,4 +13,12 @@ class Categoria extends Model
     {
         return $this->hasMany(Item::class);
     }
+
+    public function scopeFilter($query, $search): void
+    {
+        if ($search) {
+            $query->where('nombre', 'LIKE', "%{$search}%")
+                  ->orWhere('descripcion', 'LIKE', "%{$search}%");
+        }
+    }
 }

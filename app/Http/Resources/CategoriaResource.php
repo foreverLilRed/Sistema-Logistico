@@ -14,6 +14,12 @@ class CategoriaResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'nombre' => $this->nombre,
+            'descripcion' => $this->descripcion,
+            'creacion' => $this->created_at->translatedFormat('j \d\e F, Y - g:i a'),
+            'actualizacion' => $this->updated_at->translatedFormat('j \d\e F, Y - g:i a'),
+        ];
     }
 }
