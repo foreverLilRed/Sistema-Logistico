@@ -5,6 +5,7 @@ const collapsed = ref(false);
 
 const navItems = [
   { label: 'Dashboard', href: '#' },
+  { label: 'Categorias', href: '/categorias' },
   { label: 'Boletas', href: '#' },
   { label: 'Eventos', href: '#' },
   { label: 'Grupo de Trabajo', href: '#' },
@@ -42,7 +43,7 @@ const navItems = [
     <div class="border-t p-4">
       <div v-if="!collapsed" class="text-xs text-muted-foreground">
         <p>© 2025 Kaizen Corp</p>
-        <p>Versión 2.5.0</p>
+        <p>Versión Alfa</p>
       </div>
     </div>
   </div>

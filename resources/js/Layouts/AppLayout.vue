@@ -3,6 +3,14 @@ import { ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import Sidebar from '@/Components/Sidebar.vue';
 
+import Card from '@/Components/Card.vue';
+import CardHeader from '@/Components/CardHeader.vue';
+import CardTitle from '@/Components/CardTitle.vue';
+import CardContent from '@/Components/CardContent.vue';
+import CardDescription from '@/Components/CardDescription.vue';
+import Dashboard from '@/Components/Dashboard.vue';
+import FlashMessages from '@/Components/FlashMessages.vue';
+
 const darkMode = ref(false);
 
 const logout = () => {
@@ -16,7 +24,7 @@ const logout = () => {
             <Sidebar />
             <div class="flex-1 overflow-auto">
                 <header class="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background px-6">
-                    <h1 class="text-xl font-semibold">Intranet Corporativa</h1>
+                    <h1 class="text-xl font-semibold">Logística</h1>
                     <div class="flex items-center gap-4">
                         <!--
                         <button @click="darkMode = !darkMode" class="p-2 border rounded">
@@ -37,7 +45,8 @@ const logout = () => {
                     </div>
                 </header>
                 <main class="p-6">
-                    <p>Hola</p>
+                    <FlashMessages/>
+                    <slot/>
                 </main>
             </div>
         </div>
