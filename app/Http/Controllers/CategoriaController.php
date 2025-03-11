@@ -22,7 +22,7 @@ class CategoriaController extends Controller
         $search = $request->query('search');
     
         $categorias = Categoria::filter($search)
-            ->paginate(2) 
+            ->paginate(5) 
             ->withQueryString();
     
         return response()->json([
