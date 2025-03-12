@@ -1,10 +1,10 @@
 <template>
     <AppLayout>
         <div class="flex flex-col gap-3">
+            <Card class="p-4">
+                <CategoriaIndex />
+            </Card>
             <FormularioCategoria />
-        <Card class="p-4">
-            <CategoriaIndex />
-        </Card>
         </div>
     </AppLayout>
 </template>

@@ -26,11 +26,6 @@ const logout = () => {
                 <header class="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background px-6">
                     <h1 class="text-xl font-semibold">Logística</h1>
                     <div class="flex items-center gap-4">
-                        <!--
-                        <button @click="darkMode = !darkMode" class="p-2 border rounded">
-                            {{ darkMode ? '☀️' : '🌙' }}
-                        </button>
-                        -->
                         <div class="flex items-center gap-2">
                             <div>
                                 <p class="text-sm font-medium">Pedro Rojas Maldonado</p>

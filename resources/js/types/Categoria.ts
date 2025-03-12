@@ -6,6 +6,8 @@ export interface Categoria {
     actualizacion: string;
 }
 
+export type CategoriaID = number | null;
+
 export type CategoriaParcial = Partial<Categoria>;
 
 export interface CategoriaForm {

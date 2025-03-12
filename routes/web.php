@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ItemController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -26,4 +27,13 @@ Route::middleware([
     Route::get('/categorias', [CategoriaController::class,'index'])->name('categorias.index');
     Route::get('/categorias/search', [CategoriaController::class,'search'])->name('categorias.search');
     Route::post('/categorias', [CategoriaController::class,'store'])->name('categorias.store');
+
+    Route::prefix('items')->group(function () {
+        Route::get('/', [ItemController::class, 'index'])->name('items.index');
+        Route::get('/create', [ItemController::class, 'create'])->name('items.create');
+        Route::post('/', [ItemController::class, 'store'])->name('items.store');
+        Route::get('/{item}', [ItemController::class, 'show'])->name('items.show');
+        Route::put('/{item}', [ItemController::class, 'update'])->name('items.update');
+        Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
+    });
 });

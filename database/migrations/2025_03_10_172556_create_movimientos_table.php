@@ -15,8 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('stock_id');
             $table->foreign('stock_id')->references('id')->on('stocks');
-            $table->unsignedBigInteger('tipo_id');
-            $table->foreign('tipo_id')->references('id')->on('tipos');
+            $table->morphs('movible');
             $table->string('descripcion')->nullable();
             $table->decimal('monto', 8, 2);
             $table->date('fecha');

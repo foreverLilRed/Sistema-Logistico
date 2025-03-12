@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tipos', function (Blueprint $table) {
+        Schema::create('devoluciones', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
+            $table->string('motivo');
+            $table->unsignedBigInteger('reserva_id');
+            $table->foreign('reserva_id')->references('id')->on('reservas')->onDelete('cascade');;
+            $table->text('observaciones')->nullable();
+            $table->date('fecha_devolucion');
             $table->timestamps();
         });
     }
@@ -23,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tipos');
+        Schema::dropIfExists('devoluciones');
     }
 };

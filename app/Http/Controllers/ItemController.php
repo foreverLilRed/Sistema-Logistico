@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Item;
+use DB;
+use Exception;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Session;
 
 class ItemController extends Controller
 {
@@ -12,7 +16,12 @@ class ItemController extends Controller
      */
     public function index()
     {
-        //
+        return Inertia::render('Item/Index');
+    }
+
+    public function search(Request $request)
+    {
+
     }
 
     /**
@@ -20,7 +29,7 @@ class ItemController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Item/Create');
     }
 
     /**
@@ -28,7 +37,34 @@ class ItemController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nombre' => ['required', 'string', 'min:3', 'max:255'],
+            'descripcion' => ['nullable', 'string', 'min:5'],
+            'categoria_id' => ['required', 'integer', 'exists:categorias,id'],
+        ], [
+            'nombre.required' => 'El nombre del item es obligatorio.',
+            'nombre.string' => 'El nombre debe ser un texto válido.',
+            'nombre.min' => 'El nombre debe tener al menos 3 caracteres.',
+            'nombre.max' => 'El nombre no puede superar los 255 caracteres.',
+
+            'descripcion.string' => 'La descripción debe ser un texto válido.',
+            'descripcion.min' => 'La descripción debe tener al menos 5 caracteres.',
+
+            'categoria_id.required' => 'Debe seleccionar una categoría.',
+            'categoria_id.integer' => 'El ID de la categoría debe ser un número válido.',
+            'categoria_id.exists' => 'La categoría seleccionada no existe en la base de datos.',
+        ]);
+
+        try{
+            DB::beginTransaction();
+            $item = Item::create($validated);
+            DB::commit();
+            Session::flash('success', 'El item ' .$item->nombre. ' se ha guardado correctamente.');
+            return redirect()->route('items.create');
+        } catch (Exception $e){
+            DB::rollBack();
+            return redirect()->route('items.create')->with('error', 'Ha ocurrido un error al guardar el item. Por favor, intente nuevamente :'. $e->getMessage());
+        }
     }
 
     /**

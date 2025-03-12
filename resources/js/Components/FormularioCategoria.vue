@@ -14,7 +14,7 @@
                 <SimpleInput v-model="form.descripcion" label="Descripcion" id="descripcion" name="descripcion"
                     placeholder="Descripcion de Categoria (Opcional)" />
                 <InputError :message="form.errors.descripcion" />
-                <button type="submit" class="btn btn-success btn-block mt-3">Guardar</button>
+                <button :disabled="form.processing" type="submit" class="btn btn-success btn-block mt-3">Guardar</button>
             </form>
         </CardContent>
     </Card>
