@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
+use App\Interfaces\IMovible;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
-class Salida extends Model
+class Salida extends Model implements IMovible
 {
     protected $table = 'salidas';
     protected $fillable = ['descripcion'];

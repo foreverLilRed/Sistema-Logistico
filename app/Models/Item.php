@@ -17,10 +17,7 @@ class Item extends Model
     {
         if ($search) {
             $query->where('nombre', 'LIKE', "%{$search}%")
-                ->orWhere('descripcion', 'LIKE', "%{$search}%")
-                ->orWhereHas('categoria', function ($q) use ($search) {
-                    $q->where('nombre', 'LIKE', "%{$search}%");
-                });
+                ->orWhere('descripcion', 'LIKE', "%{$search}%");
         }
     }
 

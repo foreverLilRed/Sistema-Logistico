@@ -51,12 +51,6 @@ function fetchCategorias() {
     });
 };
 
-watchEffect(() => {
-  if (links.value.length) {
-    console.log("Links actualizados:", links.value);
-  }
-});
-
 onMounted(() => {
   fetchCategorias();
 });

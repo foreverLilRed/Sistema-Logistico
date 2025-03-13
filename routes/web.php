@@ -31,6 +31,7 @@ Route::middleware([
     Route::prefix('items')->group(function () {
         Route::get('/', [ItemController::class, 'index'])->name('items.index');
         Route::get('/create', [ItemController::class, 'create'])->name('items.create');
+        Route::get('/search', [ItemController::class, 'search'])->name('items.search');
         Route::post('/', [ItemController::class, 'store'])->name('items.store');
         Route::get('/{item}', [ItemController::class, 'show'])->name('items.show');
         Route::put('/{item}', [ItemController::class, 'update'])->name('items.update');

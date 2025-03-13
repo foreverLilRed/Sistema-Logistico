@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
+use App\Interfaces\IMovible;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
-class Reserva extends Model
+class Reserva extends Model implements IMovible
 {
     protected $table = 'reservas';
     protected $fillable = ['nombre', 'fecha'];

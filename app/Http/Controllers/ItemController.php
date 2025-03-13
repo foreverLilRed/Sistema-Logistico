@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ItemResource;
 use App\Models\Item;
 use DB;
 use Exception;
@@ -21,7 +22,17 @@ class ItemController extends Controller
 
     public function search(Request $request)
     {
+        $search = $request->query('search');
 
+        $items = Item::filter($search)
+            ->orderBy('created_at', 'desc')
+            ->paginate(15) 
+            ->withQueryString();
+
+        return response()->json([
+            'data' => ItemResource::collection($items),
+            'links' => $items->toArray()['links'], 
+        ]);
     }
 
     /**
