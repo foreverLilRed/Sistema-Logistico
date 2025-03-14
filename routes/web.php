@@ -4,6 +4,7 @@ use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
+use App\Http\Controllers\UnidadController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -40,8 +41,12 @@ Route::middleware([
         Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
     });
 
-    Route::prefix('almecenes')->group(function () {
+    Route::prefix('almacenes')->group(function () {
         Route::post('/', [AlmacenesController::class, 'store'])->name('almacenes.store');
+    });
+
+    Route::prefix('unidades')->group(function () {
+        Route::get('/search', [UnidadController::class, 'search'])->name('unidades.search');
     });
 
     Route::prefix('movimientos')->group(function () {

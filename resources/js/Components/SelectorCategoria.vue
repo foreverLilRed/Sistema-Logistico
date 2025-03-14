@@ -3,7 +3,7 @@ import { ref, defineProps, defineEmits, watch, onMounted } from 'vue';
 import axios from 'axios';
 
 const props = defineProps({
-    modelValue: Number // Recibe la categoría seleccionada desde el padre
+    modelValue: Number 
 });
 const emit = defineEmits(['update:modelValue']);
 
@@ -12,7 +12,6 @@ const search = ref('');
 const categories = ref([]);
 const selectedCategory = ref(null);
 
-// Observar cambios en modelValue para actualizar la UI
 watch(() => props.modelValue, (newVal) => {
     selectedCategory.value = categories.value.find(c => c.id === newVal) || null;
 });
@@ -29,10 +28,9 @@ async function fetchCategories() {
 function selectCategory(category) {
     selectedCategory.value = category;
     isOpen.value = false;
-    emit('update:modelValue', category.id); // 🔹 Sincroniza con el padre
+    emit('update:modelValue', category.id);
 }
 
-// Llamar al método al montar el componente
 onMounted(fetchCategories);
 </script>
 

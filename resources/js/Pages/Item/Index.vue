@@ -1,6 +1,5 @@
 <template>
     <AppLayout>
-      <FormularioAlmacen/>
       <h1 class="text-xl font-bold mb-4">Lista de Items</h1>
         <InputSearch @searchUpdated="updateSearch" class="mb-4"/>
         <TableItem :items="items" :cargando="cargando"/>

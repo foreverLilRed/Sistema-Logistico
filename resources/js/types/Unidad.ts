@@ -1,6 +1,5 @@
-export interface Unidad {
-    id: number;
+import { LaravelObject } from "./LaravelObject";
+
+export interface Unidad extends LaravelObject{
     nombre: string;
-    creacion: string;
-    actualizacion: string;
 }

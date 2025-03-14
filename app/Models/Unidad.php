@@ -8,4 +8,9 @@ class Unidad extends Model
 {
     protected $table = 'unidades';
     protected $fillable = ['nombre'];
+
+    public function scopeFilter($query, $search)
+    {
+        return $query->where('nombre', 'LIKE', "%$search%");
+    }
 }
