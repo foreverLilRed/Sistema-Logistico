@@ -9,6 +9,13 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { defaultSalidaForm, SalidaForm } from '../types/Salida';
+import { defineEmits, watch } from "vue";
+
+const emit = defineEmits(["update:form"]);
 
 const form = useForm < SalidaForm > (defaultSalidaForm());
+
+watch(form, (newForm) => {
+    emit("update:form", newForm);
+}, { deep: true });
 </script>

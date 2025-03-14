@@ -6,7 +6,7 @@ export interface Reserva extends Movible, LaravelObject {
     fecha: string;
 }
 
-export interface ReservaForm {
+export interface ReservaForm extends Movible {
     [key: string]: any;
     nombre: string;
     fecha: string;

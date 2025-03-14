@@ -1,3 +1,1 @@
-export interface Movible {
-    
-}
+export interface Movible {}

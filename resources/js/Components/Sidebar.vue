@@ -15,7 +15,6 @@ const navItems = [
     children: [
       { label: 'Gestionar', href: '/items' },
       { label: 'Crear', href: '/items/create' },
-      { label: 'Abastecer', href: '/items/abastecer' },
     ],
   },
   {
@@ -25,13 +24,7 @@ const navItems = [
       { label: 'Crear', href: '/movimientos/create' },
     ],
   },
-  { label: 'Eventos', href: '/eventos' },
-  { label: 'Grupo de Trabajo', href: '/grupo' },
-  { label: 'Perfil', href: '/perfil' },
-  { label: 'Permisos', href: '/permisos' },
-  { label: 'Productividad', href: '/productividad' },
-  { label: 'Mensajes', href: '/mensajes' },
-  { label: 'Configuración', href: '/configuracion' },
+  { label: 'Almacenes', href: '/almacenes' },
 ];
 
 // Obtiene la URL actual

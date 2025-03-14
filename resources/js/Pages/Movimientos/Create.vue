@@ -6,30 +6,35 @@
             <div class="divider"></div>
             <CardContent>
                 <div class="grid grid-cols-2 gap-4">
-                    <!-- Formulario de Movimiento -->
                     <div>
-                        <h2 class="text-xl font-semibold">Formulario de Movimiento</h2>
-                        <div class="space-y-2">
-                            <label class="text-sm font-medium">Seleccione el tipo de movimiento</label>
-                            <select v-model="tipoMovimiento"
-                                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-                                <option value="">Seleccione...</option>
-                                <option value="Compra">Compra</option>
-                                <option value="Devolucion">Devolución</option>
-                                <option value="Salida">Salida</option>
-                                <option value="Reserva">Reserva</option>
-                            </select>
-                        </div>
+                        <FormularioMovimiento :formMovimiento="formMovimiento" />
                     </div>
 
-                    <!-- Formulario dinámico -->
-                    <div v-if="componenteActual">
-                        <h2 class="text-xl font-semibold">Formulario de {{ tipoMovimiento }}</h2>
-                        <component :is="componenteActual" />
+                    <div>
+                        <div class="space-y-2">
+                            <CardTitle class="text-lg">Tipo de Movimiento</CardTitle>
+                            <nav class="tabs space-x-1 rtl:space-x-reverse overflow-x-auto" aria-label="Tabs"
+                                role="tablist" aria-orientation="horizontal">
+                                <button type="button" v-for="tipo in tiposMovimiento" :key="tipo"
+                                    @click="tipoMovimiento = tipo"
+                                    class="grow btn btn-text active-tab:bg-primary active-tab:text-white hover:text-primary hover:bg-primary/20"
+                                    :class="{ 'bg-primary text-white': tipoMovimiento === tipo }">
+                                    {{ tipo }}
+                                </button>
+                            </nav>
+                        </div>
+                        <div v-if="componenteActual" class="mt-4">
+                            <h2 class="text-xl font-semibold">Formulario de {{ tipoMovimiento }}</h2>
+                            <component :is="componenteActual" @update:form="handleMovible"/>
+                        </div>
+                        <div v-else class="text-gray-500 text-center py-4">
+                            Seleccione un tipo de movimiento para continuar.
+                        </div>
                     </div>
                 </div>
             </CardContent>
         </Card>
+        {{ formMovimiento }}
     </AppLayout>
 </template>
 <script setup lang="ts">
@@ -43,11 +48,17 @@ import FormularioCompra from '../../Components/FormularioCompra.vue';
 import FormularioDevolucion from '../../Components/FormularioDevolucion.vue';
 import FormularioReserva from '../../Components/FormularioReserva.vue';
 import FormularioSalida from '../../Components/FormularioSalida.vue';
+import FormularioMovimiento from '../../Components/FormularioMovimiento.vue';
+import { useForm } from '@inertiajs/vue3';
+import { defaultMovimientoForm, MovimientoForm } from '../../types/Movimiento';
+import { Movible } from '../../types/Movible';
 
-// Estado para seleccionar el tipo de movimiento
+const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva'];
+
+const formMovimiento = useForm<MovimientoForm<Movible>>(defaultMovimientoForm({}));
+
 const tipoMovimiento = ref<string>('');
 
-// Computed para determinar qué formulario mostrar
 const componenteActual = computed(() => {
     switch (tipoMovimiento.value) {
         case 'Compra':
@@ -62,4 +73,8 @@ const componenteActual = computed(() => {
             return null;
     }
 });
+
+function handleMovible(movible: Movible){
+    formMovimiento.movible = movible;
+}
 </script>

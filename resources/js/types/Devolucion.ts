@@ -9,7 +9,7 @@ export interface Devolucion extends Movible, LaravelObject {
     fecha_devolucion: string;
 }
 
-export interface DevolucionForm {
+export interface DevolucionForm extends Movible {
     [key: string]: any;
     motivo: string;
     reserva_id: number;

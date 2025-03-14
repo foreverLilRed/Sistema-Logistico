@@ -11,25 +11,25 @@ export interface Movimiento<T extends Movible> extends LaravelObject {
     observaciones?: Text
 }
 
-export interface MovimientoForm<T> {
+export interface MovimientoForm<T extends Movible> {
+    [key: string]: any;
     stock_id: number;
     descripcion?: string;
     monto: number;
     fecha: Date;
     observaciones?: string;
-    movible: T;
+    movible: T; 
 }
 
-export function defaultMovimientoForm<T>(
-    defaultMovibleForm: () => T
-): MovimientoForm<T> {
+export function defaultMovimientoForm<T extends Movible>(movible: T = {} as T): MovimientoForm<T> {
     return {
         stock_id: 0,
         descripcion: undefined,
         monto: 0,
         fecha: new Date(),
         observaciones: undefined,
-        movible: defaultMovibleForm()
+        movible: movible, 
     };
 }
+
 

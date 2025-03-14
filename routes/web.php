@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
@@ -37,6 +38,10 @@ Route::middleware([
         Route::get('/{item}', [ItemController::class, 'show'])->name('items.show');
         Route::put('/{item}', [ItemController::class, 'update'])->name('items.update');
         Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
+    });
+
+    Route::prefix('almecenes')->group(function () {
+        Route::post('/', [AlmacenesController::class, 'store'])->name('almacenes.store');
     });
 
     Route::prefix('movimientos')->group(function () {

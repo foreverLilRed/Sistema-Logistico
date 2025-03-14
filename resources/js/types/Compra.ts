@@ -9,7 +9,7 @@ export interface Compra extends Movible, LaravelObject {
     monto: number;
 }
 
-export interface CompraForm {
+export interface CompraForm extends Movible {
     tipo_documento: "",
     numero_documento: "",
     fecha: "",

@@ -15,6 +15,13 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { defaultReservaForm, ReservaForm } from '../types/Reserva';
+import { defineEmits, watch } from "vue";
+
+const emit = defineEmits(["update:form"]);
 
 const form = useForm <ReservaForm> (defaultReservaForm());
+
+watch(form, (newForm) => {
+    emit("update:form", newForm);
+}, { deep: true });
 </script>

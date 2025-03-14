@@ -5,7 +5,7 @@ export interface Salida extends Movible, LaravelObject {
     descripcion?: Text;
 }
 
-export interface SalidaForm {
+export interface SalidaForm extends Movible {
     [key: string]: any;
     descripcion?: string;
 }
