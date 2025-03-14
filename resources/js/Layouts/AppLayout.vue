@@ -10,6 +10,7 @@ import CardContent from '@/Components/CardContent.vue';
 import CardDescription from '@/Components/CardDescription.vue';
 import Dashboard from '@/Components/Dashboard.vue';
 import FlashMessages from '@/Components/FlashMessages.vue';
+import { Notification, NotificationProgress, Notivue } from 'notivue';
 
 const darkMode = ref(false);
 
@@ -36,7 +37,11 @@ const logout = () => {
                     </div>
                 </header>
                 <main class="p-6">
-                    <FlashMessages/>
+                    <Notivue v-slot="item">
+                        <Notification :item="item" >
+                            <NotificationProgress :item="item" />
+                        </Notification>
+                    </Notivue>
                     <slot/>
                 </main>
             </div>

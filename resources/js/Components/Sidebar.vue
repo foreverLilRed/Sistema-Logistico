@@ -18,6 +18,13 @@ const navItems = [
       { label: 'Abastecer', href: '/items/abastecer' },
     ],
   },
+  {
+    label: 'Movimientos',
+    href: '#',
+    children: [
+      { label: 'Crear', href: '/movimientos/create' },
+    ],
+  },
   { label: 'Eventos', href: '/eventos' },
   { label: 'Grupo de Trabajo', href: '/grupo' },
   { label: 'Perfil', href: '/perfil' },

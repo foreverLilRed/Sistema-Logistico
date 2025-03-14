@@ -1,6 +1,44 @@
+<script setup>
+import { ref, defineProps, defineEmits, watch, onMounted } from 'vue';
+import axios from 'axios';
+
+const props = defineProps({
+    modelValue: Number // Recibe la categoría seleccionada desde el padre
+});
+const emit = defineEmits(['update:modelValue']);
+
+const isOpen = ref(false);
+const search = ref('');
+const categories = ref([]);
+const selectedCategory = ref(null);
+
+// Observar cambios en modelValue para actualizar la UI
+watch(() => props.modelValue, (newVal) => {
+    selectedCategory.value = categories.value.find(c => c.id === newVal) || null;
+});
+
+async function fetchCategories() {
+    try {
+        const response = await axios.get('/categorias/search', { params: { search: search.value || '' } });
+        categories.value = response.data.data;
+    } catch (error) {
+        console.error('Error al obtener categorías:', error);
+    }
+}
+
+function selectCategory(category) {
+    selectedCategory.value = category;
+    isOpen.value = false;
+    emit('update:modelValue', category.id); // 🔹 Sincroniza con el padre
+}
+
+// Llamar al método al montar el componente
+onMounted(fetchCategories);
+</script>
+
 <template>
     <div class="relative" ref="dropdown">
-        <button @click="toggleDropdown"
+        <button @click="isOpen = !isOpen"
             class="text-white bg-gray-800 hover:bg-gray-900 focus:ring-4 focus:outline-none font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
             type="button">
             {{ selectedCategory ? selectedCategory.nombre : 'Seleccionar categoría' }}
@@ -29,52 +67,3 @@
         </div>
     </div>
 </template>
-
-<script>
-import axios from 'axios';
-
-export default {
-    data() {
-        return {
-            isOpen: false,
-            search: '',
-            categories: [],
-            selectedCategory: null
-        };
-    },
-    mounted() {
-        this.fetchCategories();
-        document.addEventListener("click", this.handleClickOutside);
-    },
-    beforeUnmount() {
-        document.removeEventListener("click", this.handleClickOutside);
-    },
-    methods: {
-        toggleDropdown() {
-            this.isOpen = !this.isOpen;
-        },
-        async fetchCategories() {
-            try {
-                const response = await axios.get('/categorias/search', {
-                    params: { search: this.search || '' } 
-                });
-
-                this.categories = response.data.data;
-
-            } catch (error) {
-                console.error('Error al obtener categorías:', error);
-            }
-        },
-        selectCategory(category) {
-            this.selectedCategory = category;
-            this.isOpen = false; 
-            this.$emit('categoria-seleccionada', category.id);
-        },
-        handleClickOutside(event) {
-            if (this.$refs.dropdown && !this.$refs.dropdown.contains(event.target)) {
-                this.isOpen = false;
-            }
-        }
-    }
-};
-</script>

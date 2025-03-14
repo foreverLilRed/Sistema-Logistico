@@ -26,12 +26,12 @@ class ItemController extends Controller
 
         $items = Item::filter($search)
             ->orderBy('created_at', 'desc')
-            ->paginate(15) 
+            ->paginate(5)
             ->withQueryString();
 
         return response()->json([
             'data' => ItemResource::collection($items),
-            'links' => $items->toArray()['links'], 
+            'links' => $items->toArray()['links'],
         ]);
     }
 
@@ -57,24 +57,21 @@ class ItemController extends Controller
             'nombre.string' => 'El nombre debe ser un texto válido.',
             'nombre.min' => 'El nombre debe tener al menos 3 caracteres.',
             'nombre.max' => 'El nombre no puede superar los 255 caracteres.',
-
             'descripcion.string' => 'La descripción debe ser un texto válido.',
             'descripcion.min' => 'La descripción debe tener al menos 5 caracteres.',
-
             'categoria_id.required' => 'Debe seleccionar una categoría.',
             'categoria_id.integer' => 'El ID de la categoría debe ser un número válido.',
             'categoria_id.exists' => 'La categoría seleccionada no existe en la base de datos.',
         ]);
 
-        try{
+        try {
             DB::beginTransaction();
             $item = Item::create($validated);
             DB::commit();
-            Session::flash('success', 'El item ' .$item->nombre. ' se ha guardado correctamente.');
             return redirect()->route('items.create');
-        } catch (Exception $e){
+        } catch (Exception $e) {
             DB::rollBack();
-            return redirect()->route('items.create')->with('error', 'Ha ocurrido un error al guardar el item. Por favor, intente nuevamente :'. $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500); 
         }
     }
 

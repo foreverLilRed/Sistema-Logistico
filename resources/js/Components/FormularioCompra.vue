@@ -1,0 +1,65 @@
+<template>
+    <div class="w-full grid grid-cols-2 gap-4">
+        <div class="space-y-2">
+            <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                for="selectTipoDoc">Seleccione un tipo de Documento</label>
+            <select v-model="form.tipo_documento"
+                class="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                aria-label="Seleccione un tipo de Documento" id="selectTipoDoc">
+                <option value="" disabled selected>Tipo de Documento</option>
+                <option value="FACTURA">Factura</option>
+                <option value="BOLETA">Boleta</option>
+                <option value="RECIBO">Recibo</option>
+                <option value="OTRO">Otro</option>
+            </select>
+        </div>
+        <div class="space-y-2">
+            <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                for="numeroDoc">Ingrese numero de documento</label>
+            <input v-model="form.numero_documento" type="text"
+                placeholder="F1-0023-239" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50">
+        </div>
+        <div class="space-y-2">
+            <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                for="fechaCompra">Fecha</label>
+            <input id="fechaCompra" v-model="form.fecha" type="date"
+                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50">
+        </div>
+        <div class="space-y-2">
+            <label class="text-sm font-medium leading-none" for="montoCompra">Monto</label>
+            <input id="montoCompra" v-model="formattedMonto" type="text" inputmode="numeric" @blur="handleBlur"
+                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                placeholder="S/. 0.00" />
+        </div>
+    </div>
+</template>
+<script setup lang="ts">
+import { useForm } from '@inertiajs/vue3';
+import { CompraForm, defaultCompraForm } from '../types/Compra';
+
+const form = useForm<CompraForm>(defaultCompraForm());
+
+import { ref, computed } from "vue";
+
+const rawMonto = ref("");
+
+const formattedMonto = computed({
+    get: () => {
+        if (!rawMonto.value) return "S/. 0.00";
+
+        let num = parseInt(rawMonto.value, 10) / 100; 
+        form.monto = num; 
+        return `S/. ${num.toFixed(2)}`;
+    },
+    set: (value) => {
+        rawMonto.value = value.replace(/\D/g, "").slice(0, 9);
+    }
+});
+
+const handleBlur = () => {
+    if (!rawMonto.value) {
+        rawMonto.value = "0";
+        form.monto = 0;
+    }
+};
+</script>

@@ -1,11 +1,4 @@
 <template>
-    <!--
-    
-    TIENES QUE ARREGLAR ESTE COMPONENTE PARA QUE FUNCIONE CON INERTIAJS, SI ENVIAS DATOS VACIOS AL FORMULARIO NO
-    TE MOSTRARA LOS MENSAJES DE ERROR
-    
-    
-    -->
     <AppLayout>
         <h1 class="font-semibold text-2xl">Registrar Nuevo Item</h1>
         <form @submit.prevent="guardarItem">
@@ -19,11 +12,8 @@
                     <InputError :message="form.errors.descripcion" />
                 </div>
                 <div>
-                    <label
-                        class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                        Categoria
-                    </label>
-                    <SelectorCategoria @categoria-seleccionada="cambioDeCategoria" class="mt-1" />
+                    <label class="text-sm font-medium leading-none">Categoría</label>
+                    <SelectorCategoria v-model="form.categoria_id" class="mt-1" />
                     <InputError :message="form.errors.categoria_id" />
                 </div>
             </div>
@@ -31,29 +21,35 @@
         </form>
     </AppLayout>
 </template>
+
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
+import { push } from 'notivue'; // Importamos Notivue
 import AppLayout from '../../Layouts/AppLayout.vue';
 import SimpleInput from '../../Components/SimpleInput.vue';
 import SimpleTextArea from '../../Components/SimpleTextArea.vue';
 import { ItemForm, defaultItemForm } from '@/types/Item';
 import SelectorCategoria from '../../Components/SelectorCategoria.vue';
 import InputError from '../../Components/InputError.vue';
-import { CategoriaID } from '../../types/Categoria';
-import { onErrorCaptured } from 'vue';
 
 const form = useForm<ItemForm>(defaultItemForm());
 
-function cambioDeCategoria(categoria: CategoriaID) {
-    form.categoria_id = categoria;
-}
-
 function guardarItem() {
+    const notification = push.promise("Guardando item...");
+
     form.post(route('items.store'), {
         preserveState: true,
         onSuccess: () => {
-            form.reset();
+            notification.resolve("Item guardado exitosamente!");
+            form.reset(); 
         },
+        onError: (error: any) => {
+            const errorMessage = error.response?.data?.error || "";
+            notification.reject({
+                title: 'Error al guardar el item',
+                message: errorMessage || 'Por favor, intenta de nuevo.'
+            });
+        }
     });
 }
 </script>

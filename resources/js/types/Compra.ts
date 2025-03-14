@@ -9,18 +9,16 @@ export interface Compra extends Movible, LaravelObject {
     monto: number;
 }
 
-export interface CompraForm<T extends MovimientoForm> {
-    movimiento: T;
+export interface CompraForm {
     tipo_documento: "",
     numero_documento: "",
     fecha: "",
-    monto: 0,
+    monto: number,
     [key: string]: any;
 }
 
-export function defaultCompraForm(): CompraForm<MovimientoForm> {
+export function defaultCompraForm(): CompraForm {
     return {
-        movimiento: defaultMovimientoForm(),
         tipo_documento: "",
         numero_documento: "",
         fecha: "",
