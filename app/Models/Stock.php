@@ -45,4 +45,18 @@ class Stock extends Model
     {
         return $this->hasMany(Movimiento::class);
     }
+
+    public function scopeFilter($query, $search){
+        if ($search) {
+            $query->whereHas('item', function ($q) use ($search) {
+                $q->where('nombre', 'LIKE', "%{$search}%");
+            })
+            ->orWhereHas('unidad', function ($q) use ($search) {
+                $q->where('nombre', 'LIKE', "%{$search}%");
+            })
+            ->orWhereHas('almacen', function ($q) use ($search) {
+                $q->where('nombre', 'LIKE', "%{$search}%");
+            });
+        }
+    }
 }

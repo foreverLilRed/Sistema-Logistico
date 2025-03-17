@@ -44,6 +44,7 @@ import { ref } from 'vue';
 import axios from 'axios';
 import { push } from 'notivue';
 import DialogModal from './DialogModal.vue';
+import { AlmacenForm, defaultAlmacenForm } from '../types/Almacen';
 
 const modalStatus = ref(false);
 const closeModal = () => {
@@ -52,10 +53,7 @@ const closeModal = () => {
 
 const emit = defineEmits(['close', 'saved']);
 
-const formAlmacen = ref({
-    nombre: '',
-    direccion: '',
-});
+const formAlmacen = ref<AlmacenForm>(defaultAlmacenForm());
 const errors = ref<{ [key: string]: string }>({});
 const loading = ref(false);
 

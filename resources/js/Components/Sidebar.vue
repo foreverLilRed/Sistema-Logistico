@@ -24,7 +24,7 @@ const navItems = [
       { label: 'Crear', href: '/movimientos/create' },
     ],
   },
-  { label: 'Almacenes', href: '/almacenes' },
+  { label: 'Stocks', href: '/stocks' },
 ];
 
 // Obtiene la URL actual

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\AlmacenResource;
 use App\Models\Almacen;
 use DB;
 use Exception;
@@ -9,6 +10,18 @@ use Illuminate\Http\Request;
 
 class AlmacenesController extends Controller
 {
+    public function search(Request $request){
+        $search = $request->query('search');
+    
+        $almacenes = Almacen::filter($search)
+            ->paginate(10) 
+            ->withQueryString();
+    
+        return response()->json([
+            'data' => AlmacenResource::collection($almacenes),
+            'links' => $almacenes->toArray()['links'], 
+        ]);
+    }
     public function store(Request $request)
     {
         $validated = $request->validate([

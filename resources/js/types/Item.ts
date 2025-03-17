@@ -1,11 +1,9 @@
 import { Categoria } from "./Categoria";
+import { LaravelObject } from "./LaravelObject";
 
-export interface Item {
-    id: number;
+export interface Item extends LaravelObject {
     nombre: string;
     descripcion?: string;
-    creacion: string;
-    actualizacion: string;
 }
 
 export interface ItemConCategoria extends Item {

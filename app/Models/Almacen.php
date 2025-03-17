@@ -8,4 +8,12 @@ class Almacen extends Model
 {
     protected $table = 'almacenes';
     protected $fillable = ['nombre', 'direccion'];
+
+    public function scopeFilter($query, $search)
+    {
+        if ($search) {
+            return $query->where('nombre', 'like', '%'.$search.'%')
+                ->orWhere('direccion', 'like', '%'.$search.'%');
+        }
+    }
 }

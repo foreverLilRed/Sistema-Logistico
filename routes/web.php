@@ -4,6 +4,7 @@ use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
+use App\Http\Controllers\StockController;
 use App\Http\Controllers\UnidadController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -43,10 +44,17 @@ Route::middleware([
 
     Route::prefix('almacenes')->group(function () {
         Route::post('/', [AlmacenesController::class, 'store'])->name('almacenes.store');
+        Route::get('/search', [AlmacenesController::class, 'search'])->name('almacenes.search');
     });
 
     Route::prefix('unidades')->group(function () {
         Route::get('/search', [UnidadController::class, 'search'])->name('unidades.search');
+    });
+
+    Route::prefix('stocks')->group(function(){
+        Route::get('/',[StockController::class,'index'])->name('stocks.index');
+        Route::get('/search',[StockController::class,'search'])->name('stocks.search');
+        Route::post('/',[StockController::class,'store'])->name('stocks.store');
     });
 
     Route::prefix('movimientos')->group(function () {

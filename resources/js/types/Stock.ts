@@ -1,14 +1,30 @@
 import { Almacen } from "./Almacen";
 import { ItemParcial } from "./Item";
+import { LaravelObject } from "./LaravelObject";
 import { Unidad } from "./Unidad";
 
-export interface Stock {
-    id: number;
+export interface Stock extends LaravelObject {
     item: ItemParcial;
     almacen: Almacen;
     unidad: Unidad;
-    creacion: string;
-    actualizacion: string;
+    stock_minimo: number
 }
 
 export type PartialStock = Partial<Stock>
+
+export interface StockForm {
+    [key: string]: any;
+    item_id: number;
+    almacen_id: number;
+    unidad_id: number;
+    stock_minimo: number;
+}
+
+export function defaultStockForm(): StockForm {
+    return {
+        item_id: 0,
+        almacen_id: 0,
+        unidad_id: 0,
+        stock_minimo: 0
+    };
+}

@@ -2,11 +2,59 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\StockResource;
+use App\Models\Stock;
+use DB;
+use Exception;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class StockController extends Controller
 {
     public function index(){
-        
+        return Inertia::render('Stocks/Index');
+    }
+
+    public function search(Request $request){
+        $search = $request->query('search');
+
+        $stocks = Stock::filter($search)
+            ->orderBy('created_at', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        return response()->json([
+            'data' => StockResource::collection($stocks),
+            'links' => $stocks->toArray()['links'],
+        ]);
+    }
+
+    public function store(Request $request){
+        $validated = $request->validate([
+            'item_id' => ['required', 'exists:items,id'],
+            'almacen_id' => ['required', 'exists:almacenes,id'],
+            'unidad_id' => ['required', 'exists:unidades,id'],
+            'stock_minimo' => ['required', 'integer', 'min:1']
+        ],[
+            'item_id.required' => 'El item es obligatorio',
+            'item_id.exists' => 'El item no existe en la base de datos',
+            'almacen_id.required' => 'El almacen es obligatorio',
+            'almacen_id.exists' => 'El almacen no existe en la base de datos',
+            'unidad_id.required' => 'La unidad es obligatoria',
+            'unidad_id.exists' => 'La unidad no existe en la base de datos',
+            'stock_minimo.required' => 'El stock mínimo es obligatorio',
+            'stock_minimo.integer' => 'El stock mínimo debe ser un número entero',
+            'stock_minimo.min' => 'El stock mínimo debe ser al menos 1'
+        ]);
+        try{
+
+            DB::beginTransaction();
+            $stock = Stock::create($validated);
+            DB::commit();
+            return response()->json(['success' => 'Stock #'.$stock->id.' creado'], 201); 
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['error' => $e->getMessage()], 500); 
+        }
     }
 }
