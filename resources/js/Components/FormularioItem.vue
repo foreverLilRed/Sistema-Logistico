@@ -47,8 +47,4 @@ function guardarItem() {
     });
 }
 
-onErrorCaptured((error) => {
-    console.error('Error capturado:', error);
-});
-
 </script>

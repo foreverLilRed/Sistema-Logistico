@@ -13,13 +13,12 @@
     </div>
 </template>
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
 import { defaultReservaForm, ReservaForm } from '../types/Reserva';
-import { defineEmits, watch } from "vue";
+import { defineEmits, ref, watch } from "vue";
 
 const emit = defineEmits(["update:form"]);
 
-const form = useForm <ReservaForm> (defaultReservaForm());
+const form = ref <ReservaForm> (defaultReservaForm());
 
 watch(form, (newForm) => {
     emit("update:form", newForm);

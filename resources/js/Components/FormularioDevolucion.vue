@@ -28,13 +28,12 @@
     </div>
 </template>
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
 import { defaultDevolucionForm, DevolucionForm } from '../types/Devolucion';
-import { defineEmits, watch } from "vue";
+import { defineEmits, ref, watch } from "vue";
 
 const emit = defineEmits(["update:form"]);
 
-const form = useForm<DevolucionForm>(defaultDevolucionForm());
+const form = ref<DevolucionForm>(defaultDevolucionForm());
 
 watch(form, (newForm) => {
     emit("update:form", newForm);

@@ -5,8 +5,7 @@
             <!-- Stock -->
             <div class="space-y-2">
                 <label class="text-sm font-medium">Stock</label>
-                <input v-model="formMovimiento.stock_id" type="number"
-                    class="w-full border border-input bg-background px-3 py-2 text-sm rounded-md">
+                <SelectorStock v-model="formMovimiento.stock_id"/>
             </div>
 
             <div class="space-y-2">
@@ -27,7 +26,7 @@
             <div class="space-y-2 col-span-2">
                 <label class="text-sm font-medium">Observaciones</label>
                 <textarea v-model="formMovimiento.observaciones" rows="3"
-                    class="w-full border border-input bg-background px-3 py-2 text-sm rounded-md"></textarea>
+                    class="w-full border resize-none border-input bg-background px-3 py-2 text-sm rounded-md"></textarea>
             </div>
         </div>
     </div>
@@ -36,6 +35,8 @@
 <script setup lang="ts">
 import { defineProps } from 'vue';
 import { MovimientoForm } from '../types/Movimiento';
+import SelectorStock from './SelectorStock.vue';
 
 defineProps<{ formMovimiento: MovimientoForm<any> }>();
+
 </script>

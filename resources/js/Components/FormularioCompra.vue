@@ -40,7 +40,7 @@ import { defineEmits, watch } from "vue";
 
 const emit = defineEmits(["update:form"]);
 
-const form = useForm<CompraForm>(defaultCompraForm());
+const form = ref<CompraForm>(defaultCompraForm());
 
 import { ref, computed } from "vue";
 
@@ -51,7 +51,7 @@ const formattedMonto = computed({
         if (!rawMonto.value) return "S/. 0.00";
 
         let num = parseInt(rawMonto.value, 10) / 100; 
-        form.monto = num; 
+        form.value.monto = num; 
         return `S/. ${num.toFixed(2)}`;
     },
     set: (value) => {

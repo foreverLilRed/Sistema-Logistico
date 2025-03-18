@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Exceptions\StockInsuficienteException;
 use App\Models\Stock;
 
 class StockService
@@ -31,9 +32,12 @@ class StockService
 
     public function disponible(Stock $stock, $cantidad, $disponible = true)
     {
-        $stock = $disponible ? $this->stockDisponible($stock) : $this->stockTotal($stock);
-        return $stock >= $cantidad;
+        $stockActual = $disponible ? $this->stockDisponible($stock) : $this->stockTotal($stock);
+        
+        if ($stockActual < $cantidad) {
+            throw new StockInsuficienteException("Stock insuficiente: requerido $cantidad, disponible $stockActual.");
+        }
+        
+        return true;
     }
-
-
 }

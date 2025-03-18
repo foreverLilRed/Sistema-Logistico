@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Exceptions\StockInsuficienteException;
 use App\Interfaces\IMovible;
 use App\Models\Compra;
 use App\Models\Devolucion;
@@ -8,6 +9,7 @@ use App\Models\Reserva;
 use App\Models\Salida;
 use App\Models\Stock;
 use DB;
+use Exception;
 
 class MovimientoService
 {
@@ -59,25 +61,29 @@ class MovimientoService
 		return $result;
 	}
 
-	public function crearMovimiento(IMovible $movible, Stock $stock, string $descripcion, float $monto, string $fecha, string $observaciones, bool $disponible = true): bool
-	{
-		return DB::transaction(function () use ($movible, $stock, $descripcion, $monto, $fecha, $observaciones, $disponible) {
-			if (!$this->stockService->disponible($stock, $monto, $disponible)) {
-				return false;
-			}
+	public function crearMovimiento(
+        IMovible $movible,
+        Stock $stock,
+        string $descripcion,
+        float $monto,
+        string $fecha,
+        string $observaciones,
+        bool $disponible = true
+    ): bool {
+        return DB::transaction(function () use ($movible, $stock, $descripcion, $monto, $fecha, $observaciones, $disponible) {
+            $this->stockService->disponible($stock, $monto, $disponible);
 
-			$movible->movimiento()->create([
-				'stock_id' => $stock->id,
-				'descripcion' => $descripcion,
-				'monto' => $monto,
-				'fecha' => $fecha,
-				'observaciones' => $observaciones,
-			]);
+            $movible->movimiento()->create([
+                'stock_id' => $stock->id,
+                'descripcion' => $descripcion,
+                'monto' => $monto,
+                'fecha' => $fecha,
+                'observaciones' => $observaciones,
+            ]);
 
-			return true; 
-		});
-	}
-
+            return true;
+        });
+    }
 
 }
 

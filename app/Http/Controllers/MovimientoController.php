@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\MovimientoService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -12,6 +13,8 @@ class MovimientoController extends Controller
     }
     public function store(Request $request)
     {
+        $movimientoService = new MovimientoService();
+
         
     }
 }

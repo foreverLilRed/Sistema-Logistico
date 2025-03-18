@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\StockResource;
 use App\Models\Stock;
+use App\Services\MovimientoService;
+use App\Services\StockService;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
@@ -11,6 +13,7 @@ use Inertia\Inertia;
 
 class StockController extends Controller
 {
+    
     public function index(){
         return Inertia::render('Stocks/Index');
     }

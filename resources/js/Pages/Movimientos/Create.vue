@@ -1,11 +1,12 @@
 <template>
     <AppLayout>
-        <Card class="p-6">
+        <Card class="p-5">
             <CardTitle class="text-2xl">Crear Movimiento</CardTitle>
             <CardDescription>Complete el formulario para crear un nuevo movimiento.</CardDescription>
             <div class="divider"></div>
             <CardContent>
-                <div class="grid grid-cols-2 gap-4">
+                <form @submit.prevent="saveMovimiento">
+                    <div class="grid grid-cols-2 gap-6">
                     <div>
                         <FormularioMovimiento :formMovimiento="formMovimiento" />
                     </div>
@@ -32,6 +33,8 @@
                         </div>
                     </div>
                 </div>
+                <button class="btn btn-success btn-block mt-3" :disabled="loading">Guardar movimiento</button>
+                </form>
             </CardContent>
         </Card>
         {{ formMovimiento }}
@@ -52,6 +55,8 @@ import FormularioMovimiento from '../../Components/FormularioMovimiento.vue';
 import { useForm } from '@inertiajs/vue3';
 import { defaultMovimientoForm, MovimientoForm } from '../../types/Movimiento';
 import { Movible } from '../../types/Movible';
+import { push } from 'notivue';
+import axios from 'axios';
 
 const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva'];
 
@@ -77,4 +82,33 @@ const componenteActual = computed(() => {
 function handleMovible(movible: Movible){
     formMovimiento.movible = movible;
 }
+
+const errors = ref<{ [key: string]: string }>({});
+const loading = ref(false);
+
+const saveMovimiento = async () => {
+    loading.value = true;
+    errors.value = {};
+    const notification = push.promise("Guardando almacén...");
+
+    try {
+        const response = await axios.post(route('movimientos.store'), formMovimiento);
+        notification.resolve(response.data.success);
+        formMovimiento.reset();
+    } catch (error: any) {
+        if (error.response?.status === 422) {
+            errors.value = error.response.data.errors;
+            notification.reject({
+                title: 'Errores de validación',
+            });
+        } else {
+            notification.reject({
+                title: 'Error al guardar',
+                message: error.response?.data?.error || 'Ocurrió un problema inesperado.',
+            });
+        }
+    } finally {
+        loading.value = false;
+    }
+};
 </script>
