@@ -8,7 +8,7 @@
                 <form @submit.prevent="saveMovimiento">
                     <div class="grid grid-cols-2 gap-6">
                     <div>
-                        <FormularioMovimiento :formMovimiento="formMovimiento" />
+                        <FormularioMovimiento v-model:form="formMovible" />
                     </div>
 
                     <div>
@@ -26,7 +26,7 @@
                         </div>
                         <div v-if="componenteActual" class="mt-4">
                             <h2 class="text-xl font-semibold">Formulario de {{ tipoMovimiento }}</h2>
-                            <component :is="componenteActual" @update:form="handleMovible"/>
+                            <component :is="componenteActual" @update:form="handleMovimiento"/>
                         </div>
                         <div v-else class="text-gray-500 text-center py-4">
                             Seleccione un tipo de movimiento para continuar.
@@ -37,7 +37,7 @@
                 </form>
             </CardContent>
         </Card>
-        {{ formMovimiento }}
+        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">
@@ -52,7 +52,7 @@ import FormularioDevolucion from '../../Components/FormularioDevolucion.vue';
 import FormularioReserva from '../../Components/FormularioReserva.vue';
 import FormularioSalida from '../../Components/FormularioSalida.vue';
 import FormularioMovimiento from '../../Components/FormularioMovimiento.vue';
-import { useForm } from '@inertiajs/vue3';
+import { router, useForm } from '@inertiajs/vue3';
 import { defaultMovimientoForm, MovimientoForm } from '../../types/Movimiento';
 import { Movible } from '../../types/Movible';
 import { push } from 'notivue';
@@ -60,7 +60,7 @@ import axios from 'axios';
 
 const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva'];
 
-const formMovimiento = useForm<MovimientoForm<Movible>>(defaultMovimientoForm({}));
+const formMovible = ref<MovimientoForm>(defaultMovimientoForm());
 
 const tipoMovimiento = ref<string>('');
 
@@ -79,13 +79,18 @@ const componenteActual = computed(() => {
     }
 });
 
-function handleMovible(movible: Movible){
-    formMovimiento.movible = movible;
+
+function handleMovimiento(movimiento: any){
+    formMovible.value.movible = movimiento
 }
 
 const errors = ref<{ [key: string]: string }>({});
 const loading = ref(false);
 
+function saveMovimiento(){
+    router.post('/movimientos',formMovible.value)
+}
+/*
 const saveMovimiento = async () => {
     loading.value = true;
     errors.value = {};
@@ -111,4 +116,6 @@ const saveMovimiento = async () => {
         loading.value = false;
     }
 };
+*/
+
 </script>

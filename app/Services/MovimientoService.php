@@ -61,30 +61,6 @@ class MovimientoService
 		return $result;
 	}
 
-	public function crearMovimiento(
-        IMovible $movible,
-        Stock $stock,
-        string $descripcion,
-        float $monto,
-        string $fecha,
-        string $observaciones,
-        bool $disponible = true
-    ): bool {
-        return DB::transaction(function () use ($movible, $stock, $descripcion, $monto, $fecha, $observaciones, $disponible) {
-            $this->stockService->disponible($stock, $monto, $disponible);
-
-            $movible->movimiento()->create([
-                'stock_id' => $stock->id,
-                'descripcion' => $descripcion,
-                'monto' => $monto,
-                'fecha' => $fecha,
-                'observaciones' => $observaciones,
-            ]);
-
-            return true;
-        });
-    }
-
 }
 
 

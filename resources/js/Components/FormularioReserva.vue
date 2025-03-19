@@ -18,7 +18,7 @@ import { defineEmits, ref, watch } from "vue";
 
 const emit = defineEmits(["update:form"]);
 
-const form = ref <ReservaForm> (defaultReservaForm());
+const form = ref<Omit<ReservaForm<any>, 'movimiento'>>(defaultReservaForm());
 
 watch(form, (newForm) => {
     emit("update:form", newForm);

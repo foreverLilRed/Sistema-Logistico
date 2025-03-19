@@ -1,35 +1,34 @@
 import { LaravelObject } from "./LaravelObject";
-import { Movible } from "./Movible";
-import { PartialStock, Stock } from "./Stock";
+import { Movible, MovibleForm } from "./Movible";
+import { PartialStock } from "./Stock";
 
 export interface Movimiento<T extends Movible> extends LaravelObject {
     stock: PartialStock;
     movible: T;
-    descripcion?: Text;
-    monto: number,
-    fecha: string,
-    observaciones?: Text
+    descripcion?: string;
+    monto: number;
+    fecha: string;
+    observaciones?: string;
 }
 
-export interface MovimientoForm<T extends Movible> {
+export interface MovimientoForm {
     [key: string]: any;
     stock_id: number;
     descripcion?: string;
     monto: number;
-    fecha: Date;
+    fecha: string;
     observaciones?: string;
-    movible: T; 
+    movible: MovibleForm;  
 }
 
-export function defaultMovimientoForm<T extends Movible>(movible: T = {} as T): MovimientoForm<T> {
+export function defaultMovimientoForm(movible: MovibleForm = {}): MovimientoForm {
     return {
         stock_id: 0,
-        descripcion: undefined,
+        descripcion: "",
         monto: 0,
-        fecha: new Date(),
-        observaciones: undefined,
-        movible: movible, 
+        fecha: "",
+        observaciones: "",
+        movible, 
     };
 }
-
 

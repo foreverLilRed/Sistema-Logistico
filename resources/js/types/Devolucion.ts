@@ -1,5 +1,6 @@
 import { LaravelObject } from "./LaravelObject";
-import { Movible } from "./Movible";
+import { Movible, MovibleForm } from "./Movible";
+import { defaultMovimientoForm, MovimientoForm } from "./Movimiento";
 import { Reserva } from "./Reserva";
 
 export interface Devolucion extends Movible, LaravelObject {
@@ -9,7 +10,7 @@ export interface Devolucion extends Movible, LaravelObject {
     fecha_devolucion: string;
 }
 
-export interface DevolucionForm extends Movible {
+export interface DevolucionForm extends MovibleForm {
     [key: string]: any;
     motivo: string;
     reserva_id: number;
@@ -19,9 +20,10 @@ export interface DevolucionForm extends Movible {
 
 export function defaultDevolucionForm(): DevolucionForm {
     return {
+        movible_type: "Devolucion",
         motivo: "",
         reserva_id: 0,
-        observaciones: undefined,
-        fecha_devolucion: ""
+        observaciones: "",
+        fecha_devolucion: "",
     };
 }

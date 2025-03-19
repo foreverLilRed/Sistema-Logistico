@@ -13,8 +13,6 @@ class MovimientoController extends Controller
     }
     public function store(Request $request)
     {
-        $movimientoService = new MovimientoService();
-
-        
+        dd($request);
     }
 }
