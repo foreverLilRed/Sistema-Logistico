@@ -20,32 +20,30 @@ class MovimientoRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
-{
-    $baseRules = [
-        'stock_id' => ['required', 'integer'],
-        'descripcion' => ['nullable', 'string'],
-        'monto' => ['required', 'numeric', 'min:1'],
-        'fecha' => ['required', 'date'],
-        'observaciones' => ['nullable', 'string'],
-        'movible' => ['required', 'array'],  
-        'movible.movible_type' => ['required', 'string'],
-    ];
+    public function rules(): array{
+        $baseRules = [
+            'stock_id' => ['required', 'integer'],
+            'descripcion' => ['nullable', 'string'],
+            'monto' => ['required', 'numeric', 'min:1'],
+            'fecha' => ['required', 'date'],
+            'observaciones' => ['nullable', 'string'],
+            'movible' => ['required', 'array'],  
+            'movible.movible_type' => ['required', 'string'],
+        ];
 
-    $movibleType = $this->input('movible.movible_type');
-    $movibleClass = "App\\Models\\$movibleType";
+        $movibleType = $this->input('movible.movible_type');
+        $movibleClass = "App\\Models\\$movibleType";
 
-    if (class_exists($movibleClass)) {
-        $movibleInstance = App::make($movibleClass);
-        if (method_exists($movibleInstance, 'rules')) {
-            foreach ($movibleInstance->rules() as $key => $rule) {
-                $baseRules["movible.$key"] = $rule;
+        if (class_exists($movibleClass)) {
+            $movibleInstance = App::make($movibleClass);
+            if (method_exists($movibleInstance, 'rules')) {
+                foreach ($movibleInstance->rules() as $key => $rule) {
+                    $baseRules["movible.$key"] = $rule;
+                }
             }
         }
+
+        return $baseRules;
     }
-
-    return $baseRules;
-}
-
 
 }

@@ -6,7 +6,7 @@
             <div class="divider"></div>
             <CardContent>
                 <form @submit.prevent="saveMovimiento">
-                    <div class="grid grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
                         <FormularioMovimiento v-model:form="formMovible" />
                     </div>
@@ -37,6 +37,7 @@
                 </form>
             </CardContent>
         </Card>
+        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">
@@ -51,9 +52,7 @@ import FormularioDevolucion from '../../Components/FormularioDevolucion.vue';
 import FormularioReserva from '../../Components/FormularioReserva.vue';
 import FormularioSalida from '../../Components/FormularioSalida.vue';
 import FormularioMovimiento from '../../Components/FormularioMovimiento.vue';
-import { router, useForm } from '@inertiajs/vue3';
 import { defaultMovimientoForm, MovimientoForm } from '../../types/Movimiento';
-import { Movible } from '../../types/Movible';
 import { push } from 'notivue';
 import axios from 'axios';
 import { defaultCompraForm } from '../../types/Compra';
@@ -121,6 +120,7 @@ const saveMovimiento= async () => {
             notification.reject({
                 title: 'Errores de validación',
             });
+            console.error(error)
         } else {
             console.error(error)
             notification.reject({

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App;
 use App\Exceptions\StockInsuficienteException;
 use App\Http\Requests\MovimientoRequest;
 use App\Models\Movimiento;
@@ -17,6 +18,10 @@ class MovimientoController extends Controller
     
     public function create(){
         return Inertia::render('Movimientos/Create');
+    }
+
+    public function search(){
+        
     }
     public function store(MovimientoRequest $request)
     {
