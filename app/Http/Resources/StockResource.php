@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Services\StockService;
 
 class StockResource extends JsonResource
 {
@@ -14,11 +15,15 @@ class StockResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $stockService = app(StockService::class);
+
         return [
             'id' => $this->id,
             'item' => new ItemResource($this->item),
             'almacen' => new AlmacenResource($this->almacen),
             'unidad' => new UnidadResource($this->unidad),
+            'stock_total' => $stockService->stockTotal($this->id),
+            'stock_disponible' => $stockService->stockDisponible($this->id),
             'stock_minimo' => $this->stock_minimo
         ];
     }

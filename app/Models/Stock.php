@@ -48,15 +48,16 @@ class Stock extends Model
 
     public function scopeFilter($query, $search){
         if ($search) {
-            $query->whereHas('item', function ($q) use ($search) {
-                $q->where('nombre', 'LIKE', "%{$search}%");
-            })
-            ->orWhereHas('unidad', function ($q) use ($search) {
-                $q->where('nombre', 'LIKE', "%{$search}%");
-            })
-            ->orWhereHas('almacen', function ($q) use ($search) {
-                $q->where('nombre', 'LIKE', "%{$search}%");
-            });
+            $query->where('id', $search) // Búsqueda por ID exacto
+                ->orWhereHas('item', function ($q) use ($search) {
+                    $q->where('nombre', 'LIKE', "%{$search}%");
+                })
+                ->orWhereHas('unidad', function ($q) use ($search) {
+                    $q->where('nombre', 'LIKE', "%{$search}%");
+                })
+                ->orWhereHas('almacen', function ($q) use ($search) {
+                    $q->where('nombre', 'LIKE', "%{$search}%");
+                });
         }
     }
 }

@@ -4,6 +4,7 @@ use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
+use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UnidadController;
 use Illuminate\Foundation\Application;
@@ -60,5 +61,9 @@ Route::middleware([
     Route::prefix('movimientos')->group(function () {
         Route::post('/', [MovimientoController::class, 'store'])->name('movimientos.store');
         Route::get('/create', [MovimientoController::class, 'create'])->name('movimientos.create');
+    });
+
+    Route::prefix('reservas')->group(function(){
+        Route::get('/search',[ReservaController::class,'search'])->name('reservas.search');
     });
 });

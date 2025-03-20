@@ -12,7 +12,7 @@ import { defineEmits, ref, watch } from "vue";
 
 const emit = defineEmits(["update:form"]);
 
-const form = ref<Omit<SalidaForm<any>, 'movimiento'>>(defaultSalidaForm());
+const form = ref<SalidaForm>(defaultSalidaForm());
 
 watch(form, (newForm) => {
     emit("update:form", newForm);

@@ -17,8 +17,7 @@
         <div class="space-y-2">
             <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                 for="numeroDoc">Ingrese numero de reserva</label>
-            <input v-model="form.reserva_id" type="number" step="1" placeholder="1"
-                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50">
+            <SelectorReserva :model-value="form.reserva_id"/>
         </div>
         <div class="space-y-2">
             <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Fecha</label>
@@ -30,10 +29,11 @@
 <script setup lang="ts">
 import { defaultDevolucionForm, DevolucionForm } from '../types/Devolucion';
 import { defineEmits, ref, watch } from "vue";
+import SelectorReserva from './SelectorReserva.vue';
 
 const emit = defineEmits(["update:form"]);
 
-const form = ref<Omit<DevolucionForm<any>, 'movimiento'>>(defaultDevolucionForm());
+const form = ref<DevolucionForm>(defaultDevolucionForm());
 
 watch(form, (newForm) => {
     emit("update:form", newForm);

@@ -14,4 +14,11 @@ class Salida extends Model implements IMovible
     {
         return $this->morphOne(Movimiento::class, 'movible');
     }
+
+    public static function rules(): array
+    {
+        return [
+            'descripcion' => 'nullable|string',
+        ];
+    }
 }

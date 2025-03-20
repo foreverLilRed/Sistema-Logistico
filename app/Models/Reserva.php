@@ -14,4 +14,30 @@ class Reserva extends Model implements IMovible
     {
         return $this->morphOne(Movimiento::class, 'movible');
     }
+
+    public function scopeFilter($query, $search){
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nombre', 'LIKE', "%{$search}%");
+                
+                if (is_numeric($search)) {
+                    $q->orWhere('id', $search);
+                }
+            });
+        }
+    }
+    
+
+
+    protected $casts = [
+        'fecha' => 'date', 
+    ];
+
+    public static function rules(): array
+    {
+        return [
+            'nombre' => 'required|string',
+            'fecha' => 'required|date'
+        ];
+    }
 }

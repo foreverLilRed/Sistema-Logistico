@@ -14,4 +14,14 @@ class Compra extends Model implements IMovible
     {
         return $this->morphOne(Movimiento::class, 'movible');
     }
+
+    public static function rules(): array
+    {
+        return [
+            'tipo_documento' => 'required|string',
+            'numero_documento' => 'required|string',
+            'fecha' => 'required|date',
+            'monto' => 'required|numeric|min:1',
+        ];
+    }
 }

@@ -25,7 +25,13 @@
                         Almacen
                     </th>
                     <th scope="col" class="px-6 py-3">
-                        Stock
+                        Stock Total
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        Stock Disponible
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        Stock Mínimo
                     </th>
                     <th scope="col" class="px-6 py-3">
                         Gestionar
@@ -47,7 +53,13 @@
                         {{stock.almacen.nombre}}
                     </td>
                     <td class="px-6 py-4">
-                        Movimientos
+                        {{stock.stock_total}}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{stock.stock_disponible}}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{stock.stock_minimo}}
                     </td>
                     <td class="px-6 py-4">
                         <a href="#" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Gestionar</a>

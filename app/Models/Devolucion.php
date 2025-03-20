@@ -20,4 +20,14 @@ class Devolucion extends Model implements IMovible
     {
         return $this->morphOne(Movimiento::class, 'movible');
     }
+
+    public static function rules(): array
+    {
+        return [
+            'motivo' => 'required|string',
+            'reserva_id' => 'required|exists:reservas,id',
+            'observaciones' => 'nullable|string',
+            'fecha_devolucion' => 'required|date'
+        ];
+    }
 }

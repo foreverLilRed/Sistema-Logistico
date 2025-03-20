@@ -7,6 +7,8 @@ export interface Stock extends LaravelObject {
     item: ItemParcial;
     almacen: Almacen;
     unidad: Unidad;
+    stock_total: number,
+    stock_disponible: number
     stock_minimo: number
 }
 

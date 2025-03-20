@@ -17,7 +17,7 @@
                             <nav class="tabs space-x-1 rtl:space-x-reverse overflow-x-auto" aria-label="Tabs"
                                 role="tablist" aria-orientation="horizontal">
                                 <button type="button" v-for="tipo in tiposMovimiento" :key="tipo"
-                                    @click="tipoMovimiento = tipo"
+                                    @click="setTipoMovimiento(tipo)"
                                     class="grow btn btn-text active-tab:bg-primary active-tab:text-white hover:text-primary hover:bg-primary/20"
                                     :class="{ 'bg-primary text-white': tipoMovimiento === tipo }">
                                     {{ tipo }}
@@ -37,7 +37,6 @@
                 </form>
             </CardContent>
         </Card>
-        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">
@@ -57,6 +56,10 @@ import { defaultMovimientoForm, MovimientoForm } from '../../types/Movimiento';
 import { Movible } from '../../types/Movible';
 import { push } from 'notivue';
 import axios from 'axios';
+import { defaultCompraForm } from '../../types/Compra';
+import { defaultSalidaForm } from '../../types/Salida';
+import { defaultDevolucionForm } from '../../types/Devolucion';
+import { defaultReservaForm } from '../../types/Reserva';
 
 const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva'];
 
@@ -79,6 +82,22 @@ const componenteActual = computed(() => {
     }
 });
 
+function setTipoMovimiento(tipo: string) {
+    tipoMovimiento.value = tipo;
+    
+    formMovible.value.movible = getDefaultMovibleForm(tipo);
+}
+
+function getDefaultMovibleForm(tipo: string) {
+    const forms: Record<string, any> = {
+        "Compra": defaultCompraForm(),
+        "Salida": defaultSalidaForm(),
+        "Devolucion": defaultDevolucionForm(),
+        "Reserva": defaultReservaForm()
+    };
+
+    return forms[tipo] || {};
+}
 
 function handleMovimiento(movimiento: any){
     formMovible.value.movible = movimiento
@@ -87,19 +106,15 @@ function handleMovimiento(movimiento: any){
 const errors = ref<{ [key: string]: string }>({});
 const loading = ref(false);
 
-function saveMovimiento(){
-    router.post('/movimientos',formMovible.value)
-}
-/*
-const saveMovimiento = async () => {
+const saveMovimiento= async () => {
     loading.value = true;
     errors.value = {};
     const notification = push.promise("Guardando almacén...");
 
     try {
-        const response = await axios.post(route('movimientos.store'), formMovimiento);
+        const response = await axios.post(route('movimientos.store'), formMovible.value);
         notification.resolve(response.data.success);
-        formMovimiento.reset();
+        formMovible.value = defaultMovimientoForm();
     } catch (error: any) {
         if (error.response?.status === 422) {
             errors.value = error.response.data.errors;
@@ -107,6 +122,7 @@ const saveMovimiento = async () => {
                 title: 'Errores de validación',
             });
         } else {
+            console.error(error)
             notification.reject({
                 title: 'Error al guardar',
                 message: error.response?.data?.error || 'Ocurrió un problema inesperado.',
@@ -116,6 +132,6 @@ const saveMovimiento = async () => {
         loading.value = false;
     }
 };
-*/
+
 
 </script>
