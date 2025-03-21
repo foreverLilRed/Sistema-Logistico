@@ -15,19 +15,19 @@ class MovimientoService
     protected StockService $stockService;
 
     private array $rotacionInternaPositiva = [
-        Compra::class
-    ];
-
-    private array $rotacionInternaNegativa = [
-        Salida::class
-    ];
-
-    private array $rotacionExternaPositiva = [
         Devolucion::class
     ];
 
-    private array $rotacionExternaNegativa = [
+    private array $rotacionInternaNegativa = [
         Reserva::class
+    ];
+
+    private array $rotacionExternaPositiva = [
+        Compra::class
+    ];
+
+    private array $rotacionExternaNegativa = [
+        Salida::class
     ];
 
     public function cantidades($IdStock): array

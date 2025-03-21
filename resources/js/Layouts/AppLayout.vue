@@ -11,6 +11,7 @@ import CardDescription from '@/Components/CardDescription.vue';
 import Dashboard from '@/Components/Dashboard.vue';
 import FlashMessages from '@/Components/FlashMessages.vue';
 import { Notification, NotificationProgress, Notivue } from 'notivue';
+import Alert from '../Components/Alert.vue';
 
 const darkMode = ref(false);
 

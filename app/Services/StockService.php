@@ -14,18 +14,23 @@ class StockService
         $this->movimientoService = new MovimientoService();
     }
 
-    public function stockTotal($IdStock)
-    {
-        $cantidades = $this->movimientoService->cantidades($IdStock);
-        return $cantidades['externa']['negativos'] - $cantidades['externa']['positivos'];
+    public function stockTotal($IdStock){
+        return $this->stockExterno($IdStock);
     }
 
-    public function stockDisponible($IdStock)
-    {
+
+    public function stockDisponible($IdStock){
+        return $this->stockExterno($IdStock) + $this->stockInterno($IdStock);
+    }
+
+    public function stockInterno($IdStock){
         $cantidades = $this->movimientoService->cantidades($IdStock);
-        $stockTotal = $cantidades['externa']['positivos'] - $cantidades['externa']['negativos'];
-        $stockInterno = $cantidades['interna']['positivos'] - $cantidades['interna']['negativos'];
-        return $stockTotal + $stockInterno;
+        return $cantidades['interna']['positivos'] - $cantidades['interna']['negativos'];
+    }
+    
+    public function stockExterno($IdStock){
+        $cantidades = $this->movimientoService->cantidades($IdStock);
+        return $cantidades['externa']['positivos'] - $cantidades['externa']['negativos'];
     }
 
     public function disponible($IdStock, $cantidad, $tipo_clase, $disponible = true)

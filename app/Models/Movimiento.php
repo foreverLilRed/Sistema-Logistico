@@ -22,4 +22,17 @@ class Movimiento extends Model
     {
         return $this->belongsTo(Stock::class);
     }
+
+    public function scopeFilter($query, $search)
+    {
+        if ($search) {
+            $query->where('stock_id', $search)
+                ->orWhereHas('stock.item', function ($q) use ($search) {
+                    $q->where('nombre', 'like', "%$search%");
+                })
+                ->orWhereHas('stock.unidad', function ($q) use ($search) {
+                    $q->where('nombre', 'like', "%$search%");
+                });
+        }
+    }
 }

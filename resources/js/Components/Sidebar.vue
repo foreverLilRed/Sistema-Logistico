@@ -21,6 +21,7 @@ const navItems = [
     label: 'Movimientos',
     href: '#',
     children: [
+      { label: 'Gestionar', href: '/movimientos/' },
       { label: 'Crear', href: '/movimientos/create' },
     ],
   },

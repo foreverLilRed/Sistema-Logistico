@@ -5,23 +5,38 @@ namespace App\Http\Controllers;
 use App;
 use App\Exceptions\StockInsuficienteException;
 use App\Http\Requests\MovimientoRequest;
+use App\Http\Resources\MovimientoResource;
 use App\Models\Movimiento;
 use App\Services\StockService;
 use DB;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class MovimientoController extends Controller
 {
     
+    public function index(){
+        return Inertia::render('Movimientos/Index');
+    }
     public function create(){
         return Inertia::render('Movimientos/Create');
     }
 
-    public function search(){
-        
+    public function search(Request $request){
+        $search = $request->query('search');
+
+        $movimientos = Movimiento::filter($search)
+            ->orderBy('created_at', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return response()->json([
+            'data' => MovimientoResource::collection($movimientos),
+            'links' => $movimientos->toArray()['links'],
+        ]);
     }
     public function store(MovimientoRequest $request)
     {

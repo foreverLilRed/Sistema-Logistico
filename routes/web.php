@@ -59,6 +59,8 @@ Route::middleware([
     });
 
     Route::prefix('movimientos')->group(function () {
+        Route::get('/', [MovimientoController::class, 'index'])->name('movimientos.index');
+        Route::get('/search', [MovimientoController::class, 'search'])->name('movimientos.search');
         Route::post('/', [MovimientoController::class, 'store'])->name('movimientos.store');
         Route::get('/create', [MovimientoController::class, 'create'])->name('movimientos.create');
     });

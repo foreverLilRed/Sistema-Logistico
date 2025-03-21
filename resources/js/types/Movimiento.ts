@@ -1,5 +1,5 @@
 import { LaravelObject } from "./LaravelObject";
-import { Movible, MovibleForm } from "./Movible";
+import { defaultMovibleForm, Movible, MovibleForm } from "./Movible";
 import { PartialStock } from "./Stock";
 
 export interface Movimiento<T extends Movible> extends LaravelObject {
@@ -21,7 +21,7 @@ export interface MovimientoForm {
     movible: MovibleForm;  
 }
 
-export function defaultMovimientoForm(movible: MovibleForm = {}): MovimientoForm {
+export function defaultMovimientoForm(movible: MovibleForm = defaultMovibleForm()): MovimientoForm {
     return {
         stock_id: 0,
         descripcion: "",

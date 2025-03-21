@@ -11,6 +11,7 @@
                 <div class="flex items-center gap-2 mb-4">
                     <InputSearch placeholder="Buscar por Item, Almacén o Unidad" @searchUpdated="updateSearch"/>
                     <ModalStock @stockCreado="fetchStocks" />
+                    <FormularioAlmacen/>
                 </div>
                 <TablaStocks :stocks="stocks" :cargando="cargando" />
                 <Pagination v-if="links.length" :links="links" @cargaData="asignarPropiedades"
@@ -32,6 +33,7 @@ import Card from '../../Components/Card.vue';
 import CardContent from '../../Components/CardContent.vue';
 import CardTitle from '../../Components/CardTitle.vue';
 import CardDescription from '../../Components/CardDescription.vue';
+import FormularioAlmacen from '../../Components/FormularioAlmacen.vue';
 
 const stocks = ref<Stock[]>([]);
 const search = ref('');
