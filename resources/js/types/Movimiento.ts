@@ -13,7 +13,7 @@ export interface Movimiento<T extends Movible> extends LaravelObject {
 
 export interface MovimientoForm {
     [key: string]: any;
-    stock_id: number;
+    stock_id: number | null;
     descripcion?: string;
     monto: number;
     fecha: string;
@@ -23,7 +23,7 @@ export interface MovimientoForm {
 
 export function defaultMovimientoForm(movible: MovibleForm = defaultMovibleForm()): MovimientoForm {
     return {
-        stock_id: 0,
+        stock_id: null,
         descripcion: "",
         monto: 0,
         fecha: "",

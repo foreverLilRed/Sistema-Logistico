@@ -21,4 +21,11 @@ class Salida extends Model implements IMovible
             'descripcion' => 'nullable|string',
         ];
     }
+
+    public static function messages(): array
+    {
+        return [
+            'descripcion.string' => 'La descripcion tiene un formato invalido.',
+        ];
+    }
 }

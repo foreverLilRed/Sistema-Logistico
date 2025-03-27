@@ -30,4 +30,17 @@ class Devolucion extends Model implements IMovible
             'fecha_devolucion' => 'required|date'
         ];
     }
+
+    public static function messages(): array
+    {
+        return [
+            'motivo.required' => 'Debe ingresar un motivo.',
+            'motivo.string' => 'El motivo no tiene un formato correcto.',
+            'reserva_id.required' => 'La reserva debe ser seleccionada',
+            'reserva_id.exists' => 'La reserva no existe en la base de datos',
+            'observaciones.string' => 'Las observaciones no tienen un formato adecuado',
+            'fecha_devolucion.required' => 'La fecha de devolucion es obligatoria',
+            'fecha_devolucion.date' => 'La fecha de devolucion no tiene un formato adecuado'
+        ];
+    }
 }

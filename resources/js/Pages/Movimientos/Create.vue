@@ -8,7 +8,7 @@
                 <form @submit.prevent="saveMovimiento">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                        <FormularioMovimiento v-model:form="formMovible" />
+                        <FormularioMovimiento v-model:form="formMovible" :errores="errors" />
                     </div>
 
                     <div>
@@ -26,7 +26,7 @@
                         </div>
                         <div v-if="componenteActual" class="mt-4">
                             <h2 class="text-xl font-semibold">Formulario de {{ tipoMovimiento }}</h2>
-                            <component :is="componenteActual" @update:form="handleMovimiento"/>
+                            <component :is="componenteActual" @update:form="handleMovimiento" :errores="errors.movible"/>
                         </div>
                         <div v-else class="text-gray-500 text-center py-4">
                             Seleccione un tipo de movimiento para continuar.
@@ -37,7 +37,6 @@
                 </form>
             </CardContent>
         </Card>
-        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">

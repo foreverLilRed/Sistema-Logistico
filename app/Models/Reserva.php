@@ -40,4 +40,14 @@ class Reserva extends Model implements IMovible
             'fecha' => 'required|date'
         ];
     }
+
+    public static function messages(): array
+    {
+        return [
+            'nombre.required' => 'El nombre del empleado es obligatorio.',
+            'nombre.string' => 'El nombre no tiene el formato adecuado.',
+            'fecha.required' => 'La fecha es obligatoria',
+            'fecha.date' => 'La fecha no tiene el formato adecuado'
+        ];
+    }
 }

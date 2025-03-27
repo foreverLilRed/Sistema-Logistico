@@ -7,6 +7,7 @@ use App\Exceptions\StockInsuficienteException;
 use App\Http\Requests\MovimientoRequest;
 use App\Http\Resources\MovimientoResource;
 use App\Models\Movimiento;
+use App\Services\CompraService;
 use App\Services\StockService;
 use DB;
 use Exception;
@@ -40,35 +41,18 @@ class MovimientoController extends Controller
     }
     public function store(MovimientoRequest $request)
     {
+        $movibleType = "App\\Services\\" . $request->input('movible.movible_type')."Service";
+        $movibleClase = "App\\Models\\" . $request->input('movible.movible_type');
 
-        $stockService = new StockService();
-        
-        $movibleType = "App\\Models\\" . $request->input('movible.movible_type');
-
-        if (!class_exists($movibleType)) {
+        if (!class_exists($movibleType) || !class_exists($movibleClase) ) {
             return response()->json(['error' => 'Tipo de movimiento inválido'], 422);
         }
 
         try{
             DB::beginTransaction();
-            $stockService->disponible(
-                $request->input('stock_id'),
-                $request->input('monto'),
-                $movibleType,
-                true
-            );
 
-            $movible = $movibleType::create($request->input('movible'));
-
-            Movimiento::create([
-                'stock_id' => $request->input('stock_id'),
-                'descripcion' => $request->input('descripcion'),
-                'monto' => $request->input('monto'),
-                'fecha' => $request->input('fecha'),
-                'observaciones' => $request->input('observaciones'),
-                'movible_id' => $movible->id,
-                'movible_type' => $movibleType,
-            ]);
+            $movibleInstance = new $movibleType();
+            $movibleInstance->crearMovimiento($request->all());
 
             DB::commit();
             return response()->json(['success' => 'Movimiento creado'], 201); 

@@ -2,6 +2,28 @@
 
 namespace App\Services;
 
-class CompraService{
+use App\Rules\Compras\CantidadExcedible;
 
+class CompraService extends AbstractMovimientoService{
+    
+    public function __construct()
+    {
+        parent::__construct(); 
+
+        $this->pasosPipeline[] = new CantidadExcedible();
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
