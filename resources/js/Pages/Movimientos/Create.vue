@@ -37,8 +37,6 @@
                 </form>
             </CardContent>
         </Card>
-        <pre>{{errors}}</pre>
-        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">

@@ -22,7 +22,7 @@ class MovimientoResource extends JsonResource
             'movible' => $movible ? array_merge($movible, ['tipo' => class_basename($this->movible)]) : null,
             'descripcion' => $this->descripcion,
             'monto' => $this->monto,
-            'fecha' => Carbon::parse($this->fecha_devolucion)->translatedFormat('j \d\e F, Y'),
+            'fecha' => Carbon::parse($this->fecha)->translatedFormat('j \d\e F, Y'),
             'observaciones' => $this->observaciones,
             'creacion' => $this->created_at->translatedFormat('j \d\e F, Y - g:i a'),
             'actualizacion' => $this->updated_at->translatedFormat('j \d\e F, Y - g:i a')
