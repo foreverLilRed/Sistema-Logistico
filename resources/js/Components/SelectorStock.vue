@@ -15,6 +15,8 @@ const selectedStock = ref<Stock | null>(null);
 const dropdown = ref<HTMLElement | null>(null);
 const openUpwards = ref(false);
 
+defineExpose({fetchStocks})
+
 watch(() => props.modelValue, (newVal) => {
     selectedStock.value = stocks.value.find(c => c.id === newVal) || null;
 });

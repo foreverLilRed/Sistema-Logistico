@@ -56,7 +56,7 @@ const props = defineProps<{
 
 const emit = defineEmits(["update:form"]);
 
-const form = ref<Omit<CompraForm<any>, 'movimiento'>>(defaultCompraForm());
+const form = ref<CompraForm>(defaultCompraForm());
 
 import { ref, computed } from "vue";
 import InputError from './InputError.vue';
@@ -86,4 +86,11 @@ const handleBlur = () => {
 watch(form, (newForm) => {
     emit("update:form", newForm);
 }, { deep: true });
+
+function resetForm() {
+  Object.assign(form.value, defaultCompraForm());
+  rawMonto.value = "";
+}
+
+defineExpose({resetForm})
 </script>

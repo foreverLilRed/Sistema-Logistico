@@ -1,6 +1,5 @@
 import { LaravelObject } from "./LaravelObject";
 import { Movible, MovibleForm } from "./Movible";
-import { defaultMovimientoForm, MovimientoForm } from "./Movimiento";
 
 export interface Reserva extends Movible, LaravelObject {
     nombre: string;

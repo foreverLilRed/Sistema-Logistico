@@ -4,7 +4,7 @@
         <div class="w-full grid grid-cols-2 gap-4">
             <div class="space-y-2">
                 <label class="text-sm font-medium">Stock</label>
-                <SelectorStock v-model="localForm.stock_id" />
+                <SelectorStock ref="selectorRef" v-model="localForm.stock_id" />
                 <template v-for="error in errores.stock_id">
                     <InputError :message="error" />
                 </template>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps, defineEmits, computed } from 'vue';
+import { defineProps, defineEmits, computed, ref } from 'vue';
 import { MovimientoForm } from '../types/Movimiento';
 import SelectorStock from './SelectorStock.vue';
 import InputError from './InputError.vue';
@@ -63,4 +63,12 @@ const localForm = computed({
     get: () => props.form,
     set: (value) => emit('update:form', value)
 });
+
+const selectorRef = ref(null);
+
+function actualizarFormulario(){
+    selectorRef.value.fetchStocks()
+}
+
+defineExpose({actualizarFormulario})
 </script>

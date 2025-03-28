@@ -37,9 +37,8 @@ class MovimientoRequest extends FormRequest
             $movibleClass = "App\\Models\\{$movibleType}";
 
             if (class_exists($movibleClass) && method_exists($movibleClass, 'rules')) {
-                $baseRules['movible.data'] = ['required', 'array'];
                 foreach ($movibleClass::rules() as $key => $rule) {
-                    $baseRules["movible.data.{$key}"] = is_array($rule) ? $rule : explode('|', $rule);
+                    $baseRules["movible.{$key}"] = is_array($rule) ? $rule : explode('|', $rule);
                 }
             }
         }
@@ -64,8 +63,6 @@ class MovimientoRequest extends FormRequest
             'observaciones.string' => 'Las observaciones deben ser un texto válido.',
             'movible.required' => 'El campo movible es obligatorio.',
             'movible.movible_type.required' => 'El tipo de movimiento es obligatorio.',
-            'movible.data.required' => 'Los datos del movimiento son obligatorios.',
-            'movible.data.array' => 'Los datos del movimiento deben ser un objeto.',
         ];
 
         if ($this->has('movible.movible_type')) {
@@ -74,7 +71,7 @@ class MovimientoRequest extends FormRequest
 
             if (class_exists($movibleClass) && method_exists($movibleClass, 'messages')) {
                 foreach ($movibleClass::messages() as $key => $message) {
-                    $baseMessages["movible.data.{$key}"] = $message;
+                    $baseMessages["movible.{$key}"] = $message;
                 }
             }
         }
@@ -89,7 +86,6 @@ class MovimientoRequest extends FormRequest
     {
         $attributes = [
             'movible.movible_type' => 'tipo de movimiento',
-            'movible.data' => 'datos del movimiento',
         ];
 
         if ($this->has('movible.movible_type')) {
@@ -99,11 +95,11 @@ class MovimientoRequest extends FormRequest
             if (class_exists($movibleClass)) {
                 if (method_exists($movibleClass, 'attributes')) {
                     foreach ($movibleClass::attributes() as $key => $attribute) {
-                        $attributes["movible.data.{$key}"] = $attribute;
+                        $attributes["movible.{$key}"] = $attribute;
                     }
                 } else if (method_exists($movibleClass, 'rules')) {
                     foreach (array_keys($movibleClass::rules()) as $key) {
-                        $attributes["movible.data.{$key}"] = str_replace('_', ' ', $key);
+                        $attributes["movible.{$key}"] = str_replace('_', ' ', $key);
                     }
                 }
             }
@@ -119,16 +115,17 @@ class MovimientoRequest extends FormRequest
     {
         $errors = $validator->errors()->toArray();
 
-        // Reorganizar los errores para agrupar los de movible.data bajo movible
         $organizedErrors = [];
         $movibleErrors = [];
 
         foreach ($errors as $field => $messages) {
-            if (str_starts_with($field, 'movible.data.')) {
-                $nestedField = str_replace('movible.data.', '', $field);
-                $movibleErrors[$nestedField] = $messages;
-            } elseif (str_starts_with($field, 'movible.')) {
-                $movibleErrors[$field] = $messages;
+            if (str_starts_with($field, 'movible.')) {
+                $nestedField = str_replace('movible.', '', $field);
+                if ($nestedField !== 'movible_type') {
+                    $movibleErrors[$nestedField] = $messages;
+                } else {
+                    $organizedErrors[$field] = $messages;
+                }
             } else {
                 $organizedErrors[$field] = $messages;
             }

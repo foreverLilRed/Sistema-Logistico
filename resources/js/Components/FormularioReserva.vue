@@ -34,4 +34,11 @@ const form = ref<Omit<ReservaForm<any>, 'movimiento'>>(defaultReservaForm());
 watch(form, (newForm) => {
     emit("update:form", newForm);
 }, { deep: true });
+
+function resetForm() {
+  Object.assign(form.value, defaultReservaForm());
+}
+
+defineExpose({resetForm})
+
 </script>

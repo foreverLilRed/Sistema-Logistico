@@ -8,7 +8,7 @@
                 <form @submit.prevent="saveMovimiento">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                        <FormularioMovimiento v-model:form="formMovible" :errores="errors" />
+                        <FormularioMovimiento ref="FormMovimientoRef" v-model:form="formMovible" :errores="errors" />
                     </div>
 
                     <div>
@@ -26,7 +26,7 @@
                         </div>
                         <div v-if="componenteActual" class="mt-4">
                             <h2 class="text-xl font-semibold">Formulario de {{ tipoMovimiento }}</h2>
-                            <component :is="componenteActual" @update:form="handleMovimiento" :errores="errors.movible"/>
+                            <component :is="componenteActual" @update:form="handleMovimiento" :errores="errors.movible" ref="hijoRef"/>
                         </div>
                         <div v-else class="text-gray-500 text-center py-4">
                             Seleccione un tipo de movimiento para continuar.
@@ -37,6 +37,8 @@
                 </form>
             </CardContent>
         </Card>
+        <pre>{{errors}}</pre>
+        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">
@@ -113,15 +115,14 @@ const saveMovimiento= async () => {
         const response = await axios.post(route('movimientos.store'), formMovible.value);
         notification.resolve(response.data.success);
         formMovible.value = defaultMovimientoForm();
+        actualizarFormularios()
     } catch (error: any) {
         if (error.response?.status === 422) {
             errors.value = error.response.data.errors;
             notification.reject({
                 title: 'Errores de validación',
             });
-            console.error(error)
         } else {
-            console.error(error)
             notification.reject({
                 title: 'Error al guardar',
                 message: error.response?.data?.error || 'Ocurrió un problema inesperado.',
@@ -132,5 +133,14 @@ const saveMovimiento= async () => {
     }
 };
 
+const hijoRef = ref(null);
+const FormMovimientoRef = ref(null)
+
+const actualizarFormularios = () => {
+  if (hijoRef.value && FormMovimientoRef.value) {
+    hijoRef.value.resetForm();
+    FormMovimientoRef.value.actualizarFormulario();
+  }
+};
 
 </script>

@@ -58,4 +58,10 @@ const form = ref<DevolucionForm>(defaultDevolucionForm());
 watch(form, (newForm) => {
     emit("update:form", newForm);
 }, { deep: true });
+
+function resetForm() {
+  Object.assign(form.value, defaultDevolucionForm());
+}
+
+defineExpose({resetForm})
 </script>

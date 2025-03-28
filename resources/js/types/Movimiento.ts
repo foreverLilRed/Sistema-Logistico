@@ -19,6 +19,7 @@ export interface MovimientoForm {
     fecha: string;
     observaciones?: string;
     movible: MovibleForm;  
+    errors?: Object
 }
 
 export function defaultMovimientoForm(movible: MovibleForm = defaultMovibleForm()): MovimientoForm {

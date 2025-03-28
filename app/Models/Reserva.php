@@ -27,8 +27,6 @@ class Reserva extends Model implements IMovible
         }
     }
     
-
-
     protected $casts = [
         'fecha' => 'date', 
     ];

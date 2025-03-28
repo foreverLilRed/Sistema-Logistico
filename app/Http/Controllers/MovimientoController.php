@@ -44,9 +44,12 @@ class MovimientoController extends Controller
         $movibleType = "App\\Services\\" . $request->input('movible.movible_type')."Service";
         $movibleClase = "App\\Models\\" . $request->input('movible.movible_type');
 
-        if (!class_exists($movibleType) || !class_exists($movibleClase) ) {
-            return response()->json(['error' => 'Tipo de movimiento inválido'], 422);
+        if (!class_exists($movibleType) || !class_exists($movibleClase)) {
+            return response()->json([
+                'error' => "Tipo de movimiento inválido: {$movibleType}, {$movibleClase}"
+            ], 422);
         }
+        
 
         try{
             DB::beginTransaction();
