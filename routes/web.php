@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
 use App\Http\Controllers\ReservaController;
@@ -67,5 +68,9 @@ Route::middleware([
 
     Route::prefix('reservas')->group(function(){
         Route::get('/search',[ReservaController::class,'search'])->name('reservas.search');
+    });
+
+    Route::prefix('inventario')->group(function(){
+        Route::get('/',[InventarioController::class,'index'])->name('inventario');
     });
 });

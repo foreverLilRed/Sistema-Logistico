@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Stock extends Model
@@ -59,5 +60,15 @@ class Stock extends Model
                     $q->where('nombre', 'LIKE', "%{$search}%");
                 });
         }
+    }
+
+    public function costoTotal(){
+        return $this->movimientos()
+            ->whereHas('movible', function ($query) {
+                $query->where('movible_type', Compra::class);
+            })
+                ->with('movible')
+                    ->get()
+                        ->sum(fn ($movimiento) => $movimiento->movible->monto);
     }
 }
