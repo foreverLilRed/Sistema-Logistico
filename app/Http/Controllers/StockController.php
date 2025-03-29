@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\StockResource;
 use App\Models\Stock;
+use App\Services\InventarioService;
 use App\Services\MovimientoService;
 use App\Services\StockService;
 use DB;
@@ -13,9 +14,36 @@ use Inertia\Inertia;
 
 class StockController extends Controller
 {
-    
+    private StockService $stockService;
+    private InventarioService $inventarioService;
+
+    public function __construct(StockService $stockService, InventarioService $inventarioService)
+    {
+        $this->stockService = $stockService;
+        $this->inventarioService = $inventarioService;
+    }
     public function index(){
-        return Inertia::render('Stocks/Index');
+
+        $stockTotal = Stock::all()->sum(function ($stock) {
+            return $this->stockService->stockTotal($stock->id);
+        });
+
+        $stockDisponible = Stock::all()->sum(function ($stock) {
+            return $this->stockService->stockDisponible($stock->id);
+        });
+
+        $valor = Stock::all()->sum(function($stock){
+            return $stock->costoTotal();
+        });
+
+        $predominante = $this->inventarioService->categoriaPredomintanteGeneral();
+
+        return Inertia::render('Stocks/Index', [
+            'total' => $stockTotal,
+            'disponible' => $stockDisponible,
+            'valor' => $valor,
+            'predominante' => $predominante->nombre
+        ]);
     }
 
     public function search(Request $request){

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Interfaces\IMovible;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -62,13 +63,36 @@ class Stock extends Model
         }
     }
 
-    public function costoTotal(){
+    public function movibles($movible){
         return $this->movimientos()
-            ->whereHas('movible', function ($query) {
-                $query->where('movible_type', Compra::class);
-            })
-                ->with('movible')
-                    ->get()
-                        ->sum(fn ($movimiento) => $movimiento->movible->monto);
+                ->whereHas('movible', function ($query) use ($movible) {
+                    $query->where('movible_type', $movible);
+                })
+                    ->with('movible');
+    }
+    
+    public function costoTotal(){
+        $compras = $this->movibles(Compra::class)->get();
+
+        if($compras->isEmpty()){
+            return 0;
+        }
+        return $compras->sum(fn ($movimiento) => $movimiento->movible->monto);
+    }
+
+    public function costoUnitario(){
+
+        $compras = $this->movibles(Compra::class)->get();
+
+        if($compras->isEmpty()){
+            return 0;
+        }
+
+        $items = $compras->sum(fn ($movimiento) => $movimiento->monto);
+
+        return round(
+            $this->costoTotal() / $items,
+            2
+        );
     }
 }

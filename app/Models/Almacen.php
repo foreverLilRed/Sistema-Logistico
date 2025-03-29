@@ -9,6 +9,10 @@ class Almacen extends Model
     protected $table = 'almacenes';
     protected $fillable = ['nombre', 'direccion'];
 
+    public function stocks(){
+        return $this->hasMany(Stock::class);
+    }
+
     public function scopeFilter($query, $search)
     {
         if ($search) {

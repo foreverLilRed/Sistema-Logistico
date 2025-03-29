@@ -4,12 +4,14 @@ import { LaravelObject } from "./LaravelObject";
 import { Unidad } from "./Unidad";
 
 export interface Stock extends LaravelObject {
-    item: ItemParcial;
-    almacen: Almacen;
-    unidad: Unidad;
-    stock_total: number,
+    item: ItemParcial
+    almacen: Almacen
+    unidad: Unidad
+    stock_total: number
     stock_disponible: number
     stock_minimo: number
+    costo_total: number
+    costo_unitario: number
 }
 
 export type PartialStock = Partial<Stock>

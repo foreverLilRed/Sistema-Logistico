@@ -13,13 +13,19 @@
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                 <tr>
                     <th scope="col" class="px-6 py-3">
-                        Identificador
+                        #
                     </th>
                     <th scope="col" class="px-6 py-3">
                         Item
                     </th>
                     <th scope="col" class="px-6 py-3">
                         Unidad
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        Costo Unitario
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        Costo Total
                     </th>
                     <th scope="col" class="px-6 py-3">
                         Almacen
@@ -48,6 +54,12 @@
                     </td>
                     <td class="px-6 py-4">
                         {{stock.unidad.nombre}}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{stock.costo_unitario}}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{stock.costo_total}}
                     </td>
                     <td class="px-6 py-4">
                         {{stock.almacen.nombre}}

@@ -24,7 +24,9 @@ class StockResource extends JsonResource
             'unidad' => new UnidadResource($this->unidad),
             'stock_total' => $stockService->stockTotal($this->id),
             'stock_disponible' => $stockService->stockDisponible($this->id),
-            'stock_minimo' => $this->stock_minimo
+            'stock_minimo' => $this->stock_minimo,
+            'costo_total' => $this->costoTotal(),
+            'costo_unitario' => $this->costoUnitario()
         ];
     }
 }
