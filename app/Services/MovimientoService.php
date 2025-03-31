@@ -30,6 +30,21 @@ class MovimientoService
         Salida::class
     ];
 
+
+    public function ingresos(){
+        return array_merge(
+            $this->rotacionExternaPositiva,
+            $this->rotacionInternaPositiva
+        );
+    }
+
+    public function salidas(){
+        return array_merge(
+            $this->rotacionExternaNegativa,
+            $this->rotacionInternaNegativa
+        );
+    }
+
     public function cantidades($IdStock): array
     {
         $stock = Stock::where('id','=', $IdStock)->firstOrFail();
@@ -61,4 +76,5 @@ class MovimientoService
     {
         return in_array($tipo_clase, array_merge($this->rotacionExternaNegativa, $this->rotacionInternaNegativa));
     }
+
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
 use App\Http\Controllers\ReservaController;
+use App\Http\Controllers\ResumenIngresosController;
 use App\Http\Controllers\RotacionesController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UnidadController;
@@ -76,11 +77,11 @@ Route::middleware([
         Route::get('/',[InventarioController::class,'index'])->name('inventario');
     });
 
-    Route::prefix('rotaciones')->group(function(){
-        Route::get('/ingresos',[RotacionesController::class,'ingresos'])->name('rotaciones.ingresos');
-    });
-
     Route::prefix('configuracion')->group(function(){
         Route::get('/',[ConfiguracionController::class,'index']);
+    });
+
+    Route::prefix('invokables')->group(function(){
+        Route::get('/resumen-ingresos',ResumenIngresosController::class);
     });
 });
