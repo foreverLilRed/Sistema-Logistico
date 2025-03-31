@@ -1,6 +1,7 @@
 <template>
     <AppLayout>
-        <Card class="p-4">
+        <ResumenIngresos />
+        <Card class="p-4 mt-4">
             <CardTitle class="text-xl">
                 Lista de Movimientos
             </CardTitle>
@@ -31,6 +32,7 @@ import CardContent from '../../Components/CardContent.vue';
 import CardTitle from '../../Components/CardTitle.vue';
 import CardDescription from '../../Components/CardDescription.vue';
 import InputSearch from '../../Components/InputSearch.vue';
+import ResumenIngresos from '../../Components/ResumenIngresos.vue';
 
 const movimientos = ref<Movimiento<Movible>[]>([]);
 const search = ref('');
