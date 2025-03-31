@@ -19,6 +19,7 @@ const navItems = [
       { label: 'Crear', href: '/items/create' },
     ],
   },
+  { label: 'Stocks', href: '/stocks', icon: 'M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4' },
   {
     label: 'Movimientos',
     href: '#',
@@ -28,7 +29,21 @@ const navItems = [
       { label: 'Crear', href: '/movimientos/create' },
     ],
   },
-  { label: 'Stocks', href: '/stocks', icon: 'M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4' },
+  {
+    label: 'Rotaciones',
+    href: '#',
+    icon: 'M12 6a6 6 0 1 0 0 12M5 13h14m-8 0l3-3m-3 3l3 3',
+    children: [
+      { label: 'General', href: '/rotaciones/' },
+      { label: 'Ingresos', href: '/rotaciones/ingresos' },
+      { label: 'Salidas', href: '/rotaciones/salidas' }
+    ]
+  },
+  {
+    label: 'Configuración',
+    href: '/configuracion',
+    icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z',
+}
 ];
 
 const currentPath = computed(() => page.url);
@@ -79,7 +94,8 @@ navItems.forEach((item, index) => {
               isActive(item) ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''
             ]">
               <div class="flex items-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="item.icon" />
                 </svg>
                 <span v-if="!collapsed">{{ item.label }}</span>
@@ -93,7 +109,8 @@ navItems.forEach((item, index) => {
             </button>
 
             <transition name="dropdown">
-              <ul v-if="(openDropdown === index || isActive(item)) && !collapsed" class="ml-4 mt-1 space-y-1 border-l border-gray-300 pl-3">
+              <ul v-if="(openDropdown === index || isActive(item)) && !collapsed"
+                class="ml-4 mt-1 space-y-1 border-l border-gray-300 pl-3">
                 <li v-for="(subItem, subIndex) in item.children" :key="subIndex">
                   <a :href="subItem.href" :class="[
                     'block px-3 py-1 text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground rounded-md',
@@ -110,7 +127,8 @@ navItems.forEach((item, index) => {
             'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
             isActive(item) ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''
           ]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="item.icon" />
             </svg>
             <span v-if="!collapsed">{{ item.label }}</span>

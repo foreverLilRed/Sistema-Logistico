@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
 use App\Http\Controllers\ReservaController;
+use App\Http\Controllers\RotacionesController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UnidadController;
 use Illuminate\Foundation\Application;
@@ -72,5 +74,13 @@ Route::middleware([
 
     Route::prefix('inventario')->group(function(){
         Route::get('/',[InventarioController::class,'index'])->name('inventario');
+    });
+
+    Route::prefix('rotaciones')->group(function(){
+        Route::get('/ingresos',[RotacionesController::class,'ingresos'])->name('rotaciones.ingresos');
+    });
+
+    Route::prefix('configuracion')->group(function(){
+        Route::get('/',[ConfiguracionController::class,'index']);
     });
 });
