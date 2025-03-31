@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App;
+use App\Exceptions\DevolucionIncompletaExcepction;
 use App\Exceptions\StockInsuficienteException;
 use App\Http\Requests\MovimientoRequest;
 use App\Http\Resources\MovimientoResource;
@@ -62,9 +63,12 @@ class MovimientoController extends Controller
         } catch (StockInsuficienteException $e) {
             DB::rollBack();
             return response()->json(['error' => $e->getMessage()], 400);
+        } catch (DevolucionIncompletaExcepction $e) {
+            DB::rollBack();
+            return response()->json(['error' => $e->getMessage()], 400);
         } catch (ModelNotFoundException $e) {
             DB::rollBack();
-            return response()->json(['error' => 'Registro no encontrado'], 404);
+            return response()->json(['error' => $e->getMessage()], 404);
         } catch (QueryException $e) {
             DB::rollBack();
             return response()->json(['error' => 'Error en la base de datos: ' . $e->getMessage()], 500);

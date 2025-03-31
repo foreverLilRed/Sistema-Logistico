@@ -37,6 +37,7 @@
                 </form>
             </CardContent>
         </Card>
+        {{ formMovible }}
     </AppLayout>
 </template>
 <script setup lang="ts">

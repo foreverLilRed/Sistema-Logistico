@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Exceptions\DevolucionIncompletaExcepction;
 use App\Exceptions\StockInsuficienteException;
 use App\Models\Movimiento;
 use App\Rules\StockDisponible;
 use DB;
 use Exception;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class AbstractMovimientoService{
     protected array $pasosPipeline = [];
@@ -52,6 +54,12 @@ class AbstractMovimientoService{
         } catch (StockInsuficienteException $e) {
             DB::rollBack();
             throw new StockInsuficienteException($e->getMessage());
+        } catch (DevolucionIncompletaExcepction $e) {
+            DB::rollBack();
+            throw new DevolucionIncompletaExcepction($e->getMessage());
+        } catch (ModelNotFoundException $e){
+            DB::rollBack();
+            throw new ModelNotFoundException($e->getMessage());
         } catch (Exception $e) {
             DB::rollBack();
             throw new Exception($e->getMessage());

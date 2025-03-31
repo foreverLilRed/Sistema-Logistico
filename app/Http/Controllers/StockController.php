@@ -42,7 +42,7 @@ class StockController extends Controller
             'total' => $stockTotal,
             'disponible' => $stockDisponible,
             'valor' => $valor,
-            'predominante' => $predominante->nombre
+            'predominante' => $predominante->nombre ?? 'Inexistente'
         ]);
     }
 
