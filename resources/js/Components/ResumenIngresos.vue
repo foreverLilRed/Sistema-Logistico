@@ -1,6 +1,7 @@
 <template>
-    <h1 class="text-2xl font-bold mb-2">Resumen de Ingresos del mes</h1>
-    <div class="grid grid-cols-4 gap-3">
+    <div>
+        <h1 class="text-2xl font-bold mb-2">Resumen de Ingresos del mes</h1>
+        <div class="grid md:grid-cols-2 grid-cols-4 gap-3">
             <Card class="p-2">
                 <CardTitle>
                     Fecha de ingreso de mes
@@ -34,6 +35,7 @@
                 </CardContent>
             </Card>
         </div>
+    </div>
 </template>
 <script setup>
 import axios from 'axios';
@@ -42,7 +44,7 @@ import Card from './Card.vue';
 import CardTitle from './CardTitle.vue';
 import CardContent from './CardContent.vue';
 
-const data = ref({}) 
+const data = ref({})
 
 onMounted(() => {
     axios

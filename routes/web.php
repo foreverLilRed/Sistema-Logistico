@@ -8,6 +8,7 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\ResumenIngresosController;
+use App\Http\Controllers\ResumenSalidasController;
 use App\Http\Controllers\RotacionesController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UnidadController;
@@ -83,5 +84,6 @@ Route::middleware([
 
     Route::prefix('invokables')->group(function(){
         Route::get('/resumen-ingresos',ResumenIngresosController::class);
+        Route::get('/resumen-salidas',ResumenSalidasController::class);
     });
 });

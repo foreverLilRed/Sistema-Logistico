@@ -13,6 +13,9 @@ class Item extends Model
         return $this->belongsTo(Categoria::class);
     }
 
+    public function stocks(){
+        return $this->hasMany(Stock::class);
+    }
     public function scopeFilter($query, $search)
     {
         if ($search) {
