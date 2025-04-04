@@ -14,9 +14,6 @@
                         ID
                     </th>
                     <th scope="col" class="px-6 py-3">
-                        Stock
-                    </th>
-                    <th scope="col" class="px-6 py-3">
                         Unidad
                     </th>
                     <th scope="col" class="px-6 py-3">
@@ -32,6 +29,9 @@
                         Tipo
                     </th>
                     <th scope="col" class="px-6 py-3">
+                        Stock
+                    </th>
+                    <th scope="col" class="px-6 py-3">
                         Solicitante
                     </th>
                 </tr>
@@ -41,9 +41,6 @@
                     <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                         {{ movimiento.id }}
                     </th>
-                    <td class="px-6 py-4">
-                        <PopoverStock :stock="movimiento.stock" :key="movimiento.stock.id"/>
-                    </td>
                     <td class="px-6 py-4 gap-3">
                         {{ movimiento.stock.unidad?.nombre }}
                     </td>
@@ -59,6 +56,9 @@
                     <td class="px-6 py-4 flex items-center gap-3">
                         <TipoMovimientoBadge :type="movimiento.movible.tipo"/>
                         <TipoMovimientoSvg :status="movimiento.movible.tipo"/>
+                    </td>
+                    <td class="px-6 py-4">
+                        <PopoverStock :stock="movimiento.stock" :key="movimiento.stock.id"/>
                     </td>
                     <td class="px-6 py-4">
                         {{movimiento.solicitante.encargado}}
