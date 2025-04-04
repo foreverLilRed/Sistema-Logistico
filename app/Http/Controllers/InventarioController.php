@@ -16,8 +16,6 @@ class InventarioController extends Controller
     }
 
     public function index(){
-        return Inertia::render('Inventarios/Index',[
-            'data' => $this->inventarioService->reporteUnico()
-        ]);
+        return Inertia::render('Inventarios/Index',);
     }
 }

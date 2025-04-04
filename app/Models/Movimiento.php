@@ -8,13 +8,16 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Movimiento extends Model
 {
     protected $table = 'movimientos';
-    protected $fillable = ['stock_id', 'movible_id', 'movible_type', 'descripcion', 'monto', 'fecha', 'observaciones'];
+    protected $fillable = ['stock_id', 'movible_id', 'movible_type', 'solicitante_id', 'monto', 'fecha', 'observaciones'];
 
     public function movible(): MorphTo
     {
         return $this->morphTo();
     }
 
+    public function solicitante(){
+        return $this->belongsTo(Solicitante::class);
+    }
     /**
      * Relación con el stock.
      */

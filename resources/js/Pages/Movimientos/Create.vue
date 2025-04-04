@@ -58,6 +58,7 @@ import { defaultCompraForm } from '../../types/Compra';
 import { defaultSalidaForm } from '../../types/Salida';
 import { defaultDevolucionForm } from '../../types/Devolucion';
 import { defaultReservaForm } from '../../types/Reserva';
+import SelectorSolicitante from '../../Components/SelectorSolicitante.vue';
 
 const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva'];
 

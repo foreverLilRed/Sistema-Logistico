@@ -6,6 +6,7 @@ use App\Models\Compra;
 use App\Models\Devolucion;
 use App\Models\Reserva;
 use App\Models\Salida;
+use App\Repositories\UserRepositoryInterface;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -20,7 +21,7 @@ class MovimientoResource extends JsonResource
             'id' => $this->id,
             'stock' => new StockResource($this->stock),
             'movible' => $movible ? array_merge($movible, ['tipo' => class_basename($this->movible)]) : null,
-            'descripcion' => $this->descripcion,
+            'solicitante' => new SolicitanteResource($this->solicitante),
             'monto' => $this->monto,
             'fecha' => Carbon::parse($this->fecha)->translatedFormat('j \d\e F, Y'),
             'observaciones' => $this->observaciones,

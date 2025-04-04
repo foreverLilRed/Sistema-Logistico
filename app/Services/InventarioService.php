@@ -17,6 +17,26 @@ class InventarioService
         $this->stockService = $stockService;
     }
 
+    public function getStockTotal($almacenId, $inicio, $fin){
+        return $this->getEntradasEnFechas($almacenId, $inicio, $fin) - $this->getSalidasEnFechas($almacenId, $inicio, $fin);
+    }
+
+    public function getEntradasEnFechas($almacenId, $inicio, $fin){
+        $almacen = Almacen::find($almacenId);
+
+        return $almacen->stocks->sum(function($stock) use ($inicio, $fin){
+            return $this->stockService->getEntradasEnFechas($stock->id, $inicio, $fin);
+        });
+    }
+
+    public function getSalidasEnFechas($almacenId, $inicio, $fin){
+        $almacen = Almacen::find($almacenId);
+
+        return $almacen->stocks->sum(function($stock) use ($inicio, $fin){
+            return $this->stockService->getSalidasEnFechas($stock->id, $inicio, $fin);
+        });
+    }
+
     public function stockTotal($almacenId){
         $almacen = Almacen::find($almacenId);
 

@@ -11,10 +11,9 @@
             </div>
 
             <div class="space-y-2">
-                <label class="text-sm font-medium">Descripción</label>
-                <input v-model="localForm.descripcion" type="text"
-                    class="w-full border border-input bg-background px-3 py-2 text-sm rounded-md">
-                <template v-for="error in errores.descripcion">
+                <label class="text-sm font-medium">Solicitante</label>
+                <SelectorSolicitante ref="selectorRefSolicitante" v-model="localForm.solicitante_id"/>
+                <template v-for="error in errores.solicitante_id">
                     <InputError :message="error" />
                 </template>
             </div>
@@ -51,6 +50,7 @@ import { defineProps, defineEmits, computed, ref } from 'vue';
 import { MovimientoForm } from '../types/Movimiento';
 import SelectorStock from './SelectorStock.vue';
 import InputError from './InputError.vue';
+import SelectorSolicitante from './SelectorSolicitante.vue';
 
 const props = defineProps<{
     form: MovimientoForm,
@@ -65,9 +65,11 @@ const localForm = computed({
 });
 
 const selectorRef = ref(null);
+const selectorRefSolicitante = ref(null);
 
 function actualizarFormulario(){
     selectorRef.value.fetchStocks()
+    selectorRefSolicitante.value.fetchSolicitantes()
 }
 
 defineExpose({actualizarFormulario})

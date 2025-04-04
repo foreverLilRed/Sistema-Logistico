@@ -1,7 +1,8 @@
 <template>
     <div class="relative overflow-x-auto sm:rounded-lg">
-        <div v-if="cargando" class="flex justify-center items-center p-6">
-            <span class="loading loading-dots"></span>
+        <div v-if="cargando" class="flex justify-center items-center p-6 gap-2">
+            <p class="text-sm">Cargando</p>
+            <span class="loading loading-bars loading-xs"></span>
         </div>
         <div v-else-if="!movimientos.length" class="p-6 text-center text-gray-500">
             No hay resultados disponibles.
@@ -10,7 +11,7 @@
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                 <tr>
                     <th scope="col" class="px-6 py-3">
-                        Identificador
+                        ID
                     </th>
                     <th scope="col" class="px-6 py-3">
                         Stock
@@ -31,7 +32,7 @@
                         Tipo
                     </th>
                     <th scope="col" class="px-6 py-3">
-                        Gestionar
+                        Solicitante
                     </th>
                 </tr>
             </thead>
@@ -60,7 +61,7 @@
                         <TipoMovimientoSvg :status="movimiento.movible.tipo"/>
                     </td>
                     <td class="px-6 py-4">
-                        <a href="#" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Gestionar</a>
+                        {{movimiento.solicitante.encargado}}
                     </td>
                 </tr>
             </tbody>

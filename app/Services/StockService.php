@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App;
 use App\Exceptions\StockInsuficienteException;
 use App\Models\Stock;
 use Illuminate\Container\Container;
@@ -12,6 +13,24 @@ class StockService
     public function __construct()
     {
         $this->movimientoService = new MovimientoService();
+    }
+
+    public function getEntradasEnFechas($idStock ,$inicio, $fin){
+        $stock = Stock::find($idStock);
+
+        return $stock->movimientos()
+            ->whereBetween('fecha', [$inicio, $fin])
+            ->whereIn('movible_type', $this->movimientoService->ingresos())
+            ->sum('monto');
+    }
+
+    public function getSalidasEnFechas($idStock ,$inicio, $fin){
+        $stock = Stock::find($idStock);
+
+        return $stock->movimientos()
+            ->whereBetween('fecha', [$inicio, $fin])
+            ->whereIn('movible_type', $this->movimientoService->salidas())
+            ->sum('monto');
     }
 
     public function stockTotal($IdStock){

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Almacen;
 use App\Models\Solicitante;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -20,6 +21,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Pedro',
             'email' => 'projasma2002@gmail.com',
             'password' => '123456789'
+        ]);
+
+        Almacen::create([
+            'nombre' => 'Almacen Principal',
+            'direccion' => 'Primer Piso'
         ]);
 
         Solicitante::insert([

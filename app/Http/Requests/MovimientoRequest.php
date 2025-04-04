@@ -3,12 +3,21 @@
 namespace App\Http\Requests;
 
 use App;
+use App\Repositories\UserRepositoryInterface;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
 class MovimientoRequest extends FormRequest
 {
+
+    private UserRepositoryInterface $userRepository;
+
+    public function __construct(UserRepositoryInterface $userRepository)
+    {
+        parent::__construct();
+        $this->userRepository = $userRepository;
+    }
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -24,7 +33,11 @@ class MovimientoRequest extends FormRequest
     {
         $baseRules = [
             'stock_id' => ['required', 'exists:stocks,id'],
-            'descripcion' => ['nullable', 'string'],
+            'solicitante_id' => ['required', function ($attribute, $value, $fail) {
+                if (!$this->userRepository->existe($value)) {
+                    $fail("El solicitante con ID {$value} no existe.");
+                }
+            }],
             'monto' => ['required', 'numeric', 'min:0.01'],
             'fecha' => ['required', 'date'],
             'observaciones' => ['nullable', 'string'],

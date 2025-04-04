@@ -40,7 +40,7 @@ class AbstractMovimientoService{
     
             Movimiento::create([
                 'stock_id' => $data['stock_id'],
-                'descripcion' => $data['descripcion'],
+                'solicitante_id' => $data['solicitante_id'],
                 'monto' => $data['monto'],
                 'fecha' => $data['fecha'],
                 'observaciones' => $data['observaciones'],

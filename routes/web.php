@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ConfiguracionController;
+use App\Http\Controllers\HistorialInventarioController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
@@ -10,8 +11,13 @@ use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\ResumenIngresosController;
 use App\Http\Controllers\ResumenSalidasController;
 use App\Http\Controllers\RotacionesController;
+use App\Http\Controllers\SolicitantesController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UnidadController;
+use App\Http\Resources\AlmacenResource;
+use App\Models\Almacen;
+use App\Services\InventarioService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -34,9 +40,9 @@ Route::middleware([
         return Inertia::render('Dashboard');
     })->name('dashboard');
 
-    Route::get('/categorias', [CategoriaController::class,'index'])->name('categorias.index');
-    Route::get('/categorias/search', [CategoriaController::class,'search'])->name('categorias.search');
-    Route::post('/categorias', [CategoriaController::class,'store'])->name('categorias.store');
+    Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
+    Route::get('/categorias/search', [CategoriaController::class, 'search'])->name('categorias.search');
+    Route::post('/categorias', [CategoriaController::class, 'store'])->name('categorias.store');
 
     Route::prefix('items')->group(function () {
         Route::get('/', [ItemController::class, 'index'])->name('items.index');
@@ -57,10 +63,10 @@ Route::middleware([
         Route::get('/search', [UnidadController::class, 'search'])->name('unidades.search');
     });
 
-    Route::prefix('stocks')->group(function(){
-        Route::get('/',[StockController::class,'index'])->name('stocks.index');
-        Route::get('/search',[StockController::class,'search'])->name('stocks.search');
-        Route::post('/',[StockController::class,'store'])->name('stocks.store');
+    Route::prefix('stocks')->group(function () {
+        Route::get('/', [StockController::class, 'index'])->name('stocks.index');
+        Route::get('/search', [StockController::class, 'search'])->name('stocks.search');
+        Route::post('/', [StockController::class, 'store'])->name('stocks.store');
     });
 
     Route::prefix('movimientos')->group(function () {
@@ -70,20 +76,22 @@ Route::middleware([
         Route::get('/create', [MovimientoController::class, 'create'])->name('movimientos.create');
     });
 
-    Route::prefix('reservas')->group(function(){
-        Route::get('/search',[ReservaController::class,'search'])->name('reservas.search');
+    Route::prefix('reservas')->group(function () {
+        Route::get('/search', [ReservaController::class, 'search'])->name('reservas.search');
     });
 
-    Route::prefix('inventario')->group(function(){
-        Route::get('/',[InventarioController::class,'index'])->name('inventario');
+    Route::prefix('inventario')->group(function () {
+        Route::get('/', HistorialInventarioController::class)->name('inventario');
     });
 
-    Route::prefix('configuracion')->group(function(){
-        Route::get('/',[ConfiguracionController::class,'index']);
+    Route::prefix('configuracion')->group(function () {
+        Route::get('/', [ConfiguracionController::class, 'index']);
     });
 
-    Route::prefix('invokables')->group(function(){
-        Route::get('/resumen-ingresos',ResumenIngresosController::class);
-        Route::get('/resumen-salidas',ResumenSalidasController::class);
+    Route::prefix('invokables')->group(function () {
+        Route::get('/resumen-ingresos', ResumenIngresosController::class);
+        Route::get('/resumen-salidas', ResumenSalidasController::class);
     });
+
+    Route::get('/solicitantes', SolicitantesController::class);
 });

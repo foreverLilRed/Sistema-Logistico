@@ -11,4 +11,8 @@ class Solicitante extends Model
     protected $fillable = [
         'tipo', 'area', 'encargado'
     ];
+
+    public function movimientos(){
+        return $this->hasMany(Movimiento::class);
+    }
 }

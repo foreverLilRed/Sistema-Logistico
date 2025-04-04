@@ -8,8 +8,6 @@ use App\Exceptions\StockInsuficienteException;
 use App\Http\Requests\MovimientoRequest;
 use App\Http\Resources\MovimientoResource;
 use App\Models\Movimiento;
-use App\Services\CompraService;
-use App\Services\StockService;
 use DB;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
