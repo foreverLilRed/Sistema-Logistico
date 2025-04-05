@@ -52,6 +52,7 @@ class ItemController extends Controller
             'nombre' => ['required', 'string', 'min:3', 'max:255'],
             'descripcion' => ['nullable', 'string', 'min:5'],
             'categoria_id' => ['required', 'integer', 'exists:categorias,id'],
+            'clasificacion_id' => ['required', 'integer', 'exists:clasificaciones,id'],
         ], [
             'nombre.required' => 'El nombre del item es obligatorio.',
             'nombre.string' => 'El nombre debe ser un texto válido.',
@@ -62,6 +63,9 @@ class ItemController extends Controller
             'categoria_id.required' => 'Debe seleccionar una categoría.',
             'categoria_id.integer' => 'El ID de la categoría debe ser un número válido.',
             'categoria_id.exists' => 'La categoría seleccionada no existe en la base de datos.',
+            'clasificacion_id.required' => 'Debe seleccionar una clasificación.',
+            'clasificacion_id.integer' => 'El ID de la clasificación debe ser un número válido.',
+            'clasificacion_id.exists' => 'La clasificación seleccionada no existe en la base de datos.',
         ]);
 
         try {

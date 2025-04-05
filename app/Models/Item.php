@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Item extends Model
 {
-    protected $fillable = ['nombre', 'descripcion', 'categoria_id'];
+    protected $fillable = ['nombre', 'descripcion', 'categoria_id', 'clasificacion_id'];
 
     public function categoria()
     {

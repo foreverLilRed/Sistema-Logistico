@@ -2,8 +2,6 @@
 
 namespace App\Repositories;
 
-use Mockery\Matcher\AnyArgs;
-
 interface UserRepositoryInterface{
     public function buscar($query);
     public function guardar(array $data);

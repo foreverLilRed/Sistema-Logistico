@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('descripcion')->nullable();
             $table->unsignedBigInteger('categoria_id');
             $table->foreign('categoria_id')->references('id')->on('categorias');
+            $table->unsignedBigInteger('clasificacion_id');
+            $table->foreign('clasificacion_id')->references('id')->on('clasificaciones');
             $table->timestamps();
         });
     }

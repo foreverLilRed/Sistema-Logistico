@@ -37,7 +37,7 @@ onMounted(fetchCategories);
 <template>
     <div class="relative" ref="dropdown">
         <button @click="isOpen = !isOpen"
-            class="text-white bg-gray-800 hover:bg-gray-900 focus:ring-4 focus:outline-none font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
+            class="w-full mt-1 px-4 py-2 bg-black text-white text-sm font-medium rounded-md shadow-md transition transform active:scale-95 hover:bg-gray-800 inline-flex items-center justify-between"
             type="button">
             {{ selectedCategory ? selectedCategory.nombre : 'Seleccionar categoría' }}
             <svg class="w-2.5 h-2.5 ml-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"

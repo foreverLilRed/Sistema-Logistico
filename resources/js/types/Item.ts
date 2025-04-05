@@ -13,6 +13,7 @@ export interface ItemForm {
     nombre: string;
     descripcion?: string;
     categoria_id: number | null;
+    clasificacion_id: number | null;
     [key: string]: any; 
 }
 
@@ -20,6 +21,7 @@ export function defaultItemForm(): ItemForm {
     return {
         nombre: "",
         descripcion: "",
-        categoria_id: null
+        categoria_id: null,
+        clasificacion_id: null,
     };
 }

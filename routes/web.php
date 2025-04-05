@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ClasificacionController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistorialInventarioController;
@@ -95,6 +96,10 @@ Route::middleware([
     Route::prefix('invokables')->group(function () {
         Route::get('/resumen-ingresos', ResumenIngresosController::class);
         Route::get('/resumen-salidas', ResumenSalidasController::class);
+    });
+
+    Route::prefix('clasificaciones')->group(function () {
+        Route::get('/search', [ClasificacionController::class, 'search'])->name('clasificaciones.search');
     });
 
     Route::get('/solicitantes', SolicitantesController::class);

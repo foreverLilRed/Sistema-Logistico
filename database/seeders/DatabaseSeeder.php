@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Almacen;
+use App\Models\Clasificacion;
 use App\Models\Solicitante;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -48,6 +49,19 @@ class DatabaseSeeder extends Seeder
                 'tipo' => 'local',
                 'area' => 'Cobranzas',
                 'encargado' => 'Juan Valdera'
+            ]
+        ]);
+
+        Clasificacion::insert([
+            [
+                'nombre' => 'Suministro de trabajo',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
+            [
+                'nombre' => 'Equipamiento laboral',
+                'created_at' => now(),
+                'updated_at' => now()
             ]
         ]);
     }
