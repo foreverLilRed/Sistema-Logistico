@@ -16,12 +16,15 @@
                 </div>
             </div>
         </div>
+        <button class="btn btn-accent mt-6 btn-sm" @click="actualizarConfiguracion">Guardar</button>
     </AppLayout>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 import AppLayout from '../../Layouts/AppLayout.vue';
+import { router } from '@inertiajs/vue3';
+import { push } from 'notivue';
 
 const props = defineProps({
     diasMes: Number,
@@ -31,5 +34,23 @@ const props = defineProps({
 const form = ref({
     dias_tolerancia: props.diasIngreso 
 });
+
+function actualizarConfiguracion(){
+    const notification = push.promise("Guardando almacén...");
+    router.visit('/configuracion', {
+        method: 'post',
+        data: form.value,
+        preserveState: true,
+        onSuccess: () => {
+            notification.resolve('Configuraciones guardadas correctamente');
+        },
+        onError: (e) => {
+            console.error(e);
+            notification.reject({
+                title: 'Errores de validación',
+            });
+        }
+    });
+}
 
 </script>

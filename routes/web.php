@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ConfiguracionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistorialInventarioController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\ItemController;
@@ -36,9 +37,11 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
-    })->name('dashboard');
+    Route::get('/',function(){
+        return redirect()->route('dashboard');
+    });
+
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
     Route::get('/categorias/search', [CategoriaController::class, 'search'])->name('categorias.search');
@@ -85,7 +88,8 @@ Route::middleware([
     });
 
     Route::prefix('configuracion')->group(function () {
-        Route::get('/', [ConfiguracionController::class, 'index']);
+        Route::get('/', [ConfiguracionController::class, 'index'])->name('configuracion.index');
+        Route::post('/',[ConfiguracionController::class, 'update'])->name('configuracion.update');
     });
 
     Route::prefix('invokables')->group(function () {
