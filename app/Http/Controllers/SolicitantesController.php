@@ -23,4 +23,5 @@ class SolicitantesController extends Controller
 
         return response()->json($usuarios);
     }
+
 }

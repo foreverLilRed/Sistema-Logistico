@@ -2,12 +2,29 @@
 
 namespace App\Repositories;
 
+use App\Services\GthService;
+
 class ApiUserRepository implements UserRepositoryInterface{
-    public function buscar($query){
-        return $query;
+
+    protected GthService $gthService;
+
+    public function __construct(GthService $gthService)
+    {
+        $this->gthService = $gthService;
+    }
+    public function buscar($busqueda){
+        $busqueda = $busqueda ?? '';
+        return $this->gthService->buscarTrabajadores($busqueda);
     }
 
     public function guardar(array $data){
         return $data;
+    }
+
+    public function existe($id): bool{
+        return true;
+    }
+
+    public function obtener($id){
     }
 }

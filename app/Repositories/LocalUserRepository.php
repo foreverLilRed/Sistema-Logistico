@@ -9,14 +9,14 @@ use App\Models\User;
 class LocalUserRepository implements UserRepositoryInterface{
 
     public function buscar($query){
-        $usuarios = Solicitante::where('encargado', 'like', '%' . $query . '%')
+        $solicitantes = Solicitante::where('encargado', 'like', '%' . $query . '%')
             ->orWhere('area')->get()->map(function($user){
                 return [
                     'id' => $user->id, 'area' => $user->area, 'encargado' => $user->encargado
                 ];
             });
 
-        return response()->json($usuarios);
+        return $solicitantes->isNotEmpty() ? $solicitantes : null;
     }
 
     public function guardar($data){

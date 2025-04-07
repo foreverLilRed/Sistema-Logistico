@@ -15,9 +15,12 @@ use App\Http\Controllers\ResumenSalidasController;
 use App\Http\Controllers\RotacionesController;
 use App\Http\Controllers\SolicitantesController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\TestController;
 use App\Http\Controllers\UnidadController;
 use App\Http\Resources\AlmacenResource;
 use App\Models\Almacen;
+use App\Repositories\ApiUserRepository;
+use App\Services\GthService;
 use App\Services\InventarioService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Application;
@@ -103,4 +106,8 @@ Route::middleware([
     });
 
     Route::get('/solicitantes', SolicitantesController::class);
+
+    Route::prefix('test')->group(function(){
+        Route::get('/jefes',[TestController::class, 'jefes'])->name('test.jefes');
+    });
 });
