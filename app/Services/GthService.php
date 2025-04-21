@@ -31,5 +31,16 @@ class GthService
         
         throw new \Exception("Error al buscar trabajadores: " . $response->status());
     }
+
+    public function buscarTrabajador($id)
+    {
+        $response = Http::get("{$this->baseUrl}/jefes/{$id}");
+        
+        if ($response->successful()) {
+            return $response->json()['data'];
+        }
+        
+        throw new \Exception("Error al buscar trabajador: " . $response->status());
+    }
     
 }

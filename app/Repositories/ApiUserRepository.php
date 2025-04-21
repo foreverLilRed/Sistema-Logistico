@@ -26,5 +26,6 @@ class ApiUserRepository implements UserRepositoryInterface{
     }
 
     public function obtener($id){
+        return $this->gthService->buscarTrabajador($id);
     }
 }

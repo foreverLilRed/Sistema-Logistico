@@ -4,6 +4,7 @@ namespace App\Services;
 use App;
 use App\Exceptions\StockInsuficienteException;
 use App\Models\Stock;
+use App\Repositories\UserRepositoryInterface;
 use Illuminate\Container\Container;
 
 class StockService
@@ -50,6 +51,19 @@ class StockService
     public function stockExterno($IdStock){
         $cantidades = $this->movimientoService->cantidades($IdStock);
         return $cantidades['externa']['positivos'] - $cantidades['externa']['negativos'];
+    }
+
+    public function mayorDemandante($idStock){
+        $stock = Stock::find($idStock);
+
+        $registros = $stock->movimientos()
+            ->whereIn('movible_type', $this->movimientoService->salidas())
+            ->selectRaw('solicitante_id, COUNT(*) as total')
+            ->groupBy('solicitante_id')
+            ->orderByDesc('total')
+            ->first();
+
+        return $registros ['solicitante_id'] ?? null;
     }
 
     public function disponible($IdStock, $cantidad, $tipo_clase, $disponible = true)

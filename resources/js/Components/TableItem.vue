@@ -33,7 +33,7 @@
                         {{ item.creacion }}
                     </td>
                     <td class="px-6 py-4">
-                        <a href="#" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Edit</a>
+                        <a :href="`/items/${item.id}`" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Información</a>
                     </td>
                 </tr>
             </tbody>

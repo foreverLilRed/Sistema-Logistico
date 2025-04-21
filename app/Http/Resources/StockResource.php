@@ -2,12 +2,14 @@
 
 namespace App\Http\Resources;
 
+use App\Repositories\UserRepositoryInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Services\StockService;
 
 class StockResource extends JsonResource
 {
+    public static $wrap = null;
     /**
      * Transform the resource into an array.
      *
@@ -15,6 +17,7 @@ class StockResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $userRepo = app(UserRepositoryInterface::class);
         $stockService = app(StockService::class);
 
         return [
@@ -26,7 +29,8 @@ class StockResource extends JsonResource
             'stock_disponible' => $stockService->stockDisponible($this->id),
             'stock_minimo' => $this->stock_minimo,
             'costo_total' => $this->costoTotal(),
-            'costo_unitario' => $this->costoUnitario()
+            'costo_unitario' => $this->costoUnitario(),
+            'mayor_demandante' => $userRepo->obtener($stockService->mayorDemandante($this->id)),
         ];
     }
 }

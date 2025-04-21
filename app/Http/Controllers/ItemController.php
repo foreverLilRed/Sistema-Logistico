@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\ItemResource;
+use App\Http\Resources\MovimientoResource;
+use App\Http\Resources\StockResource;
 use App\Models\Item;
+use App\Models\Movimiento;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
@@ -84,7 +87,13 @@ class ItemController extends Controller
      */
     public function show(Item $item)
     {
-        //
+        return Inertia::render('Item/Show', [
+            'item' => new ItemResource($item),
+            'stocks' => StockResource::collection($item->stocks),
+            'movimientos' => MovimientoResource::collection(
+        Movimiento::whereIn('stock_id', $item->stocks->pluck('id'))->latest()->limit(20)->get()
+            ),
+        ]);
     }
 
     /**

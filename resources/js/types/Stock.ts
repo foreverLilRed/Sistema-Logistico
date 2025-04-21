@@ -1,6 +1,7 @@
 import { Almacen } from "./Almacen";
 import { ItemParcial } from "./Item";
 import { LaravelObject } from "./LaravelObject";
+import { Solicitante } from "./Solicitante";
 import { Unidad } from "./Unidad";
 
 export interface Stock extends LaravelObject {
@@ -12,6 +13,7 @@ export interface Stock extends LaravelObject {
     stock_minimo: number
     costo_total: number
     costo_unitario: number
+    mayor_demandante?: Solicitante
 }
 
 export type PartialStock = Partial<Stock>
