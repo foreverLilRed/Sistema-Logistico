@@ -13,9 +13,11 @@ use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\ResumenIngresosController;
 use App\Http\Controllers\ResumenSalidasController;
 use App\Http\Controllers\RotacionesController;
+use App\Http\Controllers\SegmentacionCategorias;
 use App\Http\Controllers\SolicitantesController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\TestController;
+use App\Http\Controllers\Testing;
 use App\Http\Controllers\UnidadController;
 use App\Http\Resources\AlmacenResource;
 use App\Models\Almacen;
@@ -99,6 +101,7 @@ Route::middleware([
     Route::prefix('invokables')->group(function () {
         Route::get('/resumen-ingresos', ResumenIngresosController::class);
         Route::get('/resumen-salidas', ResumenSalidasController::class);
+        Route::get('segmentacion-categorias', SegmentacionCategorias::class);
     });
 
     Route::prefix('clasificaciones')->group(function () {
@@ -110,4 +113,6 @@ Route::middleware([
     Route::prefix('test')->group(function(){
         Route::get('/jefes',[TestController::class, 'jefes'])->name('test.jefes');
     });
+
+    Route::get('/testing', Testing::class);
 });

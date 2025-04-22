@@ -7,6 +7,7 @@ use App\Models\Devolucion;
 use App\Models\Reserva;
 use App\Models\Salida;
 use App\Models\Stock;
+use App\Models\Venta;
 use App\Services\StockService;
 use Illuminate\Container\Container;
 
@@ -27,7 +28,7 @@ class MovimientoService
     ];
 
     private array $rotacionExternaNegativa = [
-        Salida::class
+        Salida::class, Venta::class
     ];
 
 

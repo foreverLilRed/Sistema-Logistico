@@ -59,8 +59,10 @@ import { defaultSalidaForm } from '../../types/Salida';
 import { defaultDevolucionForm } from '../../types/Devolucion';
 import { defaultReservaForm } from '../../types/Reserva';
 import SelectorSolicitante from '../../Components/SelectorSolicitante.vue';
+import FormularioVenta from '../../Components/FormularioVenta.vue';
+import { defaultVentaForm } from '../../types/Venta';
 
-const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva'];
+const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva','Venta'];
 
 const formMovible = ref<MovimientoForm>(defaultMovimientoForm());
 
@@ -76,6 +78,8 @@ const componenteActual = computed(() => {
             return FormularioSalida;
         case 'Reserva':
             return FormularioReserva;
+        case 'Venta':
+            return FormularioVenta;
         default:
             return null;
     }
@@ -92,7 +96,8 @@ function getDefaultMovibleForm(tipo: string) {
         "Compra": defaultCompraForm(),
         "Salida": defaultSalidaForm(),
         "Devolucion": defaultDevolucionForm(),
-        "Reserva": defaultReservaForm()
+        "Reserva": defaultReservaForm(),
+        "Venta": defaultVentaForm(),
     };
 
     return forms[tipo] || {};
