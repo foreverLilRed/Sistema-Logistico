@@ -14,6 +14,7 @@ use App\Http\Controllers\ResumenIngresosController;
 use App\Http\Controllers\ResumenSalidasController;
 use App\Http\Controllers\RotacionesController;
 use App\Http\Controllers\SegmentacionCategorias;
+use App\Http\Controllers\ServicioDinamicoController;
 use App\Http\Controllers\SolicitantesController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\TestController;
@@ -24,6 +25,7 @@ use App\Models\Almacen;
 use App\Repositories\ApiUserRepository;
 use App\Services\GthService;
 use App\Services\InventarioService;
+use App\Services\SegmentacionService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -101,7 +103,8 @@ Route::middleware([
     Route::prefix('invokables')->group(function () {
         Route::get('/resumen-ingresos', ResumenIngresosController::class);
         Route::get('/resumen-salidas', ResumenSalidasController::class);
-        Route::get('segmentacion-categorias', SegmentacionCategorias::class);
+        Route::get('/segmentacion-categorias', SegmentacionCategorias::class);
+        Route::post('/servicios',ServicioDinamicoController::class);
     });
 
     Route::prefix('clasificaciones')->group(function () {
@@ -114,5 +117,17 @@ Route::middleware([
         Route::get('/jefes',[TestController::class, 'jefes'])->name('test.jefes');
     });
 
-    Route::get('/testing', Testing::class);
+    Route::get('/testing', function(){
+        $inicio = Carbon::now()->startOfMonth()->toDateString();
+        $fin = Carbon::now()->toDateString();
+    
+        $request = Request::create('/invokables/servicios', 'POST', [
+            'servicio' => 'Segmentacion',
+            'metodo' => 'items_ingresados',
+            'data' => ['inicio' => $inicio, 'fin' => $fin],
+        ]);
+    
+        $controller = app(ServicioDinamicoController::class);
+        return $controller($request); 
+    });
 });

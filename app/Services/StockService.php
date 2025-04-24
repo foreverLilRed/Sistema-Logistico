@@ -66,6 +66,10 @@ class StockService
         return $registros ['solicitante_id'] ?? null;
     }
 
+    public function valor_estimado($stockId){
+        
+    }
+
     public function disponible($IdStock, $cantidad, $tipo_clase, $disponible = true)
     {
         $resultado = $this->movimientoService->verificarRotacionExterna($tipo_clase);
