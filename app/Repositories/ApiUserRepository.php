@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Exceptions\GTHApiException;
 use App\Services\GthService;
 
 class ApiUserRepository implements UserRepositoryInterface{
@@ -26,6 +27,10 @@ class ApiUserRepository implements UserRepositoryInterface{
     }
 
     public function obtener($id){
-        return $this->gthService->buscarTrabajador($id);
+        try{
+            return $this->gthService->buscarTrabajador($id);
+        } catch(GTHApiException $e){
+            return null;
+        }
     }
 }

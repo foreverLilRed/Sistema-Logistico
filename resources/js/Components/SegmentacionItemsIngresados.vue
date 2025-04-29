@@ -81,14 +81,6 @@ const filters = ref({
   fin: '',
 });
 
-function formatDate(date) {
-  return new Date(date).toLocaleDateString('es-PE', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  });
-}
-
 const filteredData = computed(() => {
   return data.value.filter(item => item.item !== 'TOTAL');
 });

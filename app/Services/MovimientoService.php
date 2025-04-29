@@ -4,12 +4,14 @@ namespace App\Services;
 
 use App\Models\Compra;
 use App\Models\Devolucion;
+use App\Models\Movimiento;
 use App\Models\Reserva;
 use App\Models\Salida;
 use App\Models\Stock;
 use App\Models\Venta;
 use App\Services\StockService;
 use Illuminate\Container\Container;
+use Illuminate\Database\Eloquent\Builder;
 
 class MovimientoService
 {
@@ -78,4 +80,7 @@ class MovimientoService
         return in_array($tipo_clase, array_merge($this->rotacionExternaNegativa, $this->rotacionInternaNegativa));
     }
 
+    public function getConsumosQuery(): Builder {
+        return Movimiento::query()->where('movible_type', '=', Salida::class);
+    }
 }

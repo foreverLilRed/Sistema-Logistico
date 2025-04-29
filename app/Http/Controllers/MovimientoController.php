@@ -30,7 +30,7 @@ class MovimientoController extends Controller
 
         $movimientos = Movimiento::filter($search)
             ->orderBy('created_at', 'desc')
-            ->paginate(15)
+            ->paginate(5)
             ->withQueryString();
 
         return response()->json([

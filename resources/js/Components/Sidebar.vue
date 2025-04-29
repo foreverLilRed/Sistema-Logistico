@@ -67,7 +67,7 @@ navItems.forEach((item, index) => {
     collapsed ? 'w-16' : 'w-64'
   ]">
     <div class="flex h-16 items-center justify-between border-b px-4">
-      <h2 v-if="!collapsed" class="text-lg font-semibold">Kaizen Corp</h2>
+      <h2 v-if="!collapsed" class="text-lg font-semibold">Logística</h2>
       <button @click="collapsed = !collapsed" class="ml-auto" :class="collapsed ? 'mx-auto' : ''">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -128,8 +128,8 @@ navItems.forEach((item, index) => {
     </nav>
     <div class="border-t p-4">
       <div v-if="!collapsed" class="text-xs text-muted-foreground">
-        <p>© 2025 Kaizen Corp</p>
-        <p>Versión Alfa</p>
+        <p>© 2025 Avitare Grupo Inmobiliario</p>
+        <p>Versión {{ $page.props.version }}</p>
       </div>
       <div v-else class="flex justify-center">
         <span class="text-xs text-muted-foreground">v1.0</span>

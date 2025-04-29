@@ -3,11 +3,64 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 import Welcome from '@/Components/Welcome.vue';
 import SegmentacionCategorias from '../Components/SegmentacionCategorias.vue';
 import SegmentacionItemsIngresados from '../Components/SegmentacionItemsIngresados.vue';
+import SegmentacionConsumoArea from '../Components/SegmentacionConsumoArea.vue';
+import { router } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { watch } from 'vue';
+import Card from '../Components/Card.vue';
+import CardTitle from '../Components/CardTitle.vue';
+import CardContent from '../Components/CardContent.vue';
+import CardDescription from '../Components/CardDescription.vue';
 
+const props = defineProps({
+    segmentacion_consumos_area: Object
+})
+
+const filtros_segmentacion_consumos_area = ref({
+    segmentacion_area_inicio: '',
+    segmentacion_area_fin: ''
+})
+
+function buscarSegmentacionConsumosArea(){
+    router.visit('/dashboard',{
+        method: 'get',
+        preserveState: true,
+        only: ['segmentacion_consumos_area'],
+        data: filtros_segmentacion_consumos_area.value
+    })
+}
+
+watch(filtros_segmentacion_consumos_area, () => {
+    buscarSegmentacionConsumosArea()
+}, { deep: true }
+)
 </script>
 
 <template>
     <AppLayout title="Dashboard">
+        <Card class="mb-4">
+            <CardTitle class="mt-4 ms-4 text-xl">
+                Consumos por área
+            </CardTitle>
+            <CardDescription>
+                <p class="flex items-center ms-4">
+                    <span>Consumos por área desde </span>
+                    <input 
+                    class="border-none outline-none text-xs bg-transparent appearance-none"
+                    v-model="filtros_segmentacion_consumos_area.segmentacion_area_inicio" type="date">
+                    <span>hasta</span>
+                    <input 
+                    class="border-none outline-none text-xs bg-transparent appearance-none"
+                    v-model="filtros_segmentacion_consumos_area.segmentacion_area_fin" type="date">
+
+                </p>
+            </CardDescription>
+            <CardContent>
+                <SegmentacionConsumoArea
+                    :data="segmentacion_consumos_area"
+                />
+            </CardContent>
+        </Card>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SegmentacionCategorias />
             <SegmentacionItemsIngresados/>

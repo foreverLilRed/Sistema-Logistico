@@ -3,20 +3,25 @@
 namespace App\Services;
 
 use App\Models\Item;
+use App\Models\Movimiento;
+use App\Repositories\UserRepositoryInterface;
 class SegmentacionService
 {
     private StockService $stockService;
     private InventarioService $inventarioService;
     private MovimientoService $movimientoService;
+    private UserRepositoryInterface $userRepository;
 
     public function __construct(
         StockService $stockService,
         InventarioService $inventarioService,
-        MovimientoService $movimientoService
+        MovimientoService $movimientoService,
+        UserRepositoryInterface $userRepository
     ) {
         $this->stockService = $stockService;
         $this->inventarioService = $inventarioService;
         $this->movimientoService = $movimientoService;
+        $this->userRepository = $userRepository;
     }
 
     public function items_ingresados($inicio, $fin, $maximo = 3)
@@ -76,6 +81,24 @@ class SegmentacionService
         ]);
 
         return $resultados;
+    }
+
+    public function consumos_area($inicio, $fin){
+        $consumos = $this->movimientoService->getConsumosQuery()->whereBetween('fecha', [$inicio, $fin])->get()->map(function ($movimiento) use ($inicio, $fin) {
+            $solicitante = $this->userRepository->obtener($movimiento->solicitante->id);
+            
+            return [
+                'area' => $solicitante ? $solicitante['area'] : 'Desconocido',
+                'consumo' => $movimiento->monto,
+            ];
+        });
+
+        return $consumos->groupBy('area')->map(function ($items, $area) {
+            return [
+                'area' => $area,
+                'consumo' => $items->sum('consumo'),
+            ];
+        })->values();
     }
 
 }

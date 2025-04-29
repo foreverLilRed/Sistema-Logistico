@@ -42,6 +42,7 @@ class HandleInertiaRequests extends Middleware
                 'alert' => session('alert'),
                 'error' => session('error'),
             ],
+            'version' => fn() => env('APP_VERSION','1.0.0'),
         ]);
     }
 }
