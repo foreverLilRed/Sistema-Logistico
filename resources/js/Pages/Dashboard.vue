@@ -11,9 +11,13 @@ import Card from '../Components/Card.vue';
 import CardTitle from '../Components/CardTitle.vue';
 import CardContent from '../Components/CardContent.vue';
 import CardDescription from '../Components/CardDescription.vue';
+import ListaResumidaAgotados from '../Components/ListaResumidaAgotados.vue';
+import ListaResumidaPeligro from '../Components/ListaResumidaPeligro.vue';
 
 const props = defineProps({
-    segmentacion_consumos_area: Object
+    segmentacion_consumos_area: Object,
+    agotados: Object,
+    peligro: Object
 })
 
 const filtros_segmentacion_consumos_area = ref({
@@ -64,6 +68,10 @@ watch(filtros_segmentacion_consumos_area, () => {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SegmentacionCategorias />
             <SegmentacionItemsIngresados/>
+            <ListaResumidaAgotados
+            :agotados="props.agotados"/>
+            <ListaResumidaPeligro
+            :peligro="props.peligro"/>
         </div>
     </AppLayout>
 </template>

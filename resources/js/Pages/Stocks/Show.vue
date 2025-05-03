@@ -53,67 +53,67 @@ watch(fechas_movimientos, (newValue) => {
             <div class="stock-card">
                 <div class="stock-header">
                     <div class="title-section">
-                        <h1 class="stock-title">{{ stock.item.nombre }}</h1>
+                        <h1 class="stock-title">{{ stock.item.nombre ?? '--' }}</h1>
                         <div class="stock-category">
-                            <span class="category-badge">{{ stock.item.categoria.nombre }}</span>
+                            <span class="category-badge">{{ stock.item.categoria.nombre ?? '--' }}</span>
                         </div>
                     </div>
                     <div class="stock-meta">
-                        <span class="meta-item">Creado: {{ stock.item.creacion }}</span>
+                        <span class="meta-item">Creado: {{ stock.item.creacion ?? '--' }}</span>
                         <span class="meta-divider">|</span>
-                        <span class="meta-item">Actualizado: {{ stock.item.actualizacion }}</span>
+                        <span class="meta-item">Actualizado: {{ stock.item.actualizacion ?? '--' }}</span>
                     </div>
                 </div>
 
                 <div class="stock-body">
                     <div class="description-section">
                         <h3 class="section-title">DESCRIPCIÓN</h3>
-                        <p class="description-text">{{ stock.item.descripcion }}</p>
+                        <p class="description-text">{{ stock.item.descripcion ?? '--' }}</p>
                     </div>
 
                     <div class="info-grid">
                         <div class="info-item">
                             <h4 class="info-label">ALMACÉN</h4>
-                            <p class="info-value">{{ stock.almacen.nombre }}</p>
-                            <p class="info-subvalue">{{ stock.almacen.direccion }}</p>
+                            <p class="info-value">{{ stock.almacen.nombre ?? '--' }}</p>
+                            <p class="info-subvalue">{{ stock.almacen.direccion ?? '--' }}</p>
                         </div>
 
                         <div class="info-item">
                             <h4 class="info-label">UNIDAD</h4>
-                            <p class="info-value">{{ stock.unidad.nombre }}</p>
+                            <p class="info-value">{{ stock.unidad.nombre || '--' }}</p>
                         </div>
 
                         <div class="info-item">
                             <h4 class="info-label">MAYOR DEMANDANTE</h4>
-                            <p class="info-value">{{ stock.mayor_demandante.area }}</p>
-                            <p class="info-subvalue">{{ stock.mayor_demandante.encargado }}</p>
+                            <p class="info-value">{{ stock.mayor_demandante?.area || '--' }}</p>
+                            <p class="info-subvalue">{{ stock.mayor_demandante?.encargado || '--' }}</p>
                         </div>
                     </div>
 
                     <div class="stats-grid">
                         <div class="stat-item">
                             <h4 class="stat-label">STOCK TOTAL</h4>
-                            <p class="stat-value">{{ stock.stock_total }}</p>
+                            <p class="stat-value">{{ stock.stock_total ?? '--' }}</p>
                         </div>
 
                         <div class="stat-item">
                             <h4 class="stat-label">STOCK DISPONIBLE</h4>
-                            <p class="stat-value">{{ stock.stock_disponible }}</p>
+                            <p class="stat-value">{{ stock.stock_disponible ?? '--' }}</p>
                         </div>
 
                         <div class="stat-item">
                             <h4 class="stat-label">STOCK MÍNIMO</h4>
-                            <p class="stat-value warning">{{ stock.stock_minimo }}</p>
+                            <p class="stat-value warning">{{ stock.stock_minimo ?? '--' }}</p>
                         </div>
 
                         <div class="stat-item">
                             <h4 class="stat-label">COSTO TOTAL</h4>
-                            <p class="stat-value">S/. {{ stock.costo_total.toFixed(2) }}</p>
+                            <p class="stat-value">S/. {{ stock.costo_total.toFixed(2) ?? '--' }}</p>
                         </div>
 
                         <div class="stat-item">
                             <h4 class="stat-label">COSTO UNITARIO</h4>
-                            <p class="stat-value">S/. {{ stock.costo_unitario.toFixed(2) }}</p>
+                            <p class="stat-value">S/. {{ stock.costo_unitario.toFixed(2) ?? '--' }}</p>
                         </div>
                     </div>
                 </div>

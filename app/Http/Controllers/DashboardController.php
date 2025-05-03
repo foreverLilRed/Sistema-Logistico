@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\SegmentacionService;
+use App\Services\StockService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Request as FacadeRequest;
@@ -10,9 +11,11 @@ use Illuminate\Support\Facades\Request as FacadeRequest;
 class DashboardController extends Controller
 {
     private SegmentacionService $segmentacionService;
-    public function __construct(SegmentacionService $segmentacionService)
+    private StockService $stockService;
+    public function __construct(SegmentacionService $segmentacionService, StockService $stockService)
     {
         $this->segmentacionService = $segmentacionService;
+        $this->stockService = $stockService;
     }
     /**
      * Handle the incoming request.
@@ -23,6 +26,8 @@ class DashboardController extends Controller
         $consumo_area_fin = FacadeRequest::get('segmentacion_area_fin', now()->endOfMonth()->format('Y-m-d'));
         return Inertia::render('Dashboard',[
             'segmentacion_consumos_area' => fn() => $this->segmentacionService->consumos_area($consumo_area_inicio, $consumo_area_fin),
+            'agotados' => fn() => $this->stockService->getStockAgotados(),
+            'peligro' => fn() => $this->stockService->getStockPeligro(),
         ]);
     }
 }
