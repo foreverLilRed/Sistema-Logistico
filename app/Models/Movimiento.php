@@ -28,7 +28,15 @@ class Movimiento extends Model
 
     public function scopeFilter($query, $search)
     {
-        if ($search) {
+        if (is_array($search)) {
+            if (isset($search['inicio'])) {
+                $query->whereDate('fecha', '>', $search['inicio']);
+            }
+    
+            if (isset($search['fin'])) {
+                $query->whereDate('fecha', '<', $search['fin']);
+            }
+        } else if ($search) {
             $query->where('stock_id', $search)
                 ->orWhereHas('stock.item', function ($q) use ($search) {
                     $q->where('nombre', 'like', "%$search%");
@@ -38,4 +46,6 @@ class Movimiento extends Model
                 });
         }
     }
+    
+
 }

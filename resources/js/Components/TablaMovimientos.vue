@@ -28,7 +28,7 @@
                     <th scope="col" class="px-6 py-3">
                         Tipo
                     </th>
-                    <th scope="col" class="px-6 py-3">
+                    <th v-if="conStock" scope="col" class="px-6 py-3">
                         Stock
                     </th>
                     <th scope="col" class="px-6 py-3">
@@ -57,7 +57,7 @@
                         <TipoMovimientoBadge :type="movimiento.movible.tipo"/>
                         <TipoMovimientoSvg :status="movimiento.movible.tipo"/>
                     </td>
-                    <td class="px-6 py-4">
+                    <td v-if="conStock" class="px-6 py-4">
                         <PopoverStock :stock="movimiento.stock" :key="movimiento.stock.id"/>
                     </td>
                     <td class="px-6 py-4">
@@ -77,8 +77,11 @@ import TipoMovimientoSvg from './TipoMovimientoSvg.vue';
 import TipoMovimientoBadge from './TipoMovimientoBadge.vue';
 import PopoverStock from './PopoverStock.vue';
 
-defineProps<{
+const props = withDefaults(defineProps<{
+    conStock?: boolean;
     movimientos: Movimiento<any>[];
     cargando: boolean;
-}>();
+}>(), {
+    conStock: true
+});
 </script>

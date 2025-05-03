@@ -77,6 +77,7 @@ Route::middleware([
     Route::prefix('stocks')->group(function () {
         Route::get('/', [StockController::class, 'index'])->name('stocks.index');
         Route::get('/search', [StockController::class, 'search'])->name('stocks.search');
+        Route::get('/{stock}', [StockController::class, 'show'])->name('stocks.show');
         Route::post('/', [StockController::class, 'store'])->name('stocks.store');
     });
 

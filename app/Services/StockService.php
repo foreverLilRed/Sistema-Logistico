@@ -86,4 +86,5 @@ class StockService
         
         return true;
     }
+
 }

@@ -37,8 +37,8 @@ class ServicioDinamicoController extends Controller
             return response()->json(['error' => 'Método no encontrado en el servicio.'], 404);
         }
 
-        $data['inicio'] = !empty($data['inicio']) ? $data['inicio'] : Carbon::now()->startOfMonth()->toDateTimeString();
-        $data['fin'] = !empty($data['fin']) ? $data['fin'] : Carbon::now()->toDateTimeString();
+        $data['inicio'] = !empty($data['inicio']) ? $data['inicio'] : Carbon::now()->startOfMonth()->toDateString();
+        $data['fin'] = !empty($data['fin']) ? $data['fin'] : Carbon::now()->toDateString();
 
         $resultado = is_array($data)
             ? call_user_func_array([$servicio, $metodo], $data)

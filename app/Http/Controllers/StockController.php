@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MovimientoResource;
 use App\Http\Resources\StockResource;
 use App\Models\Stock;
 use App\Services\InventarioService;
@@ -11,6 +12,7 @@ use DB;
 use Exception;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Request as FacadeRequest;
 
 class StockController extends Controller
 {
@@ -87,5 +89,19 @@ class StockController extends Controller
             DB::rollBack();
             return response()->json(['error' => $e->getMessage()], 500); 
         }
+    }
+
+    public function show(Stock $stock){
+        $paginas_movimientos = FacadeRequest::query('movimientos', 5);
+        $filtros = FacadeRequest::only(['inicio', 'fin']);
+        return Inertia::render('Stocks/Show',[
+            'stock' => new StockResource($stock),
+            'movimientos' => fn() => MovimientoResource::collection(
+                $stock->movimientos()->filter($filtros)
+                ->with(['movible'])
+                ->orderBy('created_at', 'desc')
+                ->paginate($paginas_movimientos)
+            ) 
+        ]);
     }
 }
