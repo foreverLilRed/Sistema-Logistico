@@ -19,9 +19,15 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Pedro',
-            'email' => 'projasma2002@gmail.com',
+            'name' => 'Pedro Alberto',
+            'email' => 'sistemas@grupoavitare.com',
             'password' => '123456789'
+        ]);
+
+        User::factory()->create([
+            'name' => 'Haler Diaz',
+            'email' => 'logistica@grupoavitare.com',
+            'password' => '732791N7321'
         ]);
 
         Almacen::create([
@@ -33,7 +39,7 @@ class DatabaseSeeder extends Seeder
             [
                 'tipo' => 'local',
                 'area' => 'GTH',
-                'encargado' => 'Macarena Luna'
+                'encargado' => 'Ricardo Solari'
             ],
             [
                 'tipo' => 'local',
@@ -49,6 +55,36 @@ class DatabaseSeeder extends Seeder
                 'tipo' => 'local',
                 'area' => 'Cobranzas',
                 'encargado' => 'Juan Valdera'
+            ],
+            [
+                'tipo' => 'local',
+                'area' => 'Administracion',
+                'encargado' => 'Stefania Nolivos'
+            ],
+            [
+                'tipo' => 'local',
+                'area' => 'Gerencia',
+                'encargado' => 'Miguel Perez'
+            ],
+            [
+                'tipo' => 'local',
+                'area' => 'Comercial',
+                'encargado' => 'Katherine Yamunaque'
+            ],
+            [
+                'tipo' => 'local',
+                'area' => 'Logistica',
+                'encargado' => 'Haler Diaz'
+            ],
+            [
+                'tipo' => 'local',
+                'area' => 'Opartiva - Limpieza',
+                'encargado' => 'Violeta Deza'
+            ],
+            [
+                'tipo' => 'local',
+                'area' => 'Movilidad',
+                'encargado' => 'Wilder'
             ]
         ]);
 

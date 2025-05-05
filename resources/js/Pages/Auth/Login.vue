@@ -54,14 +54,14 @@ const submit = () => {
 
                 <form @submit.prevent="submit" class="space-y-6">
                     <div>
-                        <InputLabel for="email" value="Email" />
+                        <InputLabel for="email" value="Correo" />
                         <TextInput id="email" v-model="form.email" type="email" class="mt-1 block w-full" required
                             autofocus autocomplete="username" />
                         <InputError class="mt-2" :message="form.errors.email" />
                     </div>
 
                     <div>
-                        <InputLabel for="password" value="Password" />
+                        <InputLabel for="password" value="Contraseña" />
                         <TextInput id="password" v-model="form.password" type="password" class="mt-1 block w-full"
                             required autocomplete="current-password" />
                         <InputError class="mt-2" :message="form.errors.password" />
