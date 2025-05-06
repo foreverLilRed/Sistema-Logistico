@@ -1,0 +1,1 @@
+import{X as t,e as r,o,r as a,J as n,u as c}from"./app-BbbAmsfy.js";const _={__name:"CardDescription",setup(u){const e=t();return(s,m)=>(o(),r("div",n({class:"text-sm text-muted-foreground"},c(e)),[a(s.$slots,"default")],16))}};export{_};
