@@ -20,6 +20,7 @@ class ItemResource extends JsonResource
             'nombre' => $this->nombre,
             'descripcion' => $this->descripcion,
             'categoria' => new CategoriaResource($this->categoria),
+            'clasificacion' => new ClasificacionResource($this->clasificacion),
             'creacion' => $this->created_at->translatedFormat('j \d\e F, Y - g:i a'),
             'actualizacion' => $this->updated_at->translatedFormat('j \d\e F, Y - g:i a'),
         ];

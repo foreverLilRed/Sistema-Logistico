@@ -7,6 +7,7 @@ use App\Http\Resources\MovimientoResource;
 use App\Http\Resources\StockResource;
 use App\Models\Item;
 use App\Models\Movimiento;
+use App\Services\QRService;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
@@ -15,9 +16,12 @@ use Session;
 
 class ItemController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    private QRService $qrService;
+
+    public function __construct(QRService $qrService)
+{
+        $this->qrService = $qrService;
+    }
     public function index()
     {
         return Inertia::render('Item/Index');
@@ -118,5 +122,24 @@ class ItemController extends Controller
     public function destroy(Item $item)
     {
         //
+    }
+
+    public function qrView(Item $item){
+        $item->load('clasificacion');
+
+        $qr = $this->qrService->generateQRCode($item);
+
+        return response()->json([
+            'qr' => $qr, 
+        ]);
+    }
+
+    public function qrShow(Item $item)
+    {
+        $item->load('clasificacion');
+
+        return Inertia::render('Item/QRView', [
+            'item' => new ItemResource($item)
+        ]);
     }
 }

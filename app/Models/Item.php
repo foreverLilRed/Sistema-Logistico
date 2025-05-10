@@ -24,4 +24,8 @@ class Item extends Model
         }
     }
 
+    public function clasificacion(){
+        return $this->belongsTo(Clasificacion::class);
+    }
+
 }

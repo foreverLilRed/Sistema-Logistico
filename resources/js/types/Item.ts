@@ -1,10 +1,12 @@
 import { Categoria } from "./Categoria";
+import { Clasificacion } from "./Clasificacion";
 import { LaravelObject } from "./LaravelObject";
 
 export interface Item extends LaravelObject {
     nombre: string;
     descripcion?: string;
-    categoria: Categoria
+    categoria: Categoria;
+    clasificacion?: Clasificacion;
 }
 
 export type ItemParcial = Partial<Item>;

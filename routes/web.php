@@ -63,6 +63,8 @@ Route::middleware([
         Route::get('/{item}', [ItemController::class, 'show'])->name('items.show');
         Route::put('/{item}', [ItemController::class, 'update'])->name('items.update');
         Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
+        Route::get('/qr/{item}', [ItemController::class, 'qrView'])->name('items.qr');
+        Route::get('/qr-show/{item}', [ItemController::class, 'qrShow'])->name('items.qr.show');
     });
 
     Route::prefix('almacenes')->group(function () {
@@ -114,21 +116,4 @@ Route::middleware([
 
     Route::get('/solicitantes', SolicitantesController::class);
 
-    Route::prefix('test')->group(function(){
-        Route::get('/jefes',[TestController::class, 'jefes'])->name('test.jefes');
-    });
-
-    Route::get('/testing', function(){
-        $inicio = Carbon::now()->startOfMonth()->toDateString();
-        $fin = Carbon::now()->toDateString();
-    
-        $request = Request::create('/invokables/servicios', 'POST', [
-            'servicio' => 'Segmentacion',
-            'metodo' => 'items_ingresados',
-            'data' => ['inicio' => $inicio, 'fin' => $fin],
-        ]);
-    
-        $controller = app(ServicioDinamicoController::class);
-        return $controller($request); 
-    });
 });

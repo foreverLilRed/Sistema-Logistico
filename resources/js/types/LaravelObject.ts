@@ -1,5 +1,5 @@
 export interface LaravelObject {
-    id: number;
+    id?: number;
     creacion: string;
     actualizacion: string;
 }
