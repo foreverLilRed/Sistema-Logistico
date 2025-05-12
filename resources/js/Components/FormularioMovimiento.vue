@@ -18,7 +18,7 @@
                 </template>
             </div>
             <div class="space-y-2">
-                <label class="text-sm font-medium">Monto</label>
+                <label class="text-sm font-medium">Cantidad</label>
                 <input v-model="localForm.monto" type="number" step="0.01"
                     class="w-full border border-input bg-background px-3 py-2 text-sm rounded-md">
                 <template v-for="error in errores.monto">

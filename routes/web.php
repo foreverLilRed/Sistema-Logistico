@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlmacenesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClasificacionController;
+use App\Http\Controllers\ComprobantesController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistorialInventarioController;
@@ -30,6 +31,7 @@ use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Illuminate\Http\Request as HttpRequest;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -115,5 +117,13 @@ Route::middleware([
     });
 
     Route::get('/solicitantes', SolicitantesController::class);
+
+    Route::get('/comprobantes', [ComprobantesController::class, 'index']);
+
+    Route::get('/test',function(HttpRequest $request){
+        $param1 = $request->query('param1', 'default1');
+        $param2 = $request->query('param2', 'default2');
+        return "Parametro 1: $param1, Parametro 2: $param2";
+    });
 
 });

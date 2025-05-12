@@ -10,7 +10,7 @@
                 </span>
             </div>
             <div class="space-y-2">
-                <label class="text-sm font-medium leading-none">Item</label>
+                <label class="text-sm font-medium leading-none">Item (Producto)</label>
                 <SelectorItem v-model="formStock.item_id" />
                 <span v-if="errors.item_id" class="text-red-500 text-xs" v-for="(error, index) in errors.item_id"
                     :key="index">
