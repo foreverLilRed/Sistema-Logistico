@@ -25,7 +25,9 @@
                         <tr v-for="stock in peligro" class="bg-white dark:bg-gray-800">
                             <th scope="row"
                                 class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                Stock #{{stock.id}}
+                                <a :href="`/stocks/${stock.id}`" class="hover:underline">
+                                    Stock #{{stock.id}}
+                                </a>
                             </th>
                             <td class="px-6 py-4">
                                 {{ stock.item.nombre }}

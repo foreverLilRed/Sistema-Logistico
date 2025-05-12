@@ -83,6 +83,7 @@ Route::middleware([
         Route::get('/search', [StockController::class, 'search'])->name('stocks.search');
         Route::get('/{stock}', [StockController::class, 'show'])->name('stocks.show');
         Route::post('/', [StockController::class, 'store'])->name('stocks.store');
+        Route::put('/{stock}', [StockController::class, 'update'])->name('stocks.update');
     });
 
     Route::prefix('movimientos')->group(function () {

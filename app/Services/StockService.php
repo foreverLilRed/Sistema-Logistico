@@ -106,6 +106,7 @@ class StockService
                     $stock->disponible = $this->stockTotal($stock->id);
                     return $stock; 
                 })
+                ->sortBy('disponible')
                 ->values()
                 ->load('item');
     }
@@ -124,6 +125,7 @@ class StockService
                 return $stock; 
             })
             ->diff($agotados)
+            ->sortBy('disponible')
             ->values()
             ->load('item'); 
     }

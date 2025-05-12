@@ -43,7 +43,7 @@ class StockController extends Controller
         return Inertia::render('Stocks/Index', [
             'total' => $stockTotal,
             'disponible' => $stockDisponible,
-            'valor' => $valor,
+            'valor' => round($valor,2),
             'predominante' => $predominante->nombre ?? 'Inexistente'
         ]);
     }
@@ -103,5 +103,24 @@ class StockController extends Controller
                 ->paginate($paginas_movimientos)
             ) 
         ]);
+    }
+
+    public function update(Request $request, Stock $stock){
+        $validated = $request->validate([
+            'stock_minimo' => ['required', 'integer', 'min:1']
+        ],[
+            'stock_minimo.required' => 'El stock mínimo es obligatorio',
+            'stock_minimo.integer' => 'El stock mínimo debe ser un número entero',
+            'stock_minimo.min' => 'El stock mínimo debe ser al menos 1'
+        ]);
+        try{
+            DB::beginTransaction();
+            $stock->update($validated);
+            DB::commit();
+            return redirect()->route('stocks.show',['stock' => $stock->id]);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]); 
+        }
     }
 }

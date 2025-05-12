@@ -26,6 +26,8 @@ export interface StockForm {
     stock_minimo: number;
 }
 
+export type StockFormPartial = Partial<StockForm>;
+
 export function defaultStockForm(): StockForm {
     return {
         item_id: 0,

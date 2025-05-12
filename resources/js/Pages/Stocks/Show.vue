@@ -3,6 +3,7 @@ import { watch, ref } from 'vue';
 import TablaMovimientos from '../../Components/TablaMovimientos.vue';
 import AppLayout from '../../Layouts/AppLayout.vue';
 import { router } from '@inertiajs/vue3';
+import EditarStock from '../../Components/EditarStock.vue';
 
 const props = defineProps({
     stock: {
@@ -58,6 +59,7 @@ watch(fechas_movimientos, (newValue) => {
                             <span class="category-badge">{{ stock.item.categoria.nombre ?? '--' }}</span>
                         </div>
                     </div>
+                    <EditarStock :stock="stock"/>
                     <div class="stock-meta">
                         <span class="meta-item">Creado: {{ stock.item.creacion ?? '--' }}</span>
                         <span class="meta-divider">|</span>
@@ -169,7 +171,6 @@ watch(fechas_movimientos, (newValue) => {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 8px;
 }
 
 .stock-title {
@@ -193,6 +194,7 @@ watch(fechas_movimientos, (newValue) => {
 }
 
 .stock-meta {
+    margin-top: 10px;
     display: flex;
     align-items: center;
     gap: 12px;

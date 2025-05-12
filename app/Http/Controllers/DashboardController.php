@@ -26,8 +26,8 @@ class DashboardController extends Controller
         $consumo_area_fin = FacadeRequest::get('segmentacion_area_fin', now()->endOfMonth()->format('Y-m-d'));
         return Inertia::render('Dashboard',[
             'segmentacion_consumos_area' => fn() => $this->segmentacionService->consumos_area($consumo_area_inicio, $consumo_area_fin),
-            'agotados' => fn() => $this->stockService->getStockAgotados(),
-            'peligro' => fn() => $this->stockService->getStockPeligro(),
+            'agotados' => fn() => $this->stockService->getStockAgotados()->take(1),
+            'peligro' => fn() => $this->stockService->getStockPeligro()->take(1),
         ]);
     }
 }
