@@ -121,10 +121,5 @@ Route::middleware([
 
     Route::get('/comprobantes', [ComprobantesController::class, 'index']);
 
-    Route::get('/test',function(HttpRequest $request){
-        $param1 = $request->query('param1', 'default1');
-        $param2 = $request->query('param2', 'default2');
-        return "Parametro 1: $param1, Parametro 2: $param2";
-    });
 
 });

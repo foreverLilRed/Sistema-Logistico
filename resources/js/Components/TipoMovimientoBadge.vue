@@ -23,5 +23,6 @@ const badgeColors = {
     Reserva: 'bg-purple-100 text-purple-800',
     Devolucion: 'bg-orange-100 text-orange-800',
     Venta: 'bg-red-100 text-red-800',
+    Ingreso: 'bg-green-100 text-green-800',
 };
 </script>

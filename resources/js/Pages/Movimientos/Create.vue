@@ -14,11 +14,11 @@
                     <div>
                         <div class="space-y-2">
                             <CardTitle class="text-lg">Tipo de Movimiento</CardTitle>
-                            <nav class="tabs space-x-1 rtl:space-x-reverse overflow-x-auto" aria-label="Tabs"
+                            <nav class="tabs space-x-1 rtl:space-x-reverse overflow-x-auto text-xs" aria-label="Tabs"
                                 role="tablist" aria-orientation="horizontal">
                                 <button type="button" v-for="tipo in tiposMovimiento" :key="tipo"
                                     @click="setTipoMovimiento(tipo)"
-                                    class="grow btn btn-text active-tab:bg-primary active-tab:text-white hover:text-primary hover:bg-primary/20"
+                                    class="grow btn btn-text active-tab:bg-primary active-tab:text-white hover:text-primary hover:bg-primary/20 text-xs"
                                     :class="{ 'bg-primary text-white': tipoMovimiento === tipo }">
                                     {{ tipo }}
                                 </button>
@@ -61,8 +61,10 @@ import { defaultReservaForm } from '../../types/Reserva';
 import SelectorSolicitante from '../../Components/SelectorSolicitante.vue';
 import FormularioVenta from '../../Components/FormularioVenta.vue';
 import { defaultVentaForm } from '../../types/Venta';
+import FormularioIngreso from '../../Components/FormularioIngreso.vue';
+import { defaultIngresoForm } from '../../types/Ingreso';
 
-const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva','Venta'];
+const tiposMovimiento = ['Compra', 'Devolucion', 'Salida', 'Reserva','Venta','Ingreso'];
 
 const formMovible = ref<MovimientoForm>(defaultMovimientoForm());
 
@@ -80,6 +82,8 @@ const componenteActual = computed(() => {
             return FormularioReserva;
         case 'Venta':
             return FormularioVenta;
+        case 'Ingreso':
+            return FormularioIngreso;
         default:
             return null;
     }
@@ -98,6 +102,7 @@ function getDefaultMovibleForm(tipo: string) {
         "Devolucion": defaultDevolucionForm(),
         "Reserva": defaultReservaForm(),
         "Venta": defaultVentaForm(),
+        "Ingreso": defaultIngresoForm(),
     };
 
     return forms[tipo] || {};

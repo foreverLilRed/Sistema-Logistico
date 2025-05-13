@@ -28,7 +28,7 @@ const props = defineProps({
     }
 });
 
-const greenStatuses = ['Compra','Devolucion'];
+const greenStatuses = ['Compra','Devolucion','Ingreso'];
 
 const isGreen = computed(() => greenStatuses.includes(props.status));
 </script>

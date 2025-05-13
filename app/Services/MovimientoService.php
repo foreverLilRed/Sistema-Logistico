@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Compra;
 use App\Models\Devolucion;
+use App\Models\Ingreso;
 use App\Models\Movimiento;
 use App\Models\Reserva;
 use App\Models\Salida;
@@ -26,7 +27,7 @@ class MovimientoService
     ];
 
     private array $rotacionExternaPositiva = [
-        Compra::class
+        Compra::class, Ingreso::class
     ];
 
     private array $rotacionExternaNegativa = [
