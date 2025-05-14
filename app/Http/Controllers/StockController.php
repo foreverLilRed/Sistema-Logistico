@@ -123,4 +123,26 @@ class StockController extends Controller
             return redirect()->back()->withErrors(['error' => $e->getMessage()]); 
         }
     }
+
+    public function destroy(Stock $stock){
+        try {
+            DB::beginTransaction();
+
+            $cantidadMovimientos = $stock->movimientos()->count();
+    
+            $stock->movimientos()->delete();  
+    
+            $stock->delete();
+    
+            DB::commit();
+    
+            return back()->with('success', 'Se eliminó el Stock #' . $stock->id . ' y sus '.$cantidadMovimientos.' movimientos correctamente');
+
+        } catch (Exception $e) {
+            DB::rollBack();
+    
+            return back()->with(['error' => 'Error al eliminar el stock y sus movimientos: ' . $e->getMessage()]);
+
+        }
+    }
 }

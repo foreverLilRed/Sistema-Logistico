@@ -84,6 +84,7 @@ Route::middleware([
         Route::get('/{stock}', [StockController::class, 'show'])->name('stocks.show');
         Route::post('/', [StockController::class, 'store'])->name('stocks.store');
         Route::put('/{stock}', [StockController::class, 'update'])->name('stocks.update');
+        Route::delete('/{stock}', [StockController::class, 'destroy'])->name('stocks.destroy');
     });
 
     Route::prefix('movimientos')->group(function () {

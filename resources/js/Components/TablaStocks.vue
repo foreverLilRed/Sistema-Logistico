@@ -73,8 +73,9 @@
                     <td class="px-6 py-4">
                         {{stock.stock_minimo}}
                     </td>
-                    <td class="px-6 py-4">
-                        <a :href="`/stocks/${stock.id}`" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Gestionar</a>
+                    <td class="px-6 py-4 flex items-center">
+                        <a :href="`/stocks/${stock.id}`" class="font-medium text-xs text-blue-600 dark:text-blue-500 hover:underline">Gestionar</a>
+                        <BorrarStock :stock="stock" />
                     </td>
                 </tr>
             </tbody>
@@ -85,6 +86,7 @@
 <script setup lang="ts">
 import { defineProps } from 'vue';
 import { Stock } from '../types/Stock';
+import BorrarStock from './BorrarStock.vue';
 
 defineProps<{
     stocks: Stock[];
