@@ -32,8 +32,9 @@
                     <td class="px-6 py-4">
                         {{ item.creacion }}
                     </td>
-                    <td class="px-6 py-4 flex gap-x-4">
+                    <td class="px-6 py-4 flex items-center gap-x-4">
                         <a :href="`/items/${item.id}`" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Información</a>
+                        <BorrarItem :item="item" />
                         <ItemQRModal v-if="item.clasificacion?.nombre === 'Equipamiento laboral'" :nombre="item.nombre" :itemId="item.id" />
                     </td>
                 </tr>
@@ -46,6 +47,7 @@
 import { defineProps } from 'vue';
 import { Item } from '../types/Item';
 import ItemQRModal from './ItemQRModal.vue';
+import BorrarItem from './BorrarItem.vue';
 
 defineProps<{
     items: Item[];

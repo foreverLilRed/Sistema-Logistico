@@ -121,7 +121,25 @@ class ItemController extends Controller
      */
     public function destroy(Item $item)
     {
-        //
+        try {
+            DB::beginTransaction();
+    
+            if ($item->stocks()->exists()) {
+                $stocks = $item->stocks()->pluck('id')->toArray();
+                $lista = implode(', ', $stocks);
+            
+                throw new Exception('No se puede eliminar el ítem porque tiene uno o varios stocks asociados: ' . $lista);
+            }
+    
+            $item->delete();
+    
+            DB::commit();
+    
+            return back()->with('success', 'Producto eliminado correctamente');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->with(['error' => 'Error al eliminar el ítem: ' . $e->getMessage()]);
+        }
     }
 
     public function qrView(Item $item){

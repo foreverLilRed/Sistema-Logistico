@@ -67,6 +67,7 @@ Route::middleware([
         Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
         Route::get('/qr/{item}', [ItemController::class, 'qrView'])->name('items.qr');
         Route::get('/qr-show/{item}', [ItemController::class, 'qrShow'])->name('items.qr.show');
+        Route::delete('/{item}',[ItemController::class, 'destroy'])->name('items.destroy');
     });
 
     Route::prefix('almacenes')->group(function () {
