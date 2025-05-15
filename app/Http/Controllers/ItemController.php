@@ -19,7 +19,7 @@ class ItemController extends Controller
     private QRService $qrService;
 
     public function __construct(QRService $qrService)
-{
+    {
         $this->qrService = $qrService;
     }
     public function index()
@@ -82,7 +82,7 @@ class ItemController extends Controller
             return redirect()->route('items.create');
         } catch (Exception $e) {
             DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], 500); 
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -95,7 +95,7 @@ class ItemController extends Controller
             'item' => new ItemResource($item),
             'stocks' => StockResource::collection($item->stocks),
             'movimientos' => MovimientoResource::collection(
-        Movimiento::whereIn('stock_id', $item->stocks->pluck('id'))->latest()->limit(20)->get()
+                Movimiento::whereIn('stock_id', $item->stocks->pluck('id'))->latest()->limit(20)->get()
             ),
         ]);
     }
@@ -123,18 +123,18 @@ class ItemController extends Controller
     {
         try {
             DB::beginTransaction();
-    
+
             if ($item->stocks()->exists()) {
                 $stocks = $item->stocks()->pluck('id')->toArray();
                 $lista = implode(', ', $stocks);
-            
+
                 throw new Exception('No se puede eliminar el ítem porque tiene uno o varios stocks asociados: ' . $lista);
             }
-    
+
             $item->delete();
-    
+
             DB::commit();
-    
+
             return back()->with('success', 'Producto eliminado correctamente');
         } catch (Exception $e) {
             DB::rollBack();
@@ -142,13 +142,14 @@ class ItemController extends Controller
         }
     }
 
-    public function qrView(Item $item){
+    public function qrView(Item $item)
+    {
         $item->load('clasificacion');
 
         $qr = $this->qrService->generateQRCode($item);
 
         return response()->json([
-            'qr' => $qr, 
+            'qr' => $qr,
         ]);
     }
 
@@ -159,5 +160,35 @@ class ItemController extends Controller
         return Inertia::render('Item/QRView', [
             'item' => new ItemResource($item)
         ]);
+    }
+
+    public function busquedaSimilares(Request $request)
+    {
+        $validated = $request->validate([
+            'nombre' => 'required|string|max:255',
+        ], [
+            'nombre.required' => 'El nombre es obligatorio.',
+            'nombre.string' => 'El nombre debe ser un texto válido.',
+            'nombre.max' => 'El nombre no puede superar los 255 caracteres.',
+        ]);
+
+        $search = $validated['nombre'];
+        $palabras = preg_split('/\s+/', trim($search));
+
+        try {
+            $items = Item::where(function ($query) use ($palabras) {
+                foreach ($palabras as $palabra) {
+                    $query->whereRaw("nombre COLLATE utf8mb4_general_ci LIKE ?", ["%{$palabra}%"]);
+                }
+            })
+                ->take(10)
+                ->get();
+
+            return response()->json(ItemResource::collection($items), 201);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => 'Error al buscar ítems similares: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

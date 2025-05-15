@@ -62,6 +62,7 @@ Route::middleware([
         Route::get('/create', [ItemController::class, 'create'])->name('items.create');
         Route::get('/search', [ItemController::class, 'search'])->name('items.search');
         Route::post('/', [ItemController::class, 'store'])->name('items.store');
+        Route::get('/busqueda-similares', [ItemController::class, 'busquedaSimilares'])->name('items.busqueda-similares');
         Route::get('/{item}', [ItemController::class, 'show'])->name('items.show');
         Route::put('/{item}', [ItemController::class, 'update'])->name('items.update');
         Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');

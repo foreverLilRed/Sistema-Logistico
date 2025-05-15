@@ -4,9 +4,12 @@
         <form @submit.prevent="guardarItem">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                 <div class="flex flex-col space-y-2">
-                    <SimpleInput v-model="form.nombre" label="Nombre" id="nombre" name="nombre"
+                    <div>
+                        <SimpleInput v-model="form.nombre" label="Nombre" id="nombre" name="nombre"
                         placeholder="Nombre del item" />
                     <InputError :message="form.errors.nombre" />
+                    <BusquedaItemsSimilares :consulta="form.nombre" />
+                    </div>
                     <SimpleTextArea v-model="form.descripcion" label="Descripcion" id="descripcion" name="descripcion"
                         placeholder="Descripcion del Item (Opcional)" />
                     <InputError :message="form.errors.descripcion" />
@@ -40,6 +43,7 @@ import { ItemForm, defaultItemForm } from '@/types/Item';
 import SelectorCategoria from '../../Components/SelectorCategoria.vue';
 import InputError from '../../Components/InputError.vue';
 import SelectorClasificacion from '../../Components/SelectorClasificacion.vue';
+import BusquedaItemsSimilares from '../../Components/BusquedaItemsSimilares.vue';
 
 const form = useForm<ItemForm>(defaultItemForm());
 
