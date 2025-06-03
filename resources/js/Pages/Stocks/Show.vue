@@ -54,7 +54,7 @@ watch(fechas_movimientos, (newValue) => {
             <div class="stock-card">
                 <div class="stock-header">
                     <div class="title-section">
-                        <h1 class="stock-title">{{ stock.item.nombre ?? '--' }}</h1>
+                        <a :href="`/items/${stock.item.id}`" class="stock-title cursor-pointer hover:underline">{{ stock.item.nombre ?? '--' }}</a>
                         <div class="stock-category">
                             <span class="category-badge">{{ stock.item.categoria.nombre ?? '--' }}</span>
                         </div>

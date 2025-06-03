@@ -123,6 +123,4 @@ Route::middleware([
     Route::get('/solicitantes', SolicitantesController::class);
 
     Route::get('/comprobantes', [ComprobantesController::class, 'index']);
-
-
 });
