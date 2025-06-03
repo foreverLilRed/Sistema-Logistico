@@ -67,7 +67,7 @@ Route::middleware([
         Route::put('/{item}', [ItemController::class, 'update'])->name('items.update');
         Route::delete('/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
         Route::get('/qr/{item}', [ItemController::class, 'qrView'])->name('items.qr');
-        Route::get('/qr-show/{item}', [ItemController::class, 'qrShow'])->name('items.qr.show');
+        Route::get('/qr-show/{item}', [ItemController::class, 'qrShow'])->name('items.qr.show')->withoutMiddleware(['auth:sanctum', config('jetstream.auth_session'),'verified',]);
         Route::delete('/{item}',[ItemController::class, 'destroy'])->name('items.destroy');
     });
 

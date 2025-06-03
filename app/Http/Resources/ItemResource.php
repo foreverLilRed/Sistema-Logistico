@@ -21,6 +21,7 @@ class ItemResource extends JsonResource
             'descripcion' => $this->descripcion,
             'categoria' => new CategoriaResource($this->categoria),
             'clasificacion' => new ClasificacionResource($this->clasificacion),
+            'stocks' => StockResource::collection($this->whenLoaded('stocks')),
             'creacion' => $this->created_at->translatedFormat('j \d\e F, Y - g:i a'),
             'actualizacion' => $this->updated_at->translatedFormat('j \d\e F, Y - g:i a'),
         ];

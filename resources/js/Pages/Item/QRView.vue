@@ -29,8 +29,22 @@
         <p>{{ item.descripcion }}</p>
       </div>
 
+      <p v-if="item.stocks.length == 0"
+        class="text-sm text-gray-500"
+      >
+        Sin stocks
+      </p>
+      <div v-else>
+        <p class="text-sm text-gray-500">Stocks</p>
+        <ul class="max-w-md space-y-2 text-gray-500 list-disc text-sm list-inside dark:text-gray-400">
+          <li v-for="stock in item.stocks">
+            ID: {{ stock.id }} | Unidad: {{stock.unidad.nombre}} | Almacén: {{ stock.almacen.nombre }}
+          </li>
+        </ul>
+      </div>
+
       <div class="pt-4 border-t border-gray-100 text-xs text-gray-500 text-right">
-        Grupo Avitare Inmobiliario
+        Desarrollado por Grupo Avitare Inmobiliario
       </div>
     </div>
   </div>

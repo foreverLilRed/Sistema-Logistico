@@ -155,7 +155,7 @@ class ItemController extends Controller
 
     public function qrShow(Item $item)
     {
-        $item->load('clasificacion');
+        $item->load(['clasificacion','stocks']);
 
         return Inertia::render('Item/QRView', [
             'item' => new ItemResource($item)
