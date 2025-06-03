@@ -26,17 +26,11 @@ class StockController extends Controller
     }
     public function index(){
 
-        $stockTotal = Stock::all()->sum(function ($stock) {
-            return $this->stockService->stockTotal($stock->id);
-        });
+        $stocks = Stock::all();
 
-        $stockDisponible = Stock::all()->sum(function ($stock) {
-            return $this->stockService->stockDisponible($stock->id);
-        });
-
-        $valor = Stock::all()->sum(function($stock){
-            return $stock->costoTotal();
-        });
+        $stockTotal = $stocks->sum(fn($stock) => $this->stockService->stockTotal($stock->id));
+        $stockDisponible = $stocks->sum(fn($stock) => $this->stockService->stockDisponible($stock->id));
+        $valor = $stocks->sum(fn($stock) => $stock->costoTotal());
 
         $predominante = $this->inventarioService->categoriaPredomintanteGeneral();
 
