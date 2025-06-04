@@ -11,7 +11,8 @@
     },
     "include": [
         "resources/js/**/*",
-        "resources/ts/**/*"
+        "resources/ts/**/*",
+        "resources/js/shims-vue.d.ts"
     ],
     "exclude": [
         "node_modules"

@@ -14,6 +14,13 @@ class SolicitantesController extends Controller
         $this->userRepository = $userRepository;
     }
 
+    public function buscar(Request $request)
+    {
+        $usuarios = $this->userRepository->buscar($request->busqueda);
+
+        return response()->json($usuarios);
+    }
+
     /**
      * Handle the incoming request.
      */

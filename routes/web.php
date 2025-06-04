@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AlmacenesController;
+use App\Http\Controllers\AreaController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClasificacionController;
 use App\Http\Controllers\ComprobantesController;
@@ -121,11 +122,18 @@ Route::middleware([
         Route::get('/search', [ClasificacionController::class, 'search'])->name('clasificaciones.search');
     });
 
-    Route::get('/solicitantes', SolicitantesController::class);
+    Route::prefix('/solicitantes')->group(function(){
+        Route::get('/', [SolicitantesController::class, 'buscar'])->name('solicitantes.buscar');
+    });
 
     Route::get('/comprobantes', [ComprobantesController::class, 'index']);
 
     Route::prefix('/usuarios')->group(function(){
         Route::get('/',[UsuarioController::class,'index']);
+    });
+
+    Route::prefix('/areas')->group(function(){
+        Route::get('/', [AreaController::class, 'index'])->name('areas.index');
+        Route::post('/', [AreaController::class, 'store'])->name('areas.store');
     });
 });

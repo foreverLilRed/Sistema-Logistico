@@ -17,7 +17,7 @@ class RepositorioUsuariosServiceProvider extends ServiceProvider
     {
         $this->app->bind(UserRepositoryInterface::class, function ($app) {
             return config('app.user_source') === 'api'
-                ? new ApiUserRepository($app->make(GthService::class)) 
+                ? new ApiUserRepository(($app->make(GthService::class)) )
                 : new LocalUserRepository();
         });
     }
