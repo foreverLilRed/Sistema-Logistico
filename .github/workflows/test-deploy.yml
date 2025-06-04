@@ -1,0 +1,59 @@
+name: Deploy Laravel + Inertia (Testing)
+
+on:
+  push:
+    branches: [ deploy-test ]
+
+jobs:
+  deploy-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Build assets (Vite)
+        run: npm run build
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H ${{ secrets.VPS_IP }} >> ~/.ssh/known_hosts
+
+      - name: Deploy Files (rsync to test folder)
+        run: |
+          rsync -avz -e "ssh -i ~/.ssh/id_ed25519" \
+            --exclude='.env' \
+            --exclude='.git' \
+            --exclude='node_modules' \
+            --exclude='storage/*' \
+            ./ root@${{ secrets.VPS_IP }}:/var/www/laravel-test/
+
+      - name: Prepare Laravel App (testing only)
+        run: |
+          ssh -i ~/.ssh/id_ed25519 root@${{ secrets.VPS_IP }} "
+            cd /var/www/laravel-test
+
+            # Permisos básicos
+            chown -R www-data:www-data .
+            chmod -R 775 storage bootstrap/cache
+
+            # Cache básico (sin migraciones)
+            composer install --optimize-autoloader --no-dev
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+          "

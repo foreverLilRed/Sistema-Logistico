@@ -44,7 +44,7 @@ jobs:
 
       - name: Run Laravel Commands
         run: |
-          ssh -i ~/.ssh/id_ed25519 root@${{ secrets.VPS_IP }} "
+          ssh -i ~/.ssh/id_ed25519 root@${{ secrets.VPS_IP || '161.132.50.184' }} "
             cd /var/www/laravel-app
             
             # Permisos de Laravel

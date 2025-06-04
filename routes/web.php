@@ -21,6 +21,7 @@ use App\Http\Controllers\StockController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\Testing;
 use App\Http\Controllers\UnidadController;
+use App\Http\Controllers\UsuarioController;
 use App\Http\Resources\AlmacenResource;
 use App\Models\Almacen;
 use App\Repositories\ApiUserRepository;
@@ -123,4 +124,8 @@ Route::middleware([
     Route::get('/solicitantes', SolicitantesController::class);
 
     Route::get('/comprobantes', [ComprobantesController::class, 'index']);
+
+    Route::prefix('/usuarios')->group(function(){
+        Route::get('/',[UsuarioController::class,'index']);
+    });
 });
