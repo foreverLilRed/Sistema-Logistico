@@ -2,7 +2,7 @@ name: Deploy Laravel + Inertia (Testing)
 
 on:
   push:
-    branches: [ deploy-test ]
+    branches: [ testing ]
 
 jobs:
   deploy-test:
