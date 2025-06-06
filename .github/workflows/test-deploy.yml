@@ -39,7 +39,10 @@ jobs:
             --exclude='.env' \
             --exclude='.git' \
             --exclude='node_modules' \
-            --exclude='storage/*' \
+            --exclude='storage/*.log' \
+            --exclude='storage/framework/sessions' \
+            --exclude='storage/framework/views' \
+            --exclude='storage/debugbar' \
             ./ root@${{ secrets.VPS_IP }}:/var/www/laravel-test/
 
       - name: Prepare Laravel App (testing only)
@@ -47,12 +50,18 @@ jobs:
           ssh -i ~/.ssh/id_ed25519 root@${{ secrets.VPS_IP }} "
             cd /var/www/laravel-test
 
-            # Permisos básicos
+            # Asegurar carpeta de vistas
+            mkdir -p resources/views
+
+            # Permisos necesarios
             chown -R www-data:www-data .
             chmod -R 775 storage bootstrap/cache
 
-            # Cache básico (sin migraciones)
+            # Dependencias PHP (en el servidor)
             composer install --optimize-autoloader --no-dev
+
+            # Caches de Laravel
             php artisan config:cache
             php artisan route:cache
+            php artisan view:clear
           "
