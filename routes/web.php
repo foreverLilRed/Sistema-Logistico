@@ -130,6 +130,7 @@ Route::middleware([
 
     Route::prefix('/usuarios')->group(function(){
         Route::get('/',[UsuarioController::class,'index']);
+        Route::put('/{solicitante}',[UsuarioController::class,'update']);
     });
 
     Route::prefix('/areas')->group(function(){

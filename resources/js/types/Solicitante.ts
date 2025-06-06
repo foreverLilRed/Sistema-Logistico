@@ -1,5 +1,5 @@
 export interface Solicitante{
-    id: Number
+    id: number
     area: string,
     encargado: string
 }
