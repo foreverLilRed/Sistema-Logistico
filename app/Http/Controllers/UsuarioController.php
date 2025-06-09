@@ -24,6 +24,20 @@ class UsuarioController extends Controller
         ]);
     }
 
+    public function store(Request $request){
+        $validated = $request->validate([
+            'area' => 'required|string',
+            'encargado' => 'required|string|min:3',
+        ]);
+
+        try {
+            Solicitante::create($validated);
+            return redirect()->back()->with('success', 'Solicitante creado correctamente.');
+        } catch (Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
     public function update(Request $request, Solicitante $solicitante){
         $validated = $request->validate([
             'area' => 'required|string',

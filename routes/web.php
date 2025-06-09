@@ -131,6 +131,7 @@ Route::middleware([
     Route::prefix('/usuarios')->group(function(){
         Route::get('/',[UsuarioController::class,'index']);
         Route::put('/{solicitante}',[UsuarioController::class,'update']);
+        Route::post('/',[UsuarioController::class,'store'])->name('usuarios.store');
     });
 
     Route::prefix('/areas')->group(function(){

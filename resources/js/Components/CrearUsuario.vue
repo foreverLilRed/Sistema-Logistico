@@ -10,7 +10,7 @@
         </template>
 
         <template #content>
-            <form @submit.prevent="">
+            <form @submit.prevent="guardarUsuario">
                 <div class="space-y-2">
                     <label class="text-sm font-medium leading-none">Área del usuarios</label>
                     <select v-model="solicitanteForm.area" type="text"
@@ -18,11 +18,13 @@
                         <option value="" disabled>Seleccione una área</option>
                         <option v-for="area in areas" :value="area.nombre">{{ area.nombre }}</option>    
                     </select>
+                    <InputError :error="solicitanteForm.errors.area" />
                 </div>
                 <div class="space-y-2 mt-2">
                     <label class="text-sm font-medium leading-none">Nombre del usuario</label>
                     <input v-model="solicitanteForm.encargado" type="text"
                         class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
+                    <InputError :error="solicitanteForm.errors.encargado" />
                 </div>
                 <button type="submit" :disabled="solicitanteForm.processing" class="btn btn-success btn-block mt-4">
                     {{ solicitanteForm.processing ? "Guardando..." : "Guardar Usuario" }}
@@ -37,6 +39,8 @@ import {Solicitante} from '../types/Solicitante';
 import { useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import { Area } from '../types/Area';
+import { push } from 'notivue';
+import InputError from './InputError.vue';
 
 const modalStatus = ref<boolean>(false)
 
@@ -52,4 +56,30 @@ const solicitanteForm = useForm({
     area: '',
     encargado: ''
 })
+
+function guardarUsuario() {
+    push.load("Guardando solicitante..."),
+    solicitanteForm.post('/usuarios', {
+        onSuccess: () => {
+            closeModal();
+            solicitanteForm.reset();
+            push.success("Solicitante guardado correctamente.");
+        },
+        onError: (errors) => {
+            for (const [field, messages] of Object.entries(errors)) {
+                if (Array.isArray(messages)) {
+                    messages.forEach(msg => push.error(msg));
+                } else {
+                    push.error(messages);
+                }
+            }
+        },
+        onFinish: () => {
+            closeModal();
+            setTimeout(() => {
+                push.clearAll();
+            }, 3000);
+        }
+    });
+}
 </script>

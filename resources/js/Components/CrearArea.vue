@@ -21,7 +21,7 @@
                     </span>
                 </div>
                 <button type="submit" :disabled="formArea.processing" class="btn btn-success btn-block mt-4">
-                    {{ formArea.processing ? "Guardando..." : "Guardar Almacén" }}
+                    {{ formArea.processing ? "Guardando..." : "Guardar Área" }}
                 </button>
             </form>
         </template>
