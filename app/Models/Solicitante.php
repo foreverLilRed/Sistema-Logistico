@@ -12,7 +12,7 @@ class Solicitante extends Model
         'tipo', 'area', 'encargado'
     ];
 
-    public function movimientos(){
+    public function movimientos() {
         return $this->hasMany(Movimiento::class);
     }
 }

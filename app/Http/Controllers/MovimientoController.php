@@ -8,6 +8,7 @@ use App\Exceptions\StockInsuficienteException;
 use App\Http\Requests\MovimientoRequest;
 use App\Http\Resources\MovimientoResource;
 use App\Models\Movimiento;
+use App\Services\MovimientoService;
 use DB;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -17,6 +18,13 @@ use Inertia\Inertia;
 
 class MovimientoController extends Controller
 {
+    private MovimientoService $movimientoService;
+
+    public function __construct(MovimientoService $movimientoService)
+    {
+        $this->movimientoService = $movimientoService;
+    }
+    
     
     public function index(){
         return Inertia::render('Movimientos/Index');
@@ -73,6 +81,15 @@ class MovimientoController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json(['error' => 'Error inesperado: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy(Movimiento $movimiento){
+        try {
+            $this->movimientoService->borrarMovimiento($movimiento);
+            return redirect()->route('movimientos.index')->with('success', 'Movimiento eliminado correctamente');
+        } catch (Exception $e) {
+            return back()->withErrors(['error' => 'Error al eliminar el movimiento']);
         }
     }
 }

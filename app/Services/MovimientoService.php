@@ -11,6 +11,8 @@ use App\Models\Salida;
 use App\Models\Stock;
 use App\Models\Venta;
 use App\Services\StockService;
+use DB;
+use Exception;
 use Illuminate\Container\Container;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -83,5 +85,17 @@ class MovimientoService
 
     public function getConsumosQuery(): Builder {
         return Movimiento::query()->where('movible_type', '=', Salida::class);
+    }
+
+    public function borrarMovimiento(Movimiento $movimiento){
+        try {
+            DB::transaction(function() use ($movimiento) {
+                $movimiento->movible()->delete();
+                $movimiento->delete();
+            });
+
+        } catch (Exception $e) {
+            throw new Exception("Error al eliminar el movimiento: " . $e->getMessage());
+        }
     }
 }

@@ -15,7 +15,7 @@
                 <div class="flex items-center gap-2 mb-4">
                     <InputSearch placeholder="Buscar por ID de Stock, Unidad o Item" @searchUpdated="updateSearch" />
                 </div>
-                <TablaMovimientos :movimientos="movimientos" :cargando="cargando" />
+                <TablaMovimientos @actualizarMovimientos="fetchMovimientos" :movimientos="movimientos" :cargando="cargando" />
                 <Pagination v-if="links.length" :links="links" @cargaData="asignarPropiedades"
                     class="w-fit mt-4 mx-auto" />
             </CardContent>

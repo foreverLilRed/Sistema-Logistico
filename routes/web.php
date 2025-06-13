@@ -11,6 +11,7 @@ use App\Http\Controllers\HistorialInventarioController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MovimientoController;
+use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\ResumenIngresosController;
 use App\Http\Controllers\ResumenSalidasController;
@@ -96,6 +97,7 @@ Route::middleware([
         Route::get('/search', [MovimientoController::class, 'search'])->name('movimientos.search');
         Route::post('/', [MovimientoController::class, 'store'])->name('movimientos.store');
         Route::get('/create', [MovimientoController::class, 'create'])->name('movimientos.create');
+        Route::delete('/{movimiento}', [MovimientoController::class, 'destroy'])->name('movimientos.destroy');
     });
 
     Route::prefix('reservas')->group(function () {
@@ -137,5 +139,10 @@ Route::middleware([
     Route::prefix('/areas')->group(function(){
         Route::get('/', [AreaController::class, 'index'])->name('areas.index');
         Route::post('/', [AreaController::class, 'store'])->name('areas.store');
+    });
+
+    Route::prefix('reportes')->group(function () {
+        Route::get('/', [ReporteController::class, 'index'])->name('reportes.index');
+        Route::post('/salidas', [ReporteController::class, 'reporteSalidas'])->name('reportes.salidas');
     });
 });

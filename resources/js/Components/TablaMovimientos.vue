@@ -31,10 +31,14 @@
                     <th scope="col" class="px-6 py-3">
                         Solicitante
                     </th>
+                    <th scope="col" class="px-6 py-3">
+                        Acciones
+                    </th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="movimiento in movimientos" :key="movimiento.id" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
+                <tr v-for="movimiento in movimientos" :key="movimiento.id"
+                    class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
                     <td class="px-6 py-4 gap-3">
                         {{ movimiento.stock.unidad?.nombre }}
                     </td>
@@ -42,20 +46,23 @@
                         {{ movimiento.stock.item?.nombre }}
                     </td>
                     <td class="px-6 py-4">
-                        {{movimiento.monto}}
+                        {{ movimiento.monto }}
                     </td>
                     <td class="px-6 py-4">
-                        {{movimiento.fecha}}
+                        {{ movimiento.fecha }}
                     </td>
                     <td class="px-6 py-4 flex items-center gap-3">
-                        <TipoMovimientoBadge :type="movimiento.movible.tipo"/>
-                        <TipoMovimientoSvg :status="movimiento.movible.tipo"/>
+                        <TipoMovimientoBadge :type="movimiento.movible.tipo" />
+                        <TipoMovimientoSvg :status="movimiento.movible.tipo" />
                     </td>
                     <td v-if="conStock" class="px-6 py-4">
-                        <PopoverStock :stock="movimiento.stock" :key="movimiento.stock.id"/>
+                        <PopoverStock :stock="movimiento.stock" :key="movimiento.stock.id" />
                     </td>
                     <td class="px-6 py-4">
-                        {{movimiento.solicitante.encargado}}
+                        {{ movimiento.solicitante.encargado }}
+                    </td>
+                    <td class="px-6 py-4">
+                        <RevertirMovimiento @update-movimiento="$emit('actualizarMovimientos')" :movimiento="movimiento.id" />
                     </td>
                 </tr>
             </tbody>
@@ -70,6 +77,7 @@ import { Movimiento } from '../types/Movimiento';
 import TipoMovimientoSvg from './TipoMovimientoSvg.vue';
 import TipoMovimientoBadge from './TipoMovimientoBadge.vue';
 import PopoverStock from './PopoverStock.vue';
+import RevertirMovimiento from './RevertirMovimiento.vue';
 
 const props = withDefaults(defineProps<{
     conStock?: boolean;
