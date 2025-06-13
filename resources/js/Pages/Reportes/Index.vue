@@ -1,6 +1,7 @@
 <template>
     <AppLayout>
-        <h1 class="text-lg font-semibold">Sección de Reportes</h1>
+        <h1 class="text-xl font-semibold">Sección de Reportes</h1>
+
         <ReporteSalidas/>
 
     </AppLayout>

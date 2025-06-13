@@ -33,9 +33,7 @@
 <script setup lang="ts">
 import axios from 'axios';
 import { ref } from 'vue';
-import { usePush } from 'notivue';
-
-const push = usePush();
+import { push } from 'notivue';
 
 const formulario = ref({
     fecha_inicio: '',
@@ -45,6 +43,7 @@ const formulario = ref({
 const buscando = ref(false);
 
 async function buscarReportes() {
+    push.info('Generando reporte de salidas...');
     axios.post('/reportes/salidas', {
         inicio: formulario.value.fecha_inicio,
         fin: formulario.value.fecha_fin
@@ -57,32 +56,35 @@ async function buscarReportes() {
             link.href = window.URL.createObjectURL(blob);
             link.download = 'reporte_salidas.xlsx';
             link.click();
+            push.success('Reporte generado exitosamente. Se descargará automáticamente.');
         })
         .catch(error => {
             if (error.response?.status === 500) {
-                // Tratar de leer el contenido como texto
                 const reader = new FileReader();
                 reader.onload = () => {
                     try {
                         if (typeof reader.result === 'string') {
                             const json = JSON.parse(reader.result);
                             console.error('Error del servidor:', json.message || json);
+                            push.error('Error al generar el reporte: ' + (json.message || 'Error desconocido'));
                         } else {
                             console.error('Respuesta no JSON:', reader.result);
+                            push.error('Error al generar el reporte: Respuesta no válida del servidor');
                         }
                     } catch (e) {
                         console.error('Respuesta no JSON:', reader.result);
+                        push.error('Error al generar el reporte: Respuesta no válida del servidor');
+
                     }
                 };
                 reader.readAsText(error.response.data);
+                
             } else {
                 console.error('Error al generar el reporte:', error);
             }
+        })
+        .finally(() => {
+            buscando.value = false;
         });
 }
-
-const notify = {
-    success: (message: string) => push.success(message),
-    error: (message: string) => push.error(message)
-};
 </script>
