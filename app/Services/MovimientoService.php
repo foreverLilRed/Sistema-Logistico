@@ -11,10 +11,11 @@ use App\Models\Salida;
 use App\Models\Stock;
 use App\Models\Venta;
 use App\Services\StockService;
-use DB;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Container\Container;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class MovimientoService
 {
@@ -29,22 +30,26 @@ class MovimientoService
     ];
 
     private array $rotacionExternaPositiva = [
-        Compra::class, Ingreso::class
+        Compra::class,
+        Ingreso::class
     ];
 
     private array $rotacionExternaNegativa = [
-        Salida::class, Venta::class
+        Salida::class,
+        Venta::class
     ];
 
 
-    public function ingresos(){
+    public function ingresos()
+    {
         return array_merge(
             $this->rotacionExternaPositiva,
             $this->rotacionInternaPositiva
         );
     }
 
-    public function salidas(){
+    public function salidas()
+    {
         return array_merge(
             $this->rotacionExternaNegativa,
             $this->rotacionInternaNegativa
@@ -53,7 +58,7 @@ class MovimientoService
 
     public function cantidades($IdStock): array
     {
-        $stock = Stock::where('id','=', $IdStock)->firstOrFail();
+        $stock = Stock::where('id', '=', $IdStock)->firstOrFail();
 
         $result = [];
 
@@ -83,13 +88,15 @@ class MovimientoService
         return in_array($tipo_clase, array_merge($this->rotacionExternaNegativa, $this->rotacionInternaNegativa));
     }
 
-    public function getConsumosQuery(): Builder {
+    public function getConsumosQuery(): Builder
+    {
         return Movimiento::query()->where('movible_type', '=', Salida::class);
     }
 
-    public function borrarMovimiento(Movimiento $movimiento){
+    public function borrarMovimiento(Movimiento $movimiento)
+    {
         try {
-            DB::transaction(function() use ($movimiento) {
+            DB::transaction(function () use ($movimiento) {
                 $movimiento->movible()->delete();
                 $movimiento->delete();
             });
@@ -98,4 +105,59 @@ class MovimientoService
             throw new Exception("Error al eliminar el movimiento: " . $e->getMessage());
         }
     }
+
+    public function getConsumosTotalesPorFecha(string $fecha_inicio, string $fecha_fin, string $periodo = 'dia')
+    {
+        $query = Movimiento::query()
+            ->where('movible_type', Salida::class)
+            ->whereBetween('fecha', [$fecha_inicio, $fecha_fin]);
+
+        switch ($periodo) {
+            case 'semana':
+                return $query->selectRaw("
+                        YEAR(fecha) as anio,
+                        MONTH(fecha) as mes,
+                        WEEK(fecha, 3) - WEEK(DATE_SUB(DATE(fecha), INTERVAL DAY(fecha)-1 DAY), 3) + 1 as semana,
+                        SUM(monto) as total
+                    ")
+                    ->groupByRaw("YEAR(fecha), MONTH(fecha), semana")
+                    ->orderByRaw("YEAR(fecha), MONTH(fecha), semana")
+                    ->get()
+                    ->map(function ($item) {
+                        $nombreMes = Carbon::create()->month($item->mes)->locale('es')->isoFormat('MMMM');
+                        return [
+                            'grupo' => "Semana {$item->semana} de " . ucfirst($nombreMes),
+                            'total' => $item->total
+                        ];
+                    });
+
+            case 'mes':
+                return $query->selectRaw("DATE_FORMAT(fecha, '%Y-%m') as grupo, SUM(monto) as total")
+                    ->groupByRaw("DATE_FORMAT(fecha, '%Y-%m')")
+                    ->orderByRaw("DATE_FORMAT(fecha, '%Y-%m')")
+                    ->get()
+                    ->map(function ($item) {
+                        $fecha = Carbon::createFromFormat('Y-m', $item->grupo);
+                        return [
+                            'grupo' => $fecha->locale('es')->isoFormat('MMMM [de] YYYY'),
+                            'total' => $item->total
+                        ];
+                    });
+
+            case 'dia':
+            default:
+                return $query->selectRaw("DATE(fecha) as fecha, SUM(monto) as total")
+                    ->groupByRaw("DATE(fecha)")
+                    ->orderByRaw("DATE(fecha)")
+                    ->get()
+                    ->map(function ($item) {
+                        $fecha = Carbon::parse($item->fecha)->locale('es');
+                        return [
+                            'grupo' => $fecha->isoFormat('dddd D [de] MMMM'), // ej. "martes 4 de junio"
+                            'total' => $item->total
+                        ];
+                    });
+        }
+    }
+
 }

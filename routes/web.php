@@ -29,6 +29,7 @@ use App\Models\Almacen;
 use App\Repositories\ApiUserRepository;
 use App\Services\GthService;
 use App\Services\InventarioService;
+use App\Services\MovimientoService;
 use App\Services\SegmentacionService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Application;
@@ -145,4 +146,8 @@ Route::middleware([
         Route::get('/', [ReporteController::class, 'index'])->name('reportes.index');
         Route::post('/salidas', [ReporteController::class, 'reporteSalidas'])->name('reportes.salidas');
     });
+});
+
+Route::get('/test', function(){
+    return app(MovimientoService::class)->getConsumosTotalesPorFecha('2025-01-01', '2025-12-31', 'mes');
 });
