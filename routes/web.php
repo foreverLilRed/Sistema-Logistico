@@ -30,12 +30,14 @@ use App\Repositories\ApiUserRepository;
 use App\Services\GthService;
 use App\Services\InventarioService;
 use App\Services\MovimientoService;
+use App\Services\QRService;
 use App\Services\SegmentacionService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Illuminate\Http\Request as HttpRequest;
+use Illuminate\Support\Facades\Log;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -145,9 +147,6 @@ Route::middleware([
     Route::prefix('reportes')->group(function () {
         Route::get('/', [ReporteController::class, 'index'])->name('reportes.index');
         Route::post('/salidas', [ReporteController::class, 'reporteSalidas'])->name('reportes.salidas');
+        Route::get('/consolidado-qr', [ReporteController::class, 'reporteConsolidadoQR'])->name('reportes.consolidado-qr');
     });
-});
-
-Route::get('/test', function(){
-    return app(MovimientoService::class)->getConsumosTotalesPorFecha('2025-01-01', '2025-12-31', 'mes');
 });

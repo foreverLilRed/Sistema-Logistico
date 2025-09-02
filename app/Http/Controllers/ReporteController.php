@@ -37,4 +37,17 @@ class ReporteController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+
+    public function reporteConsolidadoQR()
+    {
+
+        try {
+            return $this->reporteServices->descargarConsolidadoQR();
+
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al generar el reporte: ' . $e->getMessage()], 500);
+        } catch (ReporteVacioException $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
 }

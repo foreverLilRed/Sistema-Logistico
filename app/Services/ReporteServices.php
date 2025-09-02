@@ -3,15 +3,15 @@
 namespace App\Services;
 
 use App\Exceptions\ReporteVacioException;
+use App\Models\Item;
 use Carbon\Carbon;
-use DB;
 use Exception;
-use Log;
+use Illuminate\Support\Facades\Log;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Style\Border;
-use Illuminate\Support\Facades\Response;
 
 class ReporteServices
 {
@@ -44,7 +44,7 @@ class ReporteServices
             $sheet->setCellValue('A2', 'Fecha de Fin:');
             $sheet->setCellValue('B2', $fin->format('d-m-Y'));
 
-            $headers = ['Fecha', 'Área Solicitante', 'Encargado', 'Cantidad', 'Cod. Stock', 'Producto','Medida','Almacén'];
+            $headers = ['Fecha', 'Área Solicitante', 'Encargado', 'Cantidad', 'Cod. Stock', 'Producto', 'Medida', 'Almacén'];
             $col = 'A';
             foreach ($headers as $header) {
                 $sheet->setCellValue($col . '4', $header);
@@ -80,7 +80,6 @@ class ReporteServices
                 $sheet->getColumnDimension($col)->setAutoSize(true);
             }
 
-            // Guardar en memoria
             $fileName = 'reporte_salidas_' . $inicio->format('Ymd') . '_' . $fin->format('Ymd') . '.xlsx';
             $tempFile = tempnam(sys_get_temp_dir(), $fileName);
             $writer = new Xlsx($spreadsheet);
@@ -92,11 +91,51 @@ class ReporteServices
                 'mensaje' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
             ]);
-
             throw $e;
 
         }
     }
 
 
+    public function descargarConsolidadoQR()
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $sheet->setCellValue('A1', 'ID');
+        $sheet->setCellValue('B1', 'Nombre');
+        $sheet->setCellValue('C1', 'QR');
+
+        $row = 2;
+
+        $items = Item::where('clasificacion_id', 2)->get(); // 2 es el id de la clasificacion "Equipamiento laboral"
+
+        foreach ($items as $item) {
+            $sheet->setCellValue("A{$row}", $item->id);
+            $sheet->setCellValue("B{$row}", $item->nombre);
+
+            $qrBinary = app(QRService::class)->generarQRaPNG($item->id, 200);
+
+            $tmpPath = storage_path("app/tmp_qr_{$item->id}.png");
+            file_put_contents($tmpPath, $qrBinary);
+
+            $drawing = new Drawing();
+            $drawing->setName("QR {$item->id}");
+            $drawing->setDescription("QR del item {$item->id}");
+            $drawing->setPath($tmpPath);
+            $drawing->setHeight(100); 
+            $drawing->setCoordinates("C{$row}");
+            $drawing->setWorksheet($sheet);
+
+            $sheet->getRowDimension($row)->setRowHeight(100); 
+            $sheet->getColumnDimension('C')->setWidth(20);  
+            $row++;
+        }
+
+        $filePath = storage_path('app/public/items_with_qr.xlsx');
+        $writer = new Xlsx($spreadsheet);
+        $writer->save($filePath);
+
+        return response()->download($filePath)->deleteFileAfterSend(true);
+    }
 }

@@ -144,8 +144,6 @@ class ItemController extends Controller
 
     public function qrView(Item $item)
     {
-        $item->load('clasificacion');
-
         $qr = $this->qrService->generateQRCode($item);
 
         return response()->json([

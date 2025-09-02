@@ -1,5 +1,5 @@
 <template>
-    <section class="mt-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <section class="mt-4 gap-4">
         <div>
             <h3 class="text-lg font-semibold">Reportes de Salidas</h3>
             <p class="text-sm text-gray-800">
@@ -7,7 +7,7 @@
             </p>
         </div>
 
-        <div class="flex flex-col md:flex-row items-start md:items-center gap-2">
+        <div class="grid grid-cols-2 items-start md:items-center gap-2 mt-4">
             <div class="w-full md:w-auto flex flex-col justify-end">
                 <label class="text-xs mb-1">Fecha de Inicio</label>
                 <input v-model="formulario.fecha_inicio" type="date" class="border rounded px-2 py-1 text-sm" />
@@ -18,10 +18,9 @@
                 <input v-model="formulario.fecha_fin" type="date" class="border rounded px-2 py-1 text-sm" />
             </div>
 
-            <div class="w-full md:w-auto flex flex-col justify-end">
-                <label class="text-xs mb-1 text-white">.</label>
+            <div class="col-span-2 md:w-auto flex flex-col justify-end">
                 <button :disabled="buscando" @click="buscarReportes"
-                    class="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded px-4 py-1 transition-all w-full">
+                    class="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded px-4 py-2 transition-all w-full">
                     <span v-if="buscando">Procesando...</span>
                     <span v-else>Buscar</span>
                 </button>
