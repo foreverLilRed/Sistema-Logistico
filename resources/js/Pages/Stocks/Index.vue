@@ -1,39 +1,5 @@
 <template>
     <AppLayout>
-        <div class="grid grid-cols-4 gap-3 mb-3">
-            <Card class="p-3">
-                <CardTitle class="text-lg">
-                    Inventario Total
-                </CardTitle>
-                <CardContent class="mt-1.5 text-center">
-                    {{total}}
-                </CardContent>
-            </Card>
-            <Card class="p-3">
-                <CardTitle class="text-lg">
-                    Inventario Disponible
-                </CardTitle>
-                <CardContent class="mt-1.5 text-center">
-                    {{disponible}}
-                </CardContent>
-            </Card>
-            <Card class="p-3">
-                <CardTitle class="text-lg">
-                    Valor de Inventario
-                </CardTitle>
-                <CardContent class="mt-1.5 text-center">
-                    S/. {{ valor }}
-                </CardContent>
-            </Card>
-            <Card class="p-3">
-                <CardTitle class="text-lg">
-                    Categoria Predominante
-                </CardTitle>
-                <CardContent class="mt-1.5 text-center">
-                    {{ predominante }}
-                </CardContent>
-            </Card>
-        </div>
         <Card class="p-4">
             <CardTitle class="text-xl">
                 Lista de Stocks
@@ -68,8 +34,6 @@ import CardContent from '../../Components/CardContent.vue';
 import CardTitle from '../../Components/CardTitle.vue';
 import CardDescription from '../../Components/CardDescription.vue';
 import FormularioAlmacen from '../../Components/FormularioAlmacen.vue';
-
-defineProps<{ total: number, disponible: number, valor: number, predominante: string }>();
 
 const stocks = ref<Stock[]>([]);
 const search = ref('');

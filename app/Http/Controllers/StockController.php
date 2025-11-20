@@ -24,25 +24,24 @@ class StockController extends Controller
         $this->stockService = $stockService;
         $this->inventarioService = $inventarioService;
     }
-    public function index(){
+    public function index()
+    {
 
-        $stocks = Stock::all();
-
+        /*
+$stocks = Stock::all();
         $stockTotal = $stocks->sum(fn($stock) => $this->stockService->stockTotal($stock->id));
         $stockDisponible = $stocks->sum(fn($stock) => $this->stockService->stockDisponible($stock->id));
         $valor = $stocks->sum(fn($stock) => $stock->costoTotal());
+         */
+
 
         $predominante = $this->inventarioService->categoriaPredomintanteGeneral();
 
-        return Inertia::render('Stocks/Index', [
-            'total' => $stockTotal,
-            'disponible' => $stockDisponible,
-            'valor' => round($valor,2),
-            'predominante' => $predominante->nombre ?? 'Inexistente'
-        ]);
+        return Inertia::render('Stocks/Index');
     }
 
-    public function search(Request $request){
+    public function search(Request $request)
+    {
         $search = $request->query('search');
 
         $stocks = Stock::filter($search)
@@ -56,13 +55,14 @@ class StockController extends Controller
         ]);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $validated = $request->validate([
             'item_id' => ['required', 'exists:items,id'],
             'almacen_id' => ['required', 'exists:almacenes,id'],
             'unidad_id' => ['required', 'exists:unidades,id'],
             'stock_minimo' => ['required', 'integer', 'min:1']
-        ],[
+        ], [
             'item_id.required' => 'El item es obligatorio',
             'item_id.exists' => 'El item no existe en la base de datos',
             'almacen_id.required' => 'El almacen es obligatorio',
@@ -73,68 +73,71 @@ class StockController extends Controller
             'stock_minimo.integer' => 'El stock mínimo debe ser un número entero',
             'stock_minimo.min' => 'El stock mínimo debe ser al menos 1'
         ]);
-        try{
+        try {
 
             DB::beginTransaction();
             $stock = Stock::create($validated);
             DB::commit();
-            return response()->json(['success' => 'Stock #'.$stock->id.' creado'], 201); 
+            return response()->json(['success' => 'Stock #' . $stock->id . ' creado'], 201);
         } catch (Exception $e) {
             DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], 500); 
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
-    public function show(Stock $stock){
+    public function show(Stock $stock)
+    {
         $paginas_movimientos = FacadeRequest::query('movimientos', 5);
         $filtros = FacadeRequest::only(['inicio', 'fin']);
-        return Inertia::render('Stocks/Show',[
+        return Inertia::render('Stocks/Show', [
             'stock' => new StockResource($stock),
             'movimientos' => fn() => MovimientoResource::collection(
                 $stock->movimientos()->filter($filtros)
-                ->with(['movible'])
-                ->orderBy('created_at', 'desc')
-                ->paginate($paginas_movimientos)
-            ) 
+                    ->with(['movible'])
+                    ->orderBy('created_at', 'desc')
+                    ->paginate($paginas_movimientos)
+            )
         ]);
     }
 
-    public function update(Request $request, Stock $stock){
+    public function update(Request $request, Stock $stock)
+    {
         $validated = $request->validate([
             'stock_minimo' => ['required', 'integer', 'min:1']
-        ],[
+        ], [
             'stock_minimo.required' => 'El stock mínimo es obligatorio',
             'stock_minimo.integer' => 'El stock mínimo debe ser un número entero',
             'stock_minimo.min' => 'El stock mínimo debe ser al menos 1'
         ]);
-        try{
+        try {
             DB::beginTransaction();
             $stock->update($validated);
             DB::commit();
-            return redirect()->route('stocks.show',['stock' => $stock->id]);
+            return redirect()->route('stocks.show', ['stock' => $stock->id]);
         } catch (Exception $e) {
             DB::rollBack();
-            return redirect()->back()->withErrors(['error' => $e->getMessage()]); 
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
-    public function destroy(Stock $stock){
+    public function destroy(Stock $stock)
+    {
         try {
             DB::beginTransaction();
 
             $cantidadMovimientos = $stock->movimientos()->count();
-    
-            $stock->movimientos()->delete();  
-    
+
+            $stock->movimientos()->delete();
+
             $stock->delete();
-    
+
             DB::commit();
-    
-            return back()->with('success', 'Se eliminó el Stock #' . $stock->id . ' y sus '.$cantidadMovimientos.' movimientos correctamente');
+
+            return back()->with('success', 'Se eliminó el Stock #' . $stock->id . ' y sus ' . $cantidadMovimientos . ' movimientos correctamente');
 
         } catch (Exception $e) {
             DB::rollBack();
-    
+
             return back()->with(['error' => 'Error al eliminar el stock y sus movimientos: ' . $e->getMessage()]);
 
         }
