@@ -6,9 +6,10 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     libzip-dev \
     libpng-dev \
+    libicu-dev \
     unzip \
     nginx \
-    && docker-php-ext-install pdo pdo_mysql zip gd \
+    && docker-php-ext-install pdo pdo_mysql zip gd intl \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
