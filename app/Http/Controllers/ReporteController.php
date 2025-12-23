@@ -38,6 +38,23 @@ class ReporteController extends Controller
         }
     }
 
+    public function reporteEntradas(Request $request)
+    {
+        $request->validate([
+            'inicio' => 'required|date',
+            'fin' => 'required|date',
+        ]);
+
+        try {
+            return $this->reporteServices->reporteEntradas($request['inicio'], $request['fin']);
+
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al generar el reporte: ' . $e->getMessage()], 500);
+        } catch (ReporteVacioException $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
     public function reporteConsolidadoQR()
     {
 

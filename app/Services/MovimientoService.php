@@ -93,6 +93,11 @@ class MovimientoService
         return Movimiento::query()->where('movible_type', '=', Salida::class);
     }
 
+    public function getIngresosQuery(): Builder
+    {
+        return Movimiento::query()->where('movible_type', '=', Ingreso::class);
+    }
+
     public function borrarMovimiento(Movimiento $movimiento)
     {
         try {

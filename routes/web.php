@@ -147,6 +147,7 @@ Route::middleware([
     Route::prefix('reportes')->group(function () {
         Route::get('/', [ReporteController::class, 'index'])->name('reportes.index');
         Route::post('/salidas', [ReporteController::class, 'reporteSalidas'])->name('reportes.salidas');
+        Route::post('/entradas', [ReporteController::class, 'reporteEntradas'])->name('reportes.entradass');
         Route::get('/consolidado-qr', [ReporteController::class, 'reporteConsolidadoQR'])->name('reportes.consolidado-qr');
     });
 });
