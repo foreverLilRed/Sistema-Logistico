@@ -44,8 +44,8 @@ jobs:
       - name: Deploy Docker App to VPS
         run: |
           ssh -i ~/.ssh/id_ed25519 deploy@${{ secrets.OVH_VPS_IP }} "
-            mkdir -p /home/deploy/logisica_prod
-            cd /home/deploy/logisica_prod
+            mkdir -p /home/deploy/logistica_prod
+            cd /home/deploy/logistica_prod
 
             # Permitir conexión a GitHub
             mkdir -p ~/.ssh
@@ -68,7 +68,7 @@ jobs:
       - name: Upload production environment file
         run: |
           echo "${{ secrets.ENV_CONTENT }}" > .env.production
-          scp -i ~/.ssh/id_ed25519 .env.production deploy@${{ secrets.OVH_VPS_IP }}:/home/deploy/logisica_prod/.env.production
+          scp -i ~/.ssh/id_ed25519 .env.production deploy@${{ secrets.OVH_VPS_IP }}:/home/deploy/logistica_prod/.env.production
 
 
       # =======================
@@ -76,12 +76,12 @@ jobs:
       # =======================
       - name: Upload built assets
         run: |
-          scp -i ~/.ssh/id_ed25519 -r public/build deploy@${{ secrets.OVH_VPS_IP }}:/home/deploy/logisica_prod/public/
+          scp -i ~/.ssh/id_ed25519 -r public/build deploy@${{ secrets.OVH_VPS_IP }}:/home/deploy/logistica_prod/public/
 
       - name: Start Docker Containers
         run: |
           ssh -i ~/.ssh/id_ed25519 deploy@${{ secrets.OVH_VPS_IP }} "
-            cd /home/deploy/logisica_prod
+            cd /home/deploy/logistica_prod
             docker compose down --remove-orphans
             docker compose up -d --build
           "
