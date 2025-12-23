@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logistica-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./storage:/var/www/storage
+      - ./.env.production:/var/www/.env
+    networks:
+      - logistica_app_network
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+
+  db:
+    image: mysql:8
+    container_name: mysql_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: db_logistica
+      MYSQL_USER: user_logistica
+      MYSQL_PASSWORD: JD3M812391
+      MYSQL_ROOT_PASSWORD: 3L231K8281731
+      TZ: America/Lima
+    volumes:
+      - mysql_data_logistica:/var/lib/mysql
+      - ./mysql/conf.d:/etc/mysql/conf.d
+    networks:
+      - logistica_app_network
+
+
+networks:
+  logistica_app_network:
+
+volumes:
+  mysql_data_logistica:

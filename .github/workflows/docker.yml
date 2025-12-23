@@ -1,0 +1,93 @@
+name: Deploy
+on:
+  push:
+    branches: [ dockerizado ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # =======================
+      # INSTALAR DEPENDENCIAS PHP (para Ziggy y vendor/)
+      # =======================
+      - name: Install PHP Dependencies
+        run: |
+          composer install --no-dev --optimize-autoloader
+
+      # =======================
+      # COMPILAR FRONTEND (Vite)
+      # =======================
+      - name: Install Node Modules
+        run: npm install
+
+      - name: Build Assets
+        run: npm run build
+
+      # =======================
+      # CONFIGURAR SSH
+      # =======================
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.OVH_VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H ${{ secrets.OVH_VPS_IP }} >> ~/.ssh/known_hosts
+
+      # =======================
+      # DEPLOY AL VPS
+      # =======================
+      - name: Deploy Docker App to VPS
+        run: |
+          ssh -i ~/.ssh/id_ed25519 deploy@${{ secrets.OVH_VPS_IP }} "
+            mkdir -p /home/deploy/logisica_prod
+            cd /home/deploy/logisica_prod
+
+            # Permitir conexión a GitHub
+            mkdir -p ~/.ssh
+            ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+            # Actualizar repo
+            if [ -d .git ]; then
+              git reset --hard
+              git clean -fd
+              git pull
+            else
+              git clone -b dockerizado git@github.com:Avitare/logistica-kaizen.git .
+            fi
+
+            touch .env
+          "
+      # =======================
+      # CREAR .env.production DESDE SECRET
+      # =======================
+      - name: Upload production environment file
+        run: |
+          echo "${{ secrets.ENV_CONTENT }}" > .env.production
+          scp -i ~/.ssh/id_ed25519 .env.production deploy@${{ secrets.OVH_VPS_IP }}:/home/deploy/logisica_prod/.env.production
+
+
+      # =======================
+      # SUBIR EL CARPETA /public/build
+      # =======================
+      - name: Upload built assets
+        run: |
+          scp -i ~/.ssh/id_ed25519 -r public/build deploy@${{ secrets.OVH_VPS_IP }}:/home/deploy/logisica_prod/public/
+
+      - name: Start Docker Containers
+        run: |
+          ssh -i ~/.ssh/id_ed25519 deploy@${{ secrets.OVH_VPS_IP }} "
+            cd /home/deploy/logisica_prod
+            docker compose down --remove-orphans
+            docker compose up -d --build
+          "
+
+      - name: Verify Deployment
+        run: |
+          ssh -i ~/.ssh/id_ed25519 deploy@${{ secrets.OVH_VPS_IP }} "
+            docker ps
+          "
