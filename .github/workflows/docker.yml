@@ -57,7 +57,7 @@ jobs:
               git clean -fd
               git pull
             else
-              git clone -b dockerizado git@github.com:Avitare/logistica-kaizen.git .
+              git clone -b docker git@github.com:Avitare/logistica-kaizen.git .
             fi
 
             touch .env
